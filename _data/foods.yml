@@ -2323,14 +2323,14 @@
       lead: false
       sources: [bnfs]
       weeks:
-        - [1, 4, in]
-        - [14, 52, in]
+        - [1, 5, in]
+        - [13, 52, in]
     - name: "South West"
       ring: region
       sources: [ffs, mmo_bass]
       weeks:
-        - [1, 4, in]
-        - [14, 22, in]
+        - [1, 5, in]
+        - [13, 22, in]
         - [40, 52, in]
 
 - name: "Sardines"
@@ -2572,7 +2572,7 @@
 
 - name: "Pollock"
   slug: pollock
-  aliases: ["pollack", "coley", "saithe"]
+  aliases: ["pollack"]
   group: fish
   also: ["fish"]
   colour: "#4d658a"
@@ -3023,7 +3023,7 @@
 
 - name: "Brown shrimp"
   slug: brown-shrimp
-  aliases: ["prawns", "shrimps", "potted shrimp"]
+  aliases: ["shrimps", "potted shrimp"]
   group: fish
   also: ["fish", "shellfish", "seafood"]
   colour: "#7f5f00"

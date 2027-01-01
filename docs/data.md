@@ -289,6 +289,10 @@ fish `buy` lines still carry the guide's advice.
   | All avoid | `avoid` | Avoid, Avoid from UK, Avoid if wild |
   | None | `none` | Not rated |
 
+- **The lines** say what to ask for and what to refuse. A fish may have OK
+  ratings and no OK line.
+- **The coasts** name the rings a visitor sees. A ring marked `proposed`
+  or `no_supply` has none.
 - **The guide changes each spring and autumn.** Read every fish again
   then, and set its `as_of` and `checked`. The five counts in
   `tests/verdict/verdict.test.js` change with it.
@@ -334,7 +338,7 @@ has a general quotation. For sustainability it checks that fish and
 entries match one to one, that `word` is one its group allows, that every
 line and every coast has a rating behind it (a line's may be from outside
 the UK, a coast's may not), that a `yes-if` fish has no avoid line, that
-`coasts` names exactly the food's rings, and that `body` is a known
+`coasts` names exactly the rings shown, and that `body` is a known
 source and every rating a whole number from 1 to 5 or a known label. It
 gets the group from `verdict.js` through `tools/fish-groups.js`, and
 fails if Node cannot run it. `tests/data/` breaks an entry each way.

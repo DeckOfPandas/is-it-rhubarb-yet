@@ -357,13 +357,18 @@ def check_fish_ratings(entry, label, problems):
     return sound
 
 
+def is_hidden(v):
+    """A ring no visitor sees."""
+    return v.get("proposed") is True or v.get("no_supply") is True
+
+
 def check_fish_coasts(entry, rings, states, label, problems):
-    """`coasts` names each ring of a food of two rings or more and no other,
-    and a coast shows only states its UK ratings have."""
+    """`coasts` names each ring shown, of a food showing two or more, and no
+    other, and a coast shows only states its UK ratings have."""
     coasts = entry.get("coasts") or {}
     for name in coasts:
         if name not in rings:
-            problems.append(f"{label}: coasts names {name!r}, a ring the food does not have")
+            problems.append(f"{label}: coasts names {name!r}, a ring the food does not show")
     if len(rings) > 1:
         for name in rings:
             if name not in coasts:
@@ -434,7 +439,7 @@ def check_sustainability(entries, foods, known, today, problems, warnings):
             if group == "yes-if" and state == "avoid":
                 problems.append(f"{label}: a yes-if fish has an avoid line")
         uk_states = {state for r, state in zip(e["ratings"], states) if r.get("uk") is not False}
-        rings = [v.get("name") for v in fish[e["slug"]].get("varieties", [])]
+        rings = [v.get("name") for v in fish[e["slug"]].get("varieties", []) if not is_hidden(v)]
         check_fish_coasts(e, rings, uk_states, label, problems)
 
 

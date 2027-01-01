@@ -7,13 +7,22 @@ now is in `docs/design.md` and `docs/data.md`; how to work on it is in
 
 ## 2027-01-01
 
-- **Sea bass is out of season in the South West in weeks 5 to 13.**
+- **Sea bass is out of season on both coasts in weeks 6 to 12.**
   Flying Fish lists it through to May, but boats may not fish for bass in
   February or March, and a fish nobody may land is not in season. The
   Marine Management Organisation's 2026 guidance is the source. No 2027
   rule had been published when this was decided, and the Bass Management
   Group's September 2026 minutes record no agreed change, so check it
-  when one is. The South East ring already had the gap.
+  when one is.
+- **A legal season counts a week with one open day as open** (Helen,
+  10 November 2026). Week 5 ends on 4 February and week 13 on 1 April, so
+  bass is in season in both, though boats are shut for most of each.
+- **A fish's lines say what to ask for and what to refuse, not everything
+  between.** Haddock, herring, whiting and red mullet have OK ratings and
+  no OK line, on purpose, and the checker does not warn about it.
+- **Pollock does not answer to "coley" or "saithe", nor brown shrimp to
+  "prawns".** Each is another species. The Good Fish Guide rates coley on
+  its own page, and a search for it must not get pollock's answer.
 - **A fish's sustainability group is a verdict, so it lives in
   `verdict.js`.** The checker asks it through Node instead of repeating
   the rule in Python.

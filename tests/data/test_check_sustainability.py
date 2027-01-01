@@ -91,7 +91,7 @@ BROKEN = {
     "line with nothing behind it": ([rated(2, lines=[{"state": "ok", "text": "otherwise"}])], "the line 'ok' has no rating behind it"),
     "none line on a rated fish": ([broken(lines=[{"state": "none", "text": "Not covered"}])], "the line 'none' has no rating"),
     "yes-if with an avoid line": ([broken(lines=[{"state": "avoid", "text": "from Iceland"}])], "a yes-if fish has an avoid line"),
-    "coast the food lacks": ([broken(coasts={**SOUND["coasts"], "Rockall": []})], "'Rockall', a ring the food does not have"),
+    "coast the food lacks": ([broken(coasts={**SOUND["coasts"], "Rockall": []})], "'Rockall', a ring the food does not show"),
     "coast left out": ([broken(coasts={"North East": ["best"]})], "coasts misses the ring 'South West'"),
     "coast backed only from abroad": ([broken(coasts={"North East": ["avoid"], "South West": ["ok"]})],
                                       "'North East' shows 'avoid' with no UK rating behind it"),
@@ -137,6 +137,21 @@ def test_a_food_of_one_ring_needs_no_coasts():
     assert check(entry, foods=foods) == ([], [])
     problems, _ = check(entry)
     assert len(problems) == 2, "on a food of two rings, each is missed"
+
+
+@pytest.mark.parametrize("flag", ["proposed", "no_supply"])
+def test_a_ring_no_visitor_sees_has_no_coast(flag):
+    hidden = {"name": "Rockall", flag: True}
+    foods = [{**FOODS[0], "varieties": FOODS[0]["varieties"] + [hidden]}]
+    assert check(SOUND, foods=foods) == ([], []), "and its absence is no fault"
+    problems, _ = check(broken(coasts={**SOUND["coasts"], "Rockall": []}), foods=foods)
+    assert len(problems) == 1 and "'Rockall', a ring the food does not show" in problems[0]
+
+
+@pytest.mark.parametrize("flag", ["proposed", "no_supply"])
+def test_a_food_with_one_ring_shown_needs_no_coasts(flag):
+    foods = [{**FOODS[0], "varieties": [{"name": "North East"}, {"name": "South West", flag: True}]}]
+    assert check({k: v for k, v in SOUND.items() if k != "coasts"}, foods=foods) == ([], [])
 
 
 @pytest.mark.parametrize("today, warns", [(date(2027, 6, 30), False), (date(2027, 7, 1), True), (date(2028, 1, 1), True)])
