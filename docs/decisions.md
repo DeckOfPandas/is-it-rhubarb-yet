@@ -5,6 +5,19 @@ reason, so that nobody relitigates it by accident. What the site does
 now is in `docs/design.md` and `docs/data.md`; how to work on it is in
 `model_instructions/manual.md`. Add to the top.
 
+## 2027-01-01
+
+- **Sea bass is out of season in the South West in weeks 5 to 13.**
+  Flying Fish lists it through to May, but boats may not fish for bass in
+  February or March, and a fish nobody may land is not in season. The
+  Marine Management Organisation's 2026 guidance is the source. No 2027
+  rule had been published when this was decided, and the Bass Management
+  Group's September 2026 minutes record no agreed change, so check it
+  when one is. The South East ring already had the gap.
+- **A fish's sustainability group is a verdict, so it lives in
+  `verdict.js`.** The checker asks it through Node instead of repeating
+  the rule in Python.
+
 ## 2026-10-23
 
 - **A quotation keeps its semicolons.** It is verbatim, so the rule

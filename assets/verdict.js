@@ -353,10 +353,11 @@
     // which: "All year, from the North East and South East". Only when
     // every all-year ring is a coast or a place (`ring: region`); a
     // variety that is in all year (rock oysters, cultivated mushrooms)
-    // makes the food's "All year" its own.
+    // makes the food's "All year" its own, and so do coasts that cover
+    // the year between them with none of them in all year (mackerel).
     if (whole.allYear && whole.verdict === "YES") {
       var allYear = results.filter(function (r) { return r.allYear && r.verdict === "YES"; });
-      if (allYear.length < results.length && allYear.every(function (r) { return r.v.ring === "region" && r.v.name; })) {
+      if (allYear.length && allYear.length < results.length &&allYear.every(function (r) { return r.v.ring === "region" && r.v.name; })) {
         whole.fromRings = allYear.map(function (r) { return r.v.name; });
       }
     }
@@ -633,6 +634,29 @@
     return mid && !v.cultivar ? s.charAt(0).toLowerCase() + s.slice(1) : s;
   }
 
+  // --- Sustainability -------------------------------------------------------
+  // A second kind of verdict, for fish alone, from an entry of
+  // sustainability.yml. It restates the Good Fish Guide and knows nothing
+  // of the week.
+  //
+  // One rating's state: "best" (1 and 2), "ok" (3 and 4) or "avoid" (5),
+  // or the guide's own label where it shows no number; "" for neither.
+  var LABEL_STATE = { "Best Choice": "best", "OK": "ok", "Avoid": "avoid" };
+  function ratingState(r) {
+    if (typeof r.rating === "number") return r.rating <= 2 ? "best" : r.rating <= 4 ? "ok" : "avoid";
+    return LABEL_STATE[r.label] || "";
+  }
+  // A fish's group, from its UK ratings (`uk: false` is left out):
+  // "yes-if" some best and no avoid, "depends" some best and some avoid,
+  // "ok" no best but some OK, "avoid" nothing but avoid, "none" unrated.
+  function fishGroup(entry) {
+    var has = {};
+    entry.ratings.forEach(function (r) { if (r.uk !== false) has[ratingState(r)] = true; });
+    if (has.best) return has.avoid ? "depends" : "yes-if";
+    if (has.ok) return "ok";
+    return has.avoid ? "avoid" : "none";
+  }
+
   // --- A season in months ---------------------------------------------------
   // The in-season weeks of the given rings as a sentence's months: "July
   // to October", "all year", "May to July and October to March", each
@@ -782,6 +806,7 @@
     startDate: startDate, endDate: endDate, midOfWeek: midOfWeek, midOfToday: midOfToday,
     phrase: phrase, dateLine: dateLine, daysTo: daysTo, bandOf: bandOf,
     timing: timing, varietyLabel: varietyLabel, varietySaid: varietySaid, foodSaid: foodSaid, seasonWords: seasonWords,
+    ratingState: ratingState, fishGroup: fishGroup,
     nowLists: nowLists, flatten: flatten, azList: azList, byPhrase: byPhrase, pickQuote: pickQuote
   };
 }));
