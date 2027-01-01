@@ -127,6 +127,33 @@ photographs it.
 </section>
 
 <section class="ks-section">
+  <h2 class="ks-title">A fish: the second verdict, its symbols, a coast's ratings</h2>
+  {%- assign fish0 = site.data.foods | where: "slug", "skates-rays" | first -%}
+  {%- assign fish1 = site.data.foods | where: "slug", "sardines" | first -%}
+  {%- assign rated0 = site.data.sustainability | where: "slug", fish0.slug | first -%}
+  {%- assign rated1 = site.data.sustainability | where: "slug", fish1.slug | first -%}
+  {%- assign baked0 = baked.foods[fish0.slug] -%}
+  {%- assign baked1 = baked.foods[fish1.slug] %}
+  <div class="ks-states">
+    <div>{% include second-verdict.html s=rated0 ask=baked0.sustainability.ask %}</div>
+    <div>{% include second-verdict.html s=rated1 ask=baked1.sustainability.ask %}</div>
+  </div>
+  <p class="ks-row">{% include icons/fish-best.svg label="Best Choice" %}{% include icons/fish-ok.svg label="OK" %}{% include icons/fish-avoid.svg label="Avoid" %}{% include icons/fish-none.svg label="Not rated" %}</p>
+  <div class="ks-states">
+  {%- for s in states -%}
+    <div class="ks-state is-{{ s }}">
+      <p class="ks-state-name">{{ s }}</p>
+      <ol class="ring-list has-ratings">
+      {%- for v in fish0.varieties -%}
+        <li style="{% include variety-style.html food=fish0 v=v %}">{% include ring-row.html v=v words="All year" coasts=rated0.coasts %}</li>
+      {%- endfor -%}
+      </ol>
+    </div>
+  {%- endfor -%}
+  </div>
+</section>
+
+<section class="ks-section">
   <h2 class="ks-title">Links and controls</h2>
   <div class="ks-states">
   {%- for s in states -%}

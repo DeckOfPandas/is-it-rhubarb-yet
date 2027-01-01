@@ -23,6 +23,14 @@ now is in `docs/design.md` and `docs/data.md`; how to work on it is in
 - **Pollock does not answer to "coley" or "saithe", nor brown shrimp to
   "prawns".** Each is another species. The Good Fish Guide rates coley on
   its own page, and a search for it must not get pollock's answer.
+- **A fish's page gives a second verdict, and its word is in ink.** A
+  verdict is otherwise in the food's colour, but two answers in one
+  colour read as one, and AVOID FROM UK in cod's green looks like good
+  news. The fish symbols beside it say a rating by shape, never by
+  colour: no traffic lights.
+- **A fish has no counter line.** The second verdict replaced every one.
+  No other food has a `buy` line, but the field stays for one that needs
+  it.
 - **A fish's sustainability group is a verdict, so it lives in
   `verdict.js`.** The checker asks it through Node instead of repeating
   the rule in Python.

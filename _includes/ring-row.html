@@ -1,0 +1,17 @@
+{%- comment -%}
+One row of a food's ring list, a button that lights its ring: a swatch, the
+ring's name and its phrase, then on a fish the guide's ratings for that
+coast, each a symbol over its words. A coast with no rating has no symbol.
+Expects: v, the ring (every ring of a food with two or more is named);
+words, its phrase; coasts, the fish's own in sustainability.yml, or nil.
+{%- endcomment -%}
+<button type="button" class="ring-row" aria-pressed="false"><span class="swatch" aria-hidden="true"></span><span class="ring-text"><span class="line-name">{{ include.v.name }}</span> <span class="sep" aria-hidden="true">·</span> <span class="ring-words">{{ include.words }}</span></span>
+{%- if include.coasts -%}
+  {%- assign ring_name = include.v.name -%}
+  {%- assign ring_states = include.coasts[ring_name] %} <span class="ring-ratings">
+  {%- for state in ring_states -%}
+    <span class="ring-rating">{% include icons/fish-{{ state }}.svg %} <span>{% include fish-state.html state=state %}</span></span>{{ " " }}
+  {%- endfor -%}
+  </span>
+{%- endif -%}
+</button>

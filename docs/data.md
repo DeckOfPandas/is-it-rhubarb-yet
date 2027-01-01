@@ -52,7 +52,7 @@ A real entry, cut down, with the optional fields marked:
   sources: [ncgm, defra, bap]   # keys in sources.yml
   notes:
     - "British Apples & Pears lists Bramleys as available all year, harvested in August and September and the rest from storage."
-  # buy: "What to ask for at the counter."  optional
+  # buy: "What to ask for at the counter."  optional, never on a fish
   # aliases: [zucchini]                     optional, this food's own
   # also: [mushrooms]                       optional, shared broader words
   # unsold: "It cannot be sold …"           optional: always NO, this line
@@ -154,12 +154,13 @@ A ring of the food itself, as a fish's coasts or a glasshouse crop has:
   alias unique across foods and never-foods, and no `also` word may be
   someone's alias.
 - **`sources`** on a food is every source it cites: its rings' and its
-  notes' (lobster's size rule cites `defra_lobster`, every counter line
-  `mcs`). On a ring, its own, each of which the food's list must carry;
+  notes' (lobster's size rule cites `defra_lobster`), and on a fish
+  `mcs`, for its second verdict. On a ring, its own, each of which the food's list must carry;
   a ring with none inherits the food's. There is no singular `source`
   or `note` any more. `notes` are sentences shown with the data on the
-  food page, the food's then each ring's; `buy` is the counter note (for
-  fish, from the Good Fish Guide). Every one of them is printed for
+  food page, the food's then each ring's; `buy` is the counter note, which
+  no food has now: a fish's advice is its second verdict, from
+  `sustainability.yml`. Every one of them is printed for
   visitors, so a note is a sentence a visitor can use, never a working
   note; the checker warns on one that opens with a working word.
 - **Reserved slugs** that no food may take are listed in
@@ -252,8 +253,9 @@ words holding throughout, and no "undefined" in any of them.
 
 `_data/sustainability.yml` holds the Marine Conservation Society's
 ratings, and the words the site says them in. The site restates and
-credits the guide and never rates anything itself. No page shows it yet:
-fish `buy` lines still carry the guide's advice.
+credits the guide and never rates anything itself. It is the fish page's
+second verdict and its coasts' ratings (`docs/design.md`, Food page), and
+`sustainability` in the fish's own JSON.
 
 ```yaml
 - slug: cod
@@ -279,7 +281,9 @@ fish `buy` lines still carry the guide's advice.
   counts towards nothing else.
 - **The group** is worked out from the UK ratings by `fishGroup` in
   `verdict.js` and baked to `baked.json` as the food's
-  `sustainability.group`. It decides which words an entry may use:
+  `sustainability.group`, beside its question, `ask` (`fishQuestion`:
+  "Should it be haddock?", or "And should it be?" under a NO). The group
+  decides which words an entry may use:
 
   | UK ratings | Group | `word` may be |
   |---|---|---|
@@ -291,7 +295,9 @@ fish `buy` lines still carry the guide's advice.
 
 - **The lines** say what to ask for and what to refuse. A fish may have OK
   ratings and no OK line.
-- **The coasts** name the rings a visitor sees. A ring marked `proposed`
+- **The coasts** are the one judgement here: the guide rates stocks, not
+  coasts, so each is a reading of which stocks that coast lands. They name
+  the rings a visitor sees, and an empty list shows no symbol. A ring marked `proposed`
   or `no_supply` has none.
 - **The guide changes each spring and autumn.** Read every fish again
   then, and set its `as_of` and `checked`. The five counts in
@@ -305,7 +311,9 @@ fish `buy` lines still carry the guide's advice.
   `_site` after Jekyll by `tools/food-json.js`: the food's data as
   `foods.yml` has it, plus `asOf` (the build day and its week, the
   baked verdict and date line, the season in months, a line per ring),
-  read from `_data/baked.json` and never recomputed. A never-food reads
+  read from `_data/baked.json` and never recomputed. A fish's also has
+  `sustainability`: its `group`, `word`, `lines` and `edition`, which
+  `foods.json` and `search.json` leave out. A never-food reads
   NEVER with its line. The Source data page says what the fields mean.
 - `search.json`: what the header search and the not-found page match
   against: every food and never-food with its name, its varieties as
@@ -363,8 +371,8 @@ Apples & Pears and growers; fungi from First Nature and foraged plants
 from Forestheart and common knowledge; herbs common knowledge; fish from
 three fishmongers on three coasts (Flying Fish Seafoods, Brighton &
 Newhaven Fish Sales, Northumberland Seafood), Seafish and the law, with
-fish counter lines from the Marine Conservation Society's Good Fish
-Guide; game from BASC, and lamb, goose and turkey from industry bodies
+each fish's second verdict from the Marine Conservation Society's Good
+Fish Guide; game from BASC, and lamb, goose and turkey from industry bodies
 and butchers. A food whose only source is `general` is still to be
 checked; the checker warns on each.
 

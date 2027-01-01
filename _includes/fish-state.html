@@ -1,0 +1,5 @@
+{%- comment -%}
+The Good Fish Guide's words for a state in sustainability.yml; nothing for
+"none", a fish it does not rate. Expects: state.
+{%- endcomment -%}
+{%- case include.state -%}{%- when "best" -%}Best Choice{%- when "ok" -%}OK{%- when "avoid" -%}Avoid{%- endcase -%}

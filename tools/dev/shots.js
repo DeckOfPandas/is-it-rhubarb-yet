@@ -21,10 +21,11 @@
 // home-search-never-390-dark.png. The food pages are picked for the date
 // from the site's own foods.json and assets/verdict.js: the first food in
 // data order that is YES, NO, JUST and NEARLY (not rhubarb), the first
-// never-food, rhubarb itself, the first food with a buy note and the first
-// whose source is general. Then the food page's three shapes at 390 and
-// 1280: raspberries (one ring), apples (many varieties) and cod (coasts),
-// and celeriac on a day in May, when it is YES-ISH. Motion is reduced, so
+// never-food, rhubarb itself and the first whose source is general. Then
+// the food page's shapes at 390 and 1280: raspberries (one ring), apples
+// (many varieties), and cod and sardines (coasts, and a second verdict
+// with a full stop and without), and celeriac on a day in May, when it is
+// YES-ISH. Motion is reduced, so
 // the wheel's hand and the hero's caret hold still. The sticky header is
 // unstuck for the shots.
 //
@@ -70,8 +71,6 @@ async function pickFoods(base, day) {
   const never = search.find((i) => i.never);
   if (never) picks.push([`food-never-${never.slug}`, never.slug, true]);
   picks.push(['food-varieties-rhubarb', 'rhubarb', true]);
-  const buy = first((f) => f.buy);
-  if (buy) picks.push([`food-buy-${buy.slug}`, buy.slug, false]);
   const general = first((f) => f.source === 'general');
   if (general) picks.push([`food-general-${general.slug}`, general.slug, false]);
   return picks;
@@ -132,8 +131,8 @@ async function pickFoods(base, day) {
       await shot('home-search-never', '', { both: true, act: type('banana') });
       await shot('home-search-unknown', '', { act: type('zzz') });
       for (const [name, slug, both] of foodPages) await shot(name, `${slug}/`, { both });
-      // The food page's three shapes: one ring, many varieties, coasts.
-      for (const slug of ['raspberries', 'apples', 'cod']) {
+      // The food page's shapes: one ring, many varieties, coasts.
+      for (const slug of ['raspberries', 'apples', 'cod', 'sardines']) {
         await shot(`food-shape-${slug}`, `${slug}/`, { both: true, widths: [390, 1280] });
       }
       await shot('now-this-week', 'now/', { both: true });

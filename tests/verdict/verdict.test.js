@@ -603,6 +603,16 @@ test("a fish's group comes from its UK ratings", () => {
   assert.equal(group({ label: "Best Choice" }, { label: "OK" }), "yes-if", "a label counts as a number does");
 });
 
+test("the second question follows the first one's answer", () => {
+  const cod = { slug: "cod", name: "Cod" };
+  for (const verdict of ["YES", "JUST", "YES-ISH", "NEARLY"]) assert.equal(V.fishQuestion(cod, verdict), "Should it be cod?", verdict);
+  assert.equal(V.fishQuestion(cod, "NO"), "And should it be?");
+  assert.equal(V.fishQuestion({ name: "John Dory", said: "John Dory" }, "YES"), "Should it be John Dory?");
+  const salmon = bySlug["wild-salmon"];
+  assert.equal(verdictOf("wild-salmon").verdict, "NO");
+  assert.equal(V.fishQuestion(salmon, "NO"), "Should it be wild salmon?", "a food that cannot be sold is always NO, so its question names it");
+});
+
 test("the 43 fish fall into five groups of 12, 11, 14, 5 and 1", () => {
   const entries = loadYaml(path.join(DATA, "sustainability.yml"));
   const counts = { "yes-if": 0, depends: 0, ok: 0, avoid: 0, none: 0 };
