@@ -194,7 +194,8 @@ statement):
   A food in all year from some coasts and not others says which: "All
   year, from the North East and South East", only when every all-year
   ring is a `ring: region`; rock oysters make oysters' "All year" its
-  own.
+  own. Coasts that cover the year between them, with none in all year
+  (mackerel), say "All year." alone.
 - **Today is the UK's day.** `ukToday` reads the date in Europe/London
   from the clock, so a visitor east or west of it is answered for the
   day it is here, and a build at 03:30 UTC in summer for the day it

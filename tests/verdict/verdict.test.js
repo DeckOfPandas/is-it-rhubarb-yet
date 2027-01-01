@@ -62,6 +62,29 @@ test("every food and every variety has a verdict and a date phrase in every week
   assert.deepEqual(missing, []);
 });
 
+test("no food or ring says undefined, null or NaN in any week", () => {
+  const wrong = [];
+  for (const f of foods) {
+    for (let w = 1; w <= 52; w++) {
+      const today = V.midOfToday(w, YEAR);
+      const fv = V.foodVerdict(f, w);
+      for (const r of [fv.whole, ...fv.varieties]) {
+        const line = V.dateLine(r, YEAR, today);
+        if (/undefined|null|NaN/.test(line)) wrong.push(`${f.slug}${r === fv.whole ? "" : "/" + r.name} week ${w}: ${line}`);
+      }
+    }
+  }
+  assert.deepEqual(wrong, []);
+});
+
+test("coasts that cover the year between them, none alone, say All year and name none", () => {
+  const coast = (name, ...weeks) => ({ name, ring: "region", weeks });
+  const food = { name: "T", slug: "t", colour: "#000000", varieties: [
+    coast("South East", [1, 30, "in"]), coast("South West", [25, 52, "in"])] };
+  for (const w of [1, 27, 52]) assert.equal(V.dateLine(V.foodVerdict(food, w).whole, YEAR, V.midOfToday(w, YEAR)), "All year.");
+  assert.equal(V.dateLine(verdictOf("mackerel").whole, YEAR, TODAY), "All year.");
+});
+
 test("leap years: the grid is by day of year, week 52 takes nine days", () => {
   assert.equal(V.weekOf(new Date(2028, 11, 31)), 52);
   assert.equal(V.weekOf(new Date(2028, 11, 23)), 52);
