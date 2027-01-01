@@ -2312,10 +2312,10 @@
   colour: "#5a76af"
   text_on_shed: "#617eb7"
   text_on_custard: "#526da6"
-  sources: [bnfs, ffs, seafish, mcs]
+  sources: [bnfs, ffs, mmo_bass, seafish, mcs]
   notes:
     - "Wild, line-caught; poor through the summer."
-    - "Brighton & Newhaven marks February and March out of season, which matches the commercial bass closure of recent years."
+    - "Boats may not fish for bass in February or March, by the Marine Management Organisation's 2026 rules. Flying Fish lists it as in season then, and Brighton & Newhaven does not."
   buy: "Good Fish Guide, October 2026: a best choice (rated 2) when it is caught by handline in the North Sea, the Irish Sea, the Channel, the Bristol Channel or the Celtic Sea. Other stocks and methods rate from 2 to 5, so ask where and how it was caught."
   varieties:
     - name: "South East"
@@ -2327,9 +2327,10 @@
         - [14, 52, in]
     - name: "South West"
       ring: region
-      sources: [ffs]
+      sources: [ffs, mmo_bass]
       weeks:
-        - [1, 22, in]
+        - [1, 4, in]
+        - [14, 22, in]
         - [40, 52, in]
 
 - name: "Sardines"

@@ -338,6 +338,20 @@ test("a fish answers for all its coasts together", () => {
   assert.equal(V.phrase(sw, YEAR, TODAY), "A week or two left", "its Cornish ring still has its own season, to week 43");
 });
 
+test("sea bass is out of season on every coast while boats may not fish for it, weeks 5 to 13", () => {
+  for (let w = 1; w <= 52; w++) {
+    const closed = w >= 5 && w <= 13;
+    assert.equal(V.timelineOf(bySlug["sea-bass"]).timeline[w], closed ? "" : "in", "week " + w);
+  }
+  const say = (m, d) => {
+    const today = on(2027, m, d), fv = verdictOf("sea-bass", V.weekOf(today));
+    return fv.verdict + " " + V.dateLine(fv.whole, 2027, today);
+  };
+  assert.equal(say(1, 1), "YES Two or three weeks left.");
+  assert.equal(say(1, 29), "NO Back in April.");
+  assert.equal(say(4, 2), "YES Until late January.");
+});
+
 test("rings run from the longest season to the shortest, ties in data order", () => {
   const food = { name: "T", varieties: [
     { name: "A", weeks: [[1, 10, "in"]] }, { name: "B", weeks: [[1, 20, "in"], [21, 30, "store"]] },

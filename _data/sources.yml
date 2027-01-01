@@ -255,6 +255,13 @@
   kind: fish
   rank: 5
 
+- key: mmo_bass
+  name: "Marine Management Organisation: Bass fishing guidance 2026"
+  short: "Marine Management Organisation"
+  url: "https://www.gov.uk/government/publications/bass-industry-guidance-2026/bass-fishing-guidance-2025"
+  kind: fish
+  rank: 13
+
 - key: msc_sardine
   name: "MSC: Cornish sardine fishery"
   short: "MSC"
