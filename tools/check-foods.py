@@ -1,5 +1,6 @@
 """Validate the data files: _data/foods.yml, groups.yml, never.yml, quotes.yml,
-sources.yml and the _foods/, _remind/, _wheels/ and _never/ stubs.
+sources.yml, sustainability.yml and the _foods/, _remind/, _wheels/ and _never/
+stubs.
 
 usage: python3 -I tools/check-foods.py
 
@@ -21,7 +22,13 @@ ring may have its own, each of which the food's list must also carry; a
 ring without any inherits the food's. The singular `source` and `note`
 keys are gone: `sources` and `notes` everywhere.
 
-Warnings (printed, never failing): a source key nothing cites and no
+Sustainability: every fish has an entry and every entry a fish; its word is
+one its group allows, the group coming from assets/verdict.js through node
+tools/fish-groups.js; every line and coast has a rating behind it; its coasts
+are the food's rings. Without Node this is a problem, not a skipped check.
+
+Warnings (printed, never failing): a guide edition over EDITION_MONTHS
+months old; a source key nothing cites and no
 entry marks `pending`; a just-about run touching no in-season run, or
 nine weeks or longer; a note beginning with a working word; two foods'
 colours within CROSS_DISTANCE OKLab units, with one count of the pairs
@@ -33,6 +40,7 @@ import json
 import re
 import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -41,6 +49,7 @@ GROUPS_FILE = ROOT / "_data" / "groups.yml"
 NEVER_FILE = ROOT / "_data" / "never.yml"
 QUOTES_FILE = ROOT / "_data" / "quotes.yml"
 SOURCES_FILE = ROOT / "_data" / "sources.yml"
+SUSTAINABILITY_FILE = ROOT / "_data" / "sustainability.yml"
 STUBS = ROOT / "_foods"
 REMIND = ROOT / "_remind"
 WHEELS = ROOT / "_wheels"
@@ -83,6 +92,20 @@ LONG_AVAIL = 9
 # for a visitor.
 WORKING_WORDS = re.compile(r"^(fudge|todo|tbc|tbd|xxx|verify|check|fix|fixme|note to self)\b", re.I)
 SWEEP = ROOT / "tools" / "sweep-verdicts.js"
+FISH_GROUPS = ROOT / "tools" / "fish-groups.js"
+# The words a fish's second verdict may be, by its group.
+FISH_WORDS = {
+    "yes-if": {"Yes if"},
+    "depends": {"Depends where", "Depends which"},
+    "ok": {"OK at best"},
+    "avoid": {"Avoid", "Avoid from UK", "Avoid if wild"},
+    "none": {"Not rated"},
+}
+FISH_KEYS = ("body", "as_of", "checked", "pages", "word", "lines", "ratings")
+EDITION = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
+# The guide changes each spring and autumn, so an edition older than this
+# has been superseded.
+EDITION_MONTHS = 8
 
 
 def load(path):
@@ -309,6 +332,112 @@ def check_short(item, label, problems, warnings):
         warnings.append(f"{label}: short {short!r} is {len(short)} characters, over {SHORT_MAX}")
 
 
+def fish_groups(entries):
+    """Each entry's group and its ratings' states, from the rule in
+    assets/verdict.js under Node. Raises if Node cannot run it."""
+    return json.loads(subprocess.check_output(["node", str(FISH_GROUPS)], input=json.dumps(entries), text=True))
+
+
+def check_fish_ratings(entry, label, problems):
+    """Each rating is a whole number from 1 to 5, or else a label; `uk` is
+    false or left out."""
+    sound = True
+    for r in entry["ratings"]:
+        stock = r.get("stock", "?")
+        if "rating" in r:
+            if type(r["rating"]) is not int or not 1 <= r["rating"] <= 5:
+                problems.append(f"{label}: rating {r['rating']!r} for {stock!r} is not a whole number from 1 to 5")
+                sound = False
+        elif "label" not in r:
+            problems.append(f"{label}: {stock!r} has neither a rating nor a label")
+            sound = False
+        if "uk" in r and r["uk"] is not False:
+            problems.append(f"{label}: uk is false or left out, for {stock!r}")
+            sound = False
+    return sound
+
+
+def check_fish_coasts(entry, rings, states, label, problems):
+    """`coasts` names each ring of a food of two rings or more and no other,
+    and a coast shows only states its UK ratings have."""
+    coasts = entry.get("coasts") or {}
+    for name in coasts:
+        if name not in rings:
+            problems.append(f"{label}: coasts names {name!r}, a ring the food does not have")
+    if len(rings) > 1:
+        for name in rings:
+            if name not in coasts:
+                problems.append(f"{label}: coasts misses the ring {name!r}")
+    for name, shown in coasts.items():
+        for state in shown:
+            if state not in states:
+                problems.append(f"{label}: {name!r} shows {state!r} with no UK rating behind it")
+
+
+def check_sustainability(entries, foods, known, today, problems, warnings):
+    """Every rule for sustainability.yml. `foods` is foods.yml, `known` the
+    source keys, `today` the day an edition's age is counted from."""
+    fish = {f["slug"]: f for f in foods if f.get("group") == "fish"}
+    seen = set()
+    sound = []
+    for e in entries:
+        slug = e.get("slug")
+        label = f"sustainability/{slug}"
+        if slug in seen:
+            problems.append(f"{label}: a second entry")
+            continue
+        seen.add(slug)
+        if slug not in fish:
+            problems.append(f"{label}: no such fish in the data file")
+            continue
+        missing = [k for k in FISH_KEYS if k not in e]
+        if missing:
+            problems.append(f"{label}: missing {', '.join(missing)}")
+            continue
+        if e["body"] not in known:
+            problems.append(f"{label}: unknown source {e['body']!r}")
+        if not EDITION.match(str(e["as_of"])):
+            problems.append(f"{label}: as_of is an edition, \"YYYY-MM\", not {e['as_of']!r}")
+        if check_fish_ratings(e, label, problems):
+            sound.append(e)
+    for slug in sorted(set(fish) - seen):
+        problems.append(f"{fish[slug]['name']}: a fish with no entry in sustainability.yml")
+
+    old = {}
+    for e in entries:
+        as_of = str(e.get("as_of", ""))
+        if EDITION.match(as_of):
+            year, month = map(int, as_of.split("-"))
+            if (today.year - year) * 12 + today.month - month > EDITION_MONTHS:
+                old[as_of] = old.get(as_of, 0) + 1
+    for as_of, n in sorted(old.items()):
+        warnings.append(f"sustainability.yml: {n} fish rated from the guide's {as_of} edition, over {EDITION_MONTHS} months old")
+
+    try:
+        groups = fish_groups(sound)
+    except (OSError, subprocess.CalledProcessError) as error:
+        problems.append(f"sustainability.yml: node tools/fish-groups.js would not run, so no word or line is checked: {error}")
+        return
+    for e in sound:
+        label = f"sustainability/{e['slug']}"
+        group, states = groups[e["slug"]]["group"], groups[e["slug"]]["states"]
+        for r, state in zip(e["ratings"], states):
+            if not state:
+                problems.append(f"{label}: unknown label {r['label']!r} for {r.get('stock', '?')!r}")
+        if e["word"] not in FISH_WORDS[group]:
+            problems.append(f"{label}: word {e['word']!r} is not for the group {group!r}, which allows {sorted(FISH_WORDS[group])}")
+        for line in e["lines"]:
+            state = line.get("state")
+            # A "none" line says the guide rates no UK stock, which the group says too.
+            if state not in states and not (state == "none" and group == "none"):
+                problems.append(f"{label}: the line {state!r} has no rating behind it")
+            if group == "yes-if" and state == "avoid":
+                problems.append(f"{label}: a yes-if fish has an avoid line")
+        uk_states = {state for r, state in zip(e["ratings"], states) if r.get("uk") is not False}
+        rings = [v.get("name") for v in fish[e["slug"]].get("varieties", [])]
+        check_fish_coasts(e, rings, uk_states, label, problems)
+
+
 def main() -> int:
     foods = load(DATA)
     groups = {g["key"] for g in load(GROUPS_FILE)}
@@ -460,6 +589,10 @@ def main() -> int:
                 warnings.append(f"{la}: {a} is {d:.1f} from {lb} {b}")
     if near:
         warnings.append(f"{near} pairs of foods' colours within {CROSS_NEAR} OKLab units of each other")
+
+    sustainability = load(SUSTAINABILITY_FILE)
+    check_sustainability(sustainability, foods, known, date.today(), problems, warnings)
+    used_keys.update(e.get("body") for e in sustainability)
 
     # A source nothing cites, unless it is marked pending.
     for s in sources:

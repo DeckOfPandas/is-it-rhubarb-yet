@@ -27,6 +27,9 @@ is `docs/design.md`; the decision log is `docs/decisions.md`.
   the checker would otherwise warn about. The page's lists are
   generated from it. `general` is common knowledge, not yet checked,
   with no address and no kind.
+- `_data/sustainability.yml` restates the Good Fish Guide for every food
+  in the group `fish`, one entry each (see Fish sustainability). Its
+  header is the schema.
 - Stubs, one per food, which the checker requires: `_foods/<slug>.md`
   (the page at `/<slug>/`), `_remind/<slug>.ics` (the food's calendar at
   `/remind/<slug>.ics`), `_wheels/<slug>.svg` (a standalone SVG of the
@@ -243,7 +246,52 @@ statement):
 Tests: `node --test tests/verdict/verdict.test.js` checks the grid, the
 cases in the scope document, and that every food and ring has a verdict
 and a date phrase in every week, with the verdict order and the storage
-words holding throughout.
+words holding throughout, and no "undefined" in any of them.
+
+## Fish sustainability
+
+`_data/sustainability.yml` holds the Marine Conservation Society's
+ratings, and the words the site says them in. The site restates and
+credits the guide and never rates anything itself. No page shows it yet:
+fish `buy` lines still carry the guide's advice.
+
+```yaml
+- slug: cod
+  body: mcs                     # a key in sources.yml
+  as_of: "2026-10"              # the guide's edition
+  checked: "2027-01-01"         # the day its ratings were last read
+  pages:                        # the guide's own pages for it
+    - "https://www.mcsuk.org/goodfishguide/species/atlantic-cod/"
+  word: "Avoid from UK"         # the second verdict
+  lines:                        # best, ok, avoid or none, in order
+    - { state: avoid, strong: "Avoid", text: "every cod from UK waters" }
+    - { state: best, strong: "Best Choice", text: "if it’s Icelandic, line- or net-caught and MSC-certified" }
+  ratings:                      # one per entry in the guide
+    - { rating: 5, stock: "Irish Sea", method: "otter trawl" }
+    - { rating: 2, stock: "Iceland, MSC-certified", method: "longline", uk: false }
+  coasts:                       # a food of two rings or more: each ring's states
+    "North East": [avoid]
+```
+
+- **A rating** of 1 or 2 is Best Choice, 3 or 4 OK, 5 Avoid. Where the
+  guide shows no number, `label` says which.
+- **`uk: false`** marks a source outside the UK. It may have a line, and
+  counts towards nothing else.
+- **The group** is worked out from the UK ratings by `fishGroup` in
+  `verdict.js` and baked to `baked.json` as the food's
+  `sustainability.group`. It decides which words an entry may use:
+
+  | UK ratings | Group | `word` may be |
+  |---|---|---|
+  | Some best, no avoid | `yes-if` | Yes if |
+  | Some best, some avoid | `depends` | Depends where, Depends which |
+  | No best, some OK | `ok` | OK at best |
+  | All avoid | `avoid` | Avoid, Avoid from UK, Avoid if wild |
+  | None | `none` | Not rated |
+
+- **The guide changes each spring and autumn.** Read every fish again
+  then, and set its `as_of` and `checked`. The five counts in
+  `tests/verdict/verdict.test.js` change with it.
 
 ## Endpoints built from the data
 
@@ -276,14 +324,22 @@ words holding throughout.
 
 ## Checking the data
 
-`python3 -I tools/check-foods.py` validates all five data files and the
+`python3 -I tools/check-foods.py` validates all six data files and the
 stubs: the shape of every entry, the week ranges, the colour rules, the
 text colours, the `said`, `cultivar`, `ring`, `lead`, `short`, `aliases`
 and `also` fields, the source keys (a ring's within its food's, no
 empty list, no name twice once folded, no food whose every ring is
 `lead: false`), the reserved slugs, every stub, and that every verdict
-has a general quotation. Problems fail; warnings print: a source nothing
-cites (unless `pending`), a just-about run touching no season or nine
+has a general quotation. For sustainability it checks that fish and
+entries match one to one, that `word` is one its group allows, that every
+line and every coast has a rating behind it (a line's may be from outside
+the UK, a coast's may not), that a `yes-if` fish has no avoid line, that
+`coasts` names exactly the food's rings, and that `body` is a known
+source and every rating a whole number from 1 to 5 or a known label. It
+gets the group from `verdict.js` through `tools/fish-groups.js`, and
+fails if Node cannot run it. `tests/data/` breaks an entry each way.
+Problems fail; warnings print: a guide edition over eight months old, a
+source nothing cites (unless `pending`), a just-about run touching no season or nine
 weeks or longer, a note opening with a working word, two foods' colours
 within 2 OKLab units (and a count of the pairs within 4), and a
 whole-food verdict lasting one week, which `tools/sweep-verdicts.js`
@@ -339,43 +395,23 @@ their own terms.
 5. A renamed food keeps its old address as a page that forwards (copy
    `grey-squirrel/index.html`), and the old slug joins `RESERVED_SLUGS`.
 
-## Coming: sustainability and carbon
+## Coming: carbon
 
-The bundle's `sustainability.json` and `emissions.json` are not in the
-data yet. `sustainability-and-carbon/index.html` is their reference
-page, "Information coming soon.", `noindex` and linked from nowhere
-until then; its slug is reserved. Fish `buy` lines already carry the
-Good Fish Guide's advice.
+The bundle's `emissions.json` is not in the data yet.
+`sustainability-and-carbon/index.html` is its reference page,
+"Information coming soon.", `noindex` and linked from nowhere until
+then; its slug is reserved.
 
-The shape they will take, decided before they land so that they are
-not merged into `foods.yml` (which would weigh down `foods.json` for
-every visitor and tangle two kinds of data): each in its own file under
-`_data/`, keyed by slug, checked by `tools/check-foods.py` against the
-foods and the source register.
+The shape it will take, decided before it lands so that it is not merged
+into `foods.yml` (which would weigh down `foods.json` for every visitor
+and tangle two kinds of data): its own file under `_data/`, keyed by
+slug, checked by `tools/check-foods.py` against the foods and the source
+register, as sustainability is.
 
 ```yaml
-# _data/sustainability.yml: a rating per stock and gear, dated, since
-# the Good Fish Guide changes twice a year.
-- slug: cod
-  body: mcs                      # a key in sources.yml
-  as_of: 2026-10
-  ratings:
-    - ring: South West           # optional: a ring's name
-      stock: "Celtic Sea"
-      method: "Hook & line"
-      rating: 2                  # 1 to 5, as the guide scores
-      label: "Best Choice"
-      url: https://…
-  best: "MSC line-caught Icelandic cod"
-  labels: [msc]                  # marks worth asking for
-
 # _data/emissions.yml: per food, not per ring.
 - slug: beef
   kg_co2e_per_kg: 60
   source: owid                   # a key in sources.yml
   scope: "farm to retail, global mean"
 ```
-
-With the ratings structured, a `buy` line keeps only the advice and the
-template writes the rating line; the ring list can show a rating beside
-a coast; the reference page is a table from the data.

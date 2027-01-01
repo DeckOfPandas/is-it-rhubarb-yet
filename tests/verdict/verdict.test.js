@@ -564,6 +564,37 @@ test("on the way out groups by distance alone: the tail and the sequel are aside
   V.byPhrase(now.onway).forEach((g) => assert.match(g.phrase, /^(A few days away|A week or two away|Two or three weeks away|From |In |Next )/, g.phrase));
 });
 
+test("a rating's state is its number, or its label where there is none", () => {
+  assert.deepEqual([1, 2, 3, 4, 5].map((rating) => V.ratingState({ rating })), ["best", "best", "ok", "ok", "avoid"]);
+  assert.deepEqual(["Best Choice", "OK", "Avoid"].map((label) => V.ratingState({ label })), ["best", "ok", "avoid"]);
+  assert.equal(V.ratingState({ rating: 5, label: "OK" }), "avoid", "a number beats a label");
+  assert.equal(V.ratingState({ stock: "North Sea" }), "");
+});
+
+test("a fish's group comes from its UK ratings", () => {
+  const group = (...ratings) => V.fishGroup({ ratings: ratings.map((r) => (typeof r === "number" ? { rating: r } : r)) });
+  const abroad = (rating) => ({ rating, uk: false });
+  assert.equal(group(2), "yes-if");
+  assert.equal(group(1, 3, 4), "yes-if", "some best, no avoid");
+  assert.equal(group(2, 5), "depends", "some best, some avoid");
+  assert.equal(group(2, 3, 5), "depends");
+  assert.equal(group(3), "ok");
+  assert.equal(group(4, 5), "ok", "no best, some OK");
+  assert.equal(group(5, 5), "avoid", "all avoid");
+  assert.equal(group(), "none");
+  assert.equal(group(5, abroad(2)), "avoid", "a source outside the UK never counts");
+  assert.equal(group(1, abroad(5)), "yes-if");
+  assert.equal(group(abroad(1)), "none");
+  assert.equal(group({ label: "Best Choice" }, { label: "OK" }), "yes-if", "a label counts as a number does");
+});
+
+test("the 43 fish fall into five groups of 12, 11, 14, 5 and 1", () => {
+  const entries = loadYaml(path.join(DATA, "sustainability.yml"));
+  const counts = { "yes-if": 0, depends: 0, ok: 0, avoid: 0, none: 0 };
+  entries.forEach((s) => { counts[V.fishGroup(s)]++; });
+  assert.deepEqual(counts, { "yes-if": 12, depends: 11, ok: 14, avoid: 5, none: 1 });
+});
+
 test("quotations are stable for a food for a week and prefer pinned lines", () => {
   const quotes = {
     yes: [{ text: "a", by: "x" }, { text: "b", by: "y" }, { text: "p", by: "z", foods: ["rhubarb"] }],
