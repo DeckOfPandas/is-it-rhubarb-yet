@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://deckofpandas.github.io/is-it-rhubarb-yet/fish/v1.schema.json",
+  "title": "Is It Rhubarb Yet? fish file, version 1",
+  "description": "Every fish and shellfish with what the Marine Conservation Society's Good Fish Guide says of it, in this site's words. The ratings are the guide's: credit it wherever you show one. It changes only when the data does. A new field may join version 1, so ignore any you do not know. Removing a field, or changing what one means, makes a new version at a new path.",
+  "type": "object",
+  "required": ["version", "fish"],
+  "properties": {
+    "version": { "const": 1 },
+    "fish": {
+      "description": "In order of slug.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["slug", "name", "said", "aliases", "url", "group", "word", "lines", "edition"],
+        "properties": {
+          "slug": { "description": "The same as in the season file.", "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "name": { "type": "string", "minLength": 1 },
+          "said": {
+            "description": "The name as it goes mid-sentence: mackerel, Dover sole.",
+            "type": "string",
+            "minLength": 1
+          },
+          "aliases": {
+            "description": "Other names the fish is asked for by. Each belongs to one food.",
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "url": { "description": "The fish's page.", "type": "string", "pattern": "^https://.+/$" },
+          "group": {
+            "description": "From all its ratings. yes-if: some Best Choice, no Avoid. depends: some of each. ok: OK at best. avoid: all Avoid. none: the guide does not rate it.",
+            "enum": ["yes-if", "depends", "ok", "avoid", "none"]
+          },
+          "word": {
+            "description": "The answer to whether you should eat it, such as Avoid, or Yes if, which the lines finish.",
+            "type": "string",
+            "minLength": 1
+          },
+          "lines": {
+            "description": "What to ask for and what to refuse, in the order the fish's page has them.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["state", "strong", "text"],
+              "properties": {
+                "state": {
+                  "description": "The rating the line is about. none: no rating.",
+                  "enum": ["best", "ok", "avoid", "none"]
+                },
+                "strong": { "description": "The line's opening words, which the page sets in bold. Empty where it has none.", "type": "string" },
+                "text": {
+                  "description": "The rest of the line, with no full stop. Put a space after strong, unless this opens with a comma.",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "edition": {
+            "description": "The year and month of the guide's edition the ratings are from.",
+            "type": "string",
+            "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])$"
+          }
+        }
+      }
+    }
+  }
+}

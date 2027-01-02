@@ -7,6 +7,11 @@ now is in `docs/design.md` and `docs/data.md`; how to work on it is in
 
 ## 2027-01-02
 
+- **Other sites read two versioned files**, `/season/v2.json` and
+  `/fish/v1.json`, which Helen Triages needs (Helen). Every ring and every
+  never-food is in the season file (Helen): each costs little, and leaving
+  some out would be arbitrary. It starts at version 2 because version 1,
+  built and reverted in #103, gave one state a month.
 - **The fish page has a fuller row, the one approved exception to "a food
   is a row, a chip or a page".** Choosing between forty fish needs what to
   ask for beside each name, which a row does not say and a page says one

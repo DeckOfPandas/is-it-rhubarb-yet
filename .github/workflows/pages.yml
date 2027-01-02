@@ -62,7 +62,7 @@ jobs:
           python-version: "3.12"
       - run: python3 -m pip install pyyaml==6.0.2
       - run: python3 -I tools/check-foods.py
-      - run: node --test tests/verdict/verdict.test.js tests/site/search.test.js tests/site/magnifier.test.js
+      - run: node --test tests/verdict/verdict.test.js tests/site/search.test.js tests/site/magnifier.test.js tests/data/data-files.test.js
       - run: node tools/bake.js
         env:
           TZ: Europe/London
@@ -71,6 +71,7 @@ jobs:
           JEKYLL_ENV: production
       - run: node tools/fold-ics.js _site
       - run: node tools/food-json.js _site
+      - run: node tools/data-files.js _site
       - run: node tools/cards.js --out _site/cards
         env:
           NODE_PATH: ${{ github.workspace }}/tmp/playwright/node_modules
