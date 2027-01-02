@@ -1290,6 +1290,46 @@
     render();
   }
 
+  // --- Fish: the sea -------------------------------------------------------
+  // A fish's line lies under every fish and its name over them all, so its
+  // parts are found by slug: a pointer on one lights them and fades the
+  // rest of that sea.
+  function initSeas() {
+    document.querySelectorAll(".sea").forEach(function (sea) {
+      function light(slug) {
+        sea.classList.toggle("is-lit", slug !== null);
+        sea.querySelectorAll(".hang").forEach(function (n) { n.classList.toggle("is-hot", n.dataset.slug === slug); });
+      }
+      sea.addEventListener("pointerover", function (e) {
+        var link = e.target.closest("a.hang");
+        light(link ? link.dataset.slug : null);
+      });
+      sea.addEventListener("pointerleave", function () { light(null); });
+    });
+  }
+
+  // --- Fish: which are in season -------------------------------------------
+  // The page is baked for the build's week; in another, each fish's rows
+  // and its parts of the seas are marked again, and each group counted.
+  function initFish() {
+    var page = document.getElementById("fish-page");
+    if (!page || SAME_WEEK) return;
+    loadFoods().then(function (foods) {
+      var verdicts = {};
+      foods.forEach(function (f) { verdicts[f.slug] = V.foodVerdict(f, WEEK).verdict; });
+      page.querySelectorAll("[data-slug]").forEach(function (n) {
+        var verdict = verdicts[n.dataset.slug];
+        if (!verdict) return;
+        n.classList.toggle("is-out", !V.inSeason(verdict));
+        var tag = n.querySelector(".verdict-tag");
+        if (tag) tag.textContent = verdict;
+      });
+      page.querySelectorAll(".fish-group").forEach(function (g) {
+        g.querySelector(".n-season").textContent = g.querySelectorAll(".fish-row:not(.is-out)").length;
+      });
+    });
+  }
+
   // --- Not found ---------------------------------------------------------------
   // The address says what was asked for; the nearest foods are offered.
   function initNotFound() {
@@ -1326,6 +1366,8 @@
     initHome();
     initHeadSearch();
     initNow();
+    initSeas();
+    initFish();
     initNotFound();
     syncChartHeads();
     scrollToToday();

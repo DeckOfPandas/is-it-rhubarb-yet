@@ -9,7 +9,7 @@ timezone: Europe/London
 # tools/make-foods.py; the food's data lives in _data/foods.yml and the
 # stub only names the slug. _never/ stubs do the same for _data/never.yml,
 # the foods that are never in season here. tools/check-foods.py keeps a
-# food's slug off the page URLs (now, calendar, wheel, about, sources).
+# food's slug off the page URLs (now, calendar, wheel, fish, about, sources).
 # A stub under _wheels/ becomes a standalone SVG of the food's season
 # wheel, /wheel/<slug>.svg, which the cards' dials are cut from. A stub
 # under _remind/ becomes the food's own calendar of season starts,

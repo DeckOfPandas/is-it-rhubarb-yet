@@ -1,0 +1,32 @@
+{%- comment -%}
+One fish on the fish page: swatch, name (the link to its page), its
+verdict when it is out of season, what to ask for, and on a wide screen a
+dot for each rating in the guide's three bands. What to ask for is the
+lines of its own page's second verdict, best first and without their full
+stops. A yes-if fish has only its best line, whose bold words finish the
+heading's sentence ("YES IF: mussels, rope-grown"); any other has every
+line.
+site.js moves .is-out and sets the verdict again for the visitor's week.
+Expects: f, a fish from baked.fish.groups.
+{%- endcomment -%}
+{%- assign f = include.f -%}
+<li class="fish-row{% if f.out %} is-out{% endif %}" data-slug="{{ f.slug }}" style="--food: {{ f.colour }}{% if f.text_on_shed %}; --food-shed: {{ f.text_on_shed }}{% endif %}{% if f.text_on_custard %}; --food-custard: {{ f.text_on_custard }}{% endif %}">
+  <div class="fish-name"><span class="swatch" aria-hidden="true"></span><span><a class="food-ref" href="{{ '/' | append: f.slug | append: '/' | relative_url }}">{{ f.name }}</a> <span class="verdict-tag">{{ f.verdict }}</span></span></div>
+  <div class="fish-lines">
+  {%- for l in f.lines -%}
+    {%- if f.group == "yes-if" and l.state != "best" -%}{%- continue -%}{%- endif -%}
+    {%- comment -%} The symbol says its rating only where the words do not. {%- endcomment -%}
+    {%- capture rating -%}{%- include fish-state.html state=l.state -%}{%- endcapture -%}
+    {%- assign label = rating -%}{%- if l.strong == rating -%}{%- assign label = "" -%}{%- endif -%}
+    {%- assign first = l.text | slice: 0 -%}{%- assign gap = " " -%}
+    {%- if l.text == "" or first == "," -%}{%- assign gap = "" -%}{%- endif -%}
+    {%- capture words -%}<strong>{{ l.strong }}</strong>{{ gap }}{{ l.text }}{%- endcapture -%}
+    <p>{% include icons/fish-{{ l.state }}.svg label=label %}<span>{{ words | replace: "MSC-certified", '<span class="nowrap">MSC-certified</span>' }}</span></p>
+  {%- endfor -%}
+  </div>
+  <div class="fish-dots" role="img" aria-label="{{ f.dots.best }} Best Choice, {{ f.dots.ok }} OK, {{ f.dots.avoid }} Avoid">
+    <span>{% for i in (1..f.dots.best) %}<i></i>{% endfor %}</span>
+    <span>{% for i in (1..f.dots.ok) %}<i></i>{% endfor %}</span>
+    <span>{% for i in (1..f.dots.avoid) %}<i></i>{% endfor %}</span>
+  </div>
+</li>

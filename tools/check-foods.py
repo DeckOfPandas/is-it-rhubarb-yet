@@ -94,7 +94,7 @@ FIRST_YEAR = 1900
 # Paths that are not foods. A food with one of these slugs would take the
 # page's URL, because food pages live at /<slug>/. grey-squirrel and
 # button-mushrooms are pages that forward to a renamed food.
-RESERVED_SLUGS = {"now", "calendar", "wheel", "about", "sources", "foods",
+RESERVED_SLUGS = {"now", "calendar", "wheel", "fish", "about", "sources", "foods",
                   "remind", "assets", "api", "season-starts", "404", "is-it", "year",
                   "icons", "cards", "grey-squirrel", "button-mushrooms", "cobnuts", "kitchen-sink",
                   "sustainability-and-carbon"}
@@ -127,9 +127,9 @@ FISH_GROUPS = ROOT / "tools" / "fish-groups.js"
 # The words a fish's second verdict may be, by its group.
 FISH_WORDS = {
     "yes-if": {"Yes if"},
-    "depends": {"Depends where", "Depends which"},
+    "depends": {"Depends where", "Depends which", "Avoid from UK", "Avoid if wild"},
     "ok": {"OK at best"},
-    "avoid": {"Avoid", "Avoid from UK", "Avoid if wild"},
+    "avoid": {"Avoid"},
     "none": {"Not rated"},
 }
 FISH_KEYS = ("body", "as_of", "checked", "pages", "word", "lines", "ratings")
@@ -643,8 +643,6 @@ def check_sustainability(entries, foods, known, today, problems, warnings):
             # A "none" line says the guide rates no UK stock, which the group says too.
             if state not in states and not (state == "none" and group == "none"):
                 problems.append(f"{label}: the line {state!r} has no rating behind it")
-            if group == "yes-if" and state == "avoid":
-                problems.append(f"{label}: a yes-if fish has an avoid line")
         uk_states = {state for r, state in zip(e["ratings"], states) if r.get("uk") is not False}
         rings = [v.get("name") for v in fish[e["slug"]].get("varieties", []) if not is_hidden(v)]
         check_fish_coasts(e, rings, uk_states, label, problems)

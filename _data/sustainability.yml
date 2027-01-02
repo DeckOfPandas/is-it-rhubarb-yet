@@ -12,8 +12,8 @@
 #           starts with a comma. No full stop here: the template adds it.
 # ratings   one per entry in the guide: 1 and 2 are Best Choice, 3 and 4 OK,
 #           5 Avoid. `label` where the guide shows no number. `uk: false` is a
-#           source outside the UK: it may have a line, but never counts towards
-#           the group, the sea or the dots.
+#           source outside the UK, here only because a line names it. It counts
+#           towards the group, the sea and the dots, and never towards a coast.
 # coasts    for a food of two rings or more: ring name to the states shown
 #           beside it. An empty list shows no fish.
 

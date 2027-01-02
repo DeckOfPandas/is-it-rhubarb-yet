@@ -154,6 +154,23 @@ photographs it.
 </section>
 
 <section class="ks-section">
+  <h2 class="ks-title">The fish page's rows: a yes-if fish, one with a symbol a line, one out of season</h2>
+  {%- assign row0 = baked.fish.groups[0].fish | first -%}
+  {%- assign row1 = baked.fish.groups[1].fish | first -%}
+  {%- assign row2 = baked.fish.groups[3].fish | last -%}
+  {%- for s in states -%}
+  <div class="ks-state ks-fish is-{{ s }}">
+    <p class="ks-state-name">{{ s }}</p>
+    <ul class="fish-rows">
+      {%- include fish-row.html f=row0 -%}
+      {%- include fish-row.html f=row1 -%}
+      {%- include fish-row.html f=row2 -%}
+    </ul>
+  </div>
+  {%- endfor -%}
+</section>
+
+<section class="ks-section">
   <h2 class="ks-title">Links and controls</h2>
   <div class="ks-states">
   {%- for s in states -%}
@@ -163,6 +180,7 @@ photographs it.
         <a href="{{ '/now/' | relative_url }}" aria-current="page">Now</a>
         <a href="{{ '/calendar/' | relative_url }}">Calendar</a>
         <a href="{{ '/wheel/' | relative_url }}">Wheel</a>
+        <a href="{{ '/fish/' | relative_url }}">Fish</a>
         <a class="about-link" href="{{ '/about/' | relative_url }}" aria-label="About">??</a>
         <a class="search-link" href="{{ '/' | relative_url }}#search" aria-label="Search foods">{% include icons/search.svg %}</a>
       </nav>

@@ -22,7 +22,7 @@ FOODS = [
      "varieties": [{"name": "North East"}, {"name": "South West"}]},
     {"name": "Kale", "slug": "kale", "group": "brassicas", "varieties": [{"name": ""}]},
 ]
-# A yes-if fish: best from one coast, OK from the other, Avoid only abroad.
+# A yes-if fish: best from one coast, OK from the other.
 SOUND = {
     "slug": "testfish", "body": "mcs", "as_of": "2026-10", "checked": "2027-01-01", "pages": [],
     "word": "Yes if",
@@ -30,9 +30,19 @@ SOUND = {
     "ratings": [
         {"rating": 2, "stock": "North Sea", "method": "handline"},
         {"label": "OK", "stock": "Cornwall", "method": "otter trawl"},
-        {"rating": 5, "stock": "Iceland", "method": "otter trawl", "uk": False},
+        {"rating": 3, "stock": "Iceland", "method": "otter trawl", "uk": False},
     ],
     "coasts": {"North East": ["best"], "South West": ["ok"]},
+}
+# As cod is: Avoid from the UK, and a best choice from abroad.
+ABROAD = {
+    **SOUND, "word": "Avoid from UK",
+    "lines": [{"state": "avoid", "text": "from UK waters"}, {"state": "best", "text": "if it’s Icelandic"}],
+    "ratings": [
+        {"rating": 5, "stock": "North Sea", "method": "any"},
+        {"rating": 2, "stock": "Iceland", "method": "longline", "uk": False},
+    ],
+    "coasts": {"North East": ["avoid"], "South West": []},
 }
 
 
@@ -90,11 +100,11 @@ BROKEN = {
     "unknown word": ([broken(word="Go on then")], "word 'Go on then'"),
     "line with nothing behind it": ([rated(2, lines=[{"state": "ok", "text": "otherwise"}])], "the line 'ok' has no rating behind it"),
     "none line on a rated fish": ([broken(lines=[{"state": "none", "text": "Not covered"}])], "the line 'none' has no rating"),
-    "yes-if with an avoid line": ([broken(lines=[{"state": "avoid", "text": "from Iceland"}])], "a yes-if fish has an avoid line"),
+    "yes-if with an avoid line": ([broken(lines=[{"state": "avoid", "text": "from Iceland"}])], "the line 'avoid' has no rating behind it"),
     "coast the food lacks": ([broken(coasts={**SOUND["coasts"], "Rockall": []})], "'Rockall', a ring the food does not show"),
     "coast left out": ([broken(coasts={"North East": ["best"]})], "coasts misses the ring 'South West'"),
-    "coast backed only from abroad": ([broken(coasts={"North East": ["avoid"], "South West": ["ok"]})],
-                                      "'North East' shows 'avoid' with no UK rating behind it"),
+    "coast backed only from abroad": ([{**ABROAD, "coasts": {"North East": ["best"], "South West": ["avoid"]}}],
+                                      "'North East' shows 'best' with no UK rating behind it"),
 }
 
 
@@ -107,9 +117,9 @@ def test_each_rule_fails_alone(entries, expected):
 
 ALLOWED = [
     ((1, 3), {"Yes if"}),
-    ((2, 5), {"Depends where", "Depends which"}),
+    ((2, 5), {"Depends where", "Depends which", "Avoid from UK", "Avoid if wild"}),
     ((4, 5), {"OK at best"}),
-    ((5,), {"Avoid", "Avoid from UK", "Avoid if wild"}),
+    ((5,), {"Avoid"}),
     ((), {"Not rated"}),
 ]
 
@@ -121,10 +131,8 @@ def test_each_group_allows_its_own_words_and_no_others(ratings, allowed):
     assert passed == allowed
 
 
-def test_a_line_may_rest_on_a_rating_outside_the_uk():
-    entry = rated(5, word="Avoid from UK", lines=[{"state": "avoid", "text": "from UK waters"}, {"state": "best", "text": "if it’s Icelandic"}])
-    entry["ratings"].append({"rating": 2, "stock": "Iceland", "method": "longline", "uk": False})
-    assert check(entry) == ([], [])
+def test_a_line_and_a_word_may_rest_on_a_rating_outside_the_uk():
+    assert check(ABROAD) == ([], [])
 
 
 def test_an_unrated_fish_has_a_none_line():

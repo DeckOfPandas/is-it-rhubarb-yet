@@ -7,6 +7,31 @@ now is in `docs/design.md` and `docs/data.md`; how to work on it is in
 
 ## 2027-01-02
 
+- **The fish page has a fuller row, the one approved exception to "a food
+  is a row, a chip or a page".** Choosing between forty fish needs what to
+  ask for beside each name, which a row does not say and a page says one
+  fish at a time. Helen saw it drawn and approved it. It is for `/fish/`
+  only.
+- **On the fish page in season means YES or JUST** (Helen). A YES-ISH fish
+  is for sale but past its best, so it fades in the sea with the others and
+  is tagged YES-ISH under All fish.
+- **The guide's middle band is "OK" on the fish page** (Helen), as on each
+  fish's own. Its full name, "OK - Needs Improvement", was tried and was
+  too long for the sea, the dots' headings and the YES IF line. Only
+  Source data gives it, where it explains the bands.
+- **Every line in the fish page's lists starts with its bold word** (Helen),
+  "OK from nearly everywhere else", as on the fish's own page. A YES IF
+  row's bold words finish the heading instead.
+- **The sea's depths come from the ratings, never from the drawing.** Some
+  ratings changed after the design was drawn.
+- **A source outside the UK counts towards a fish's group, depths and dots**
+  (Helen), so cod and halibut are under DEPENDS and not AVOID. A cook can
+  buy the import the page names, and AVOID now means no exceptions. Their
+  own pages still say AVOID FROM UK and AVOID IF WILD.
+- **The sea's names and fish are links** (Helen), though they are too close
+  together for a 44px tap area: the list below has the same links at full
+  size. For that reason they are out of the tab order and hidden from a
+  screen reader.
 - **A food on sale but not at its best is YES-ISH** (Helen), as one from
   storage or a glasshouse is. NEARLY said mussels were on the way in for
   half the year, when the fishmonger had them all along. Every fish's
