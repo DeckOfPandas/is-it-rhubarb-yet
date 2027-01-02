@@ -1,5 +1,6 @@
 // The built endpoints: search.json and foods.json parse and carry what
-// the scripts read; a fish's page and its JSON carry its second verdict
+// the scripts read; the two data files other sites read are there with
+// their schemas; a fish's page and its JSON carry its second verdict
 // and no other food's do; the calendar feeds are well formed as RFC 5545
 // asks, every line CRLF-ended and at most 75 octets, every event complete
 // and its UID unique. Run after a build (tools/build.sh folds the feeds).
@@ -174,6 +175,20 @@ test("each coast in a fish's ring list has its ratings, each symbol over its wor
       assert.deepEqual((row.match(/<svg[^>]*fish-(best|ok|avoid)/g) || []).map((m) => m.split("fish-").pop()), shown, `${f.slug}/${v.name}`);
       assert.ok(words(row.slice(row.indexOf(">") + 1)).endsWith(shown.map((st) => STATE_WORDS[st]).join(" ")), `${f.slug}/${v.name}`);
     }
+  }
+});
+
+test("the files other sites read are built, each beside the schema it matches", () => {
+  const { validate } = require("../../tools/schema-check.js");
+  for (const at of ["season/v2", "fish/v1"]) {
+    assert.deepEqual(validate(JSON.parse(read(at + ".schema.json")), JSON.parse(read(at + ".json"))), [], at);
+  }
+  // This week's verdict there is the page's own.
+  const baked = JSON.parse(fs.readFileSync(path.join(ROOT, "_data", "baked.json"), "utf8"));
+  for (const f of JSON.parse(read("season/v2.json")).foods) {
+    const run = f.weeks.find((r) => r.from <= baked.week && baked.week <= r.to);
+    assert.equal(run.verdict, baked.foods[f.slug] ? baked.foods[f.slug].verdict : "NEVER", f.slug);
+    assert.ok(fs.existsSync(path.join(SITE, f.slug, "index.html")), `${f.slug}: its page`);
   }
 });
 

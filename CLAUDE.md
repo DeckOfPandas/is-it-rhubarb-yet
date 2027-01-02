@@ -17,7 +17,8 @@ says so: "this project overrides the kit's <rule>: …".
 - **Tests:**
   - kit and Python: `python3 -m pytest`;
   - before a build: `node --test tests/verdict/verdict.test.js
-    tests/site/search.test.js tests/site/magnifier.test.js`;
+    tests/site/search.test.js tests/site/magnifier.test.js
+    tests/data/data-files.test.js`;
   - after a build: `node --test tests/cards/cards.test.js
     tests/build/endpoints.test.js tests/build/charts.test.js
     tests/build/fish.test.js tests/build/shots.test.js`.

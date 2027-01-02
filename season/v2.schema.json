@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://deckofpandas.github.io/is-it-rhubarb-yet/season/v2.schema.json",
+  "title": "Is It Rhubarb Yet? season file, version 2",
+  "description": "Every food, each of its rings and every food that is never in season here, with the UK's verdict and date line for all 52 weeks of the year. Week 1 starts on 1 January, each week is 7 days, and week 52 runs to 31 December. It changes only when the data does. A new field may join version 2, so ignore any you do not know. Removing a field, or changing what one means, makes a new version at a new path.",
+  "type": "object",
+  "required": ["version", "foods"],
+  "properties": {
+    "version": { "const": 2 },
+    "foods": {
+      "description": "In order of slug.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["slug", "name", "said", "aliases", "url", "weeks", "rings"],
+        "properties": {
+          "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "name": { "type": "string", "minLength": 1 },
+          "said": {
+            "description": "The name as it goes mid-sentence: apples, Brussels sprouts.",
+            "type": "string",
+            "minLength": 1
+          },
+          "aliases": {
+            "description": "Other names the food is asked for by. Each belongs to one food.",
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "url": { "description": "The food's page.", "type": "string", "pattern": "^https://.+/$" },
+          "colour": {
+            "description": "The food's colour. Left out of a food that is never in season here, which has none.",
+            "$ref": "#/$defs/colour"
+          },
+          "weeks": {
+            "description": "The answer for the food as a whole: the best any of its rings gives that week.",
+            "$ref": "#/$defs/weeks"
+          },
+          "rings": {
+            "description": "The food's types and places. Empty where the food has only itself.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["slug", "name", "said", "kind", "colour", "weeks"],
+              "properties": {
+                "slug": {
+                  "description": "Its own within the food, not across foods: many fish have a south-west.",
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                },
+                "name": { "description": "Stands alone: Mutton, Cod (South West).", "type": "string", "minLength": 1 },
+                "said": { "description": "The name as it goes mid-sentence.", "type": "string", "minLength": 1 },
+                "kind": {
+                  "description": "place: a coast or a place the food comes from. type: anything else, such as a variety, an age or a way of growing.",
+                  "enum": ["type", "place"]
+                },
+                "colour": { "description": "The ring's own, or the food's where it has none.", "$ref": "#/$defs/colour" },
+                "weeks": {
+                  "description": "The ring answered by itself. A glasshouse ring is YES while it is cropping, where the food as a whole is YES-ISH.",
+                  "$ref": "#/$defs/weeks"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "colour": {
+      "type": "object",
+      "required": ["base", "on_dark", "on_light"],
+      "properties": {
+        "base": { "description": "For shapes and large type.", "type": "string", "pattern": "^#[0-9a-f]{6}$" },
+        "on_dark": { "description": "For small text on a near-black background.", "type": "string", "pattern": "^#[0-9a-f]{6}$" },
+        "on_light": { "description": "For small text on a pale background.", "type": "string", "pattern": "^#[0-9a-f]{6}$" }
+      }
+    },
+    "weeks": {
+      "description": "Runs of weeks with one answer, in order. Together they cover weeks 1 to 52 once each. A season over the new year is two runs.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 52,
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "verdict", "line"],
+        "properties": {
+          "from": { "description": "The run's first week.", "type": "integer", "minimum": 1, "maximum": 52 },
+          "to": { "description": "The run's last week, included.", "type": "integer", "minimum": 1, "maximum": 52 },
+          "verdict": {
+            "description": "YES: in season. JUST: on its way out. YES-ISH: on sale, but not fresh at its best (see why). NEARLY: starts within three weeks. NO: out of season. NEVER: never in season here.",
+            "enum": ["YES", "JUST", "YES-ISH", "NEARLY", "NO", "NEVER"]
+          },
+          "why": {
+            "description": "On every YES-ISH run and no other. storage: harvested earlier. glasshouse: grown under glass. past_best: landed or picked outside its best weeks.",
+            "enum": ["storage", "glasshouse", "past_best"]
+          },
+          "line": {
+            "description": "A sentence or two saying how long that lasts or when it starts.",
+            "type": "string",
+            "pattern": "^.+[.!?]$"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+# Checks a pull request's data files before it can merge. Other sites read
+# /season/v2.json and /fish/v1.json, and pages.yml only runs on main, where
+# a broken contract would be a failed deploy rather than a red pull request.
+# No Ruby and no build: both files are made from the data alone.
+name: Data files check
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  data-files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node --test tests/data/data-files.test.js
+      - run: node tools/data-files.js --check

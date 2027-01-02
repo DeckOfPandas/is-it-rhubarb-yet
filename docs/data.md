@@ -368,6 +368,22 @@ whole of `/fish/`, and `sustainability` in the fish's own JSON.
   `sustainability`: its `group`, `word`, `lines` and `edition`, which
   `foods.json` and `search.json` leave out. A never-food reads
   NEVER with its line. The Source data page says what the fields mean.
+- `/season/v2.json` and `/fish/v1.json`: the files other sites read, each
+  beside the schema that says what its fields mean (`v2.schema.json`,
+  `v1.schema.json`). Helen Triages keeps a copy of both.
+  - The season file has every food, each of its rings (mutton is one of
+    lamb's) and every never-food, with the verdict and date line for all 52
+    weeks. Neighbouring weeks with the same answer share an entry, and a
+    YES-ISH one says why: `storage`, `glasshouse` or `past_best`.
+  - The fish file has every fish's group, word, lines and guide edition.
+  - `tools/data-files.js` writes them into `_site` from the data alone, never
+    the bake, so a file changes only when the data does. The date lines are
+    worked out for one fixed year: in a leap year or the one before it, a few
+    may name a neighbouring part of a month to the site's own.
+  - `data-files.yml` checks both on every pull request. A field may be added
+    to a version, with its description in the schema. Removing one, or
+    changing what it means, makes a new version at a new path, and the old
+    one stays until nothing reads it.
 - `search.json`: what the header search and the not-found page match
   against: every food and never-food with its name, its varieties as
   said (not its rings), aliases, shared words and the baked verdict.
