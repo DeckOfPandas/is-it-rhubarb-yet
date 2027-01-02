@@ -1215,6 +1215,15 @@
   published: 2023
   accessed: 2026-11-10
   note: "First published Mar 2022; updated Sep 2023."
+- key: countryfile-pumpkins-2014
+  name: "Adam Henson on the rise of pumpkin farming (31 October 2014)"
+  short: "BBC Countryfile Magazine"
+  url: "https://www.countryfile.com/countryfile-tv-show/countryfile-presenters/adam-henson-on-the-rise-of-pumpkin-farming/"
+  kind: veg
+  rank: 49
+  type: trade
+  published: 2014
+  accessed: 2027-01-02
 - key: countryfile-wood-sorrel
   name: "Wood sorrel: how to identify, forage and use this zingy herb (Sonya Patel Ellis)"
   short: "BBC Countryfile"
@@ -1230,7 +1239,7 @@
   short: "Country Life"
   url: "https://www.countrylife.co.uk/gardens/live-off-the-land-12-foods-you-can-forage-throughout-the-year-212973"
   kind: veg
-  rank: 49
+  rank: 50
   type: secondary
   published: 2020
   accessed: 2026-11-10
@@ -1249,7 +1258,7 @@
   short: "Countryside (NFU)"
   url: "https://www.countrysideonline.co.uk/people-in-farming/meet-the-blackcurrant-grower/"
   kind: veg
-  rank: 50
+  rank: 51
   type: trade
   published: 2020
   accessed: 2026-11-10
@@ -1259,7 +1268,7 @@
   short: "Countryside (NFU Countryside Online)"
   url: "https://www.countrysideonline.co.uk/people-in-farming/meet-the-beetroot-grower/"
   kind: veg
-  rank: 51
+  rank: 52
   type: trade
   published: 2020
   accessed: 2026-11-10
@@ -1279,7 +1288,7 @@
   short: "The Courier"
   url: "https://thecourier.co.uk/fp/lifestyle/food-drink/1459799/seasons-eatings-fruits-and-veggies-that-are-available-locally-now"
   kind: veg
-  rank: 52
+  rank: 53
   type: secondary
   published: undated
   accessed: 2026-11-10
@@ -1289,7 +1298,7 @@
   short: "The Courier"
   url: "https://www.thecourier.co.uk/fp/lifestyle/food-drink/1475165/seasons-eatings-watercress/"
   kind: veg
-  rank: 53
+  rank: 54
   type: secondary
   published: undated
   accessed: 2026-11-10
@@ -1379,7 +1388,7 @@
   short: "Defra (UK GI scheme)"
   url: "https://assets.publishing.service.gov.uk/media/5fd36588e90e07662c96cf30/pfn-new-season-combers.pdf"
   kind: veg
-  rank: 54
+  rank: 55
   type: primary
   published: 2020
   accessed: 2026-11-10
@@ -1389,7 +1398,7 @@
   short: "Defra (UK GI scheme)"
   url: "https://assets.publishing.service.gov.uk/media/635bb28fe90e070bbde1117e/product_specification_Pembrokeshire_Earlies_amended_Oct_2022.pdf"
   kind: veg
-  rank: 55
+  rank: 56
   type: primary
   published: 2022
   accessed: 2026-11-10
@@ -1399,7 +1408,7 @@
   short: "Defra (UK GI scheme)"
   url: "https://assets.publishing.service.gov.uk/media/62de3a4fe90e0766ad5a6ef7/19052022_UK_GI_Welsh_Leek_product_specification_final_.pdf"
   kind: veg
-  rank: 56
+  rank: 57
   type: primary
   published: 2022
   accessed: 2026-11-10
@@ -1437,7 +1446,7 @@
   short: Defra
   url: "https://assets.publishing.service.gov.uk/media/5a80e71ce5274a2e8ab52d07/fruitveg-statsnotice-08feb16.pdf"
   kind: veg
-  rank: 57
+  rank: 58
   type: primary
   published: 2016
   accessed: 2026-11-10
@@ -1447,7 +1456,7 @@
   short: Defra
   url: "https://assets.publishing.service.gov.uk/media/5a816072ed915d74e6231eca/fruitveg-statsnotice-08aug16.pdf"
   kind: veg
-  rank: 58
+  rank: 59
   type: primary
   published: 2016
   accessed: 2026-11-10
@@ -1457,7 +1466,7 @@
   short: Defra
   url: "https://www.gov.uk/csv-preview/6adb512cd798ae11e9bc5c36/fruitvegprices-261026.csv"
   kind: veg
-  rank: 59
+  rank: 60
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -1466,7 +1475,7 @@
   short: "Defra (GOV.UK)"
   url: "https://assets.publishing.service.gov.uk/media/5fd36354e90e07662b09d931/pfn-indoor-yorks-rhubarb-pdo.pdf"
   kind: veg
-  rank: 60
+  rank: 61
   type: primary
   published: 2020
   accessed: 2026-11-10
@@ -1476,7 +1485,7 @@
   short: Deliciouslyorkshire
   url: "https://deliciouslyorkshire.co.uk/local-salad-grower-on-a-mission-to-bring-back-cress/"
   kind: veg
-  rank: 61
+  rank: 62
   type: trade
   published: 2018
   accessed: 2026-11-10
@@ -1525,7 +1534,7 @@
   short: "Dorset View"
   url: "https://www.dorsetview.co.uk/?p=68525"
   kind: veg
-  rank: 62
+  rank: 63
   type: secondary
   published: 2023
   accessed: 2026-11-10
@@ -1651,7 +1660,7 @@
   short: "ESM Magazine"
   url: "https://www.esmmagazine.com/retail/waitrose-introduces-british-grown-kohlrabi-1987"
   kind: veg
-  rank: 63
+  rank: 64
   type: trade
   published: 2013
   accessed: 2026-11-10
@@ -1660,7 +1669,7 @@
   short: "EUR-Lex (Official Journal of the European Union)"
   url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52012XC1117(01)"
   kind: veg
-  rank: 64
+  rank: 65
   type: primary
   published: 2012
   accessed: 2026-11-10
@@ -1670,7 +1679,7 @@
   short: "Farm Direct"
   url: "https://farm-direct.com/news/553-courgette-flowers-the-gardeners-privilege.aspx"
   kind: veg
-  rank: 65
+  rank: 66
   type: secondary
   published: 2013
   accessed: 2026-11-10
@@ -1679,7 +1688,7 @@
   short: Farm-Direct
   url: "https://farm-direct.com/news/7108-first-cucumbers-watercress-baby-leeks.aspx"
   kind: veg
-  rank: 66
+  rank: 67
   type: secondary
   published: 2021
   accessed: 2026-11-10
@@ -1688,7 +1697,7 @@
   short: "Farmers Guide"
   url: "https://farmersguide.co.uk/?p=95948"
   kind: veg
-  rank: 67
+  rank: 68
   type: trade
   published: 2024
   accessed: 2026-11-10
@@ -1697,7 +1706,7 @@
   short: "Farming UK News (farming.co.uk)"
   url: "https://www.farming.co.uk/news/blackberries-available-through-to-november"
   kind: veg
-  rank: 68
+  rank: 69
   type: trade
   published: 2023
   accessed: 2026-11-10
@@ -1707,7 +1716,7 @@
   short: "Farming UK News (farming.co.uk)"
   url: "https://farming.co.uk/news/british-blueberry-season-is-here-with-largest-and-sweetest-crop-ever"
   kind: veg
-  rank: 69
+  rank: 70
   type: trade
   published: 2023
   accessed: 2026-11-10
@@ -1717,7 +1726,7 @@
   short: "Farming Monthly"
   url: "https://www.farmingmonthly.co.uk/news/1170-another-successful-watercress-festival-heralds-the-start-of-a-bumper-season-for-watercress-growers/"
   kind: veg
-  rank: 70
+  rank: 71
   type: trade
   published: 2011
   accessed: 2026-11-10
@@ -1744,7 +1753,7 @@
   short: FarmingUK
   url: "https://www.farminguk.com/news/raspberry-season-starts-three-weeks-earlier-than-usual_53203.html"
   kind: veg
-  rank: 71
+  rank: 72
   type: trade
   published: 2019
   accessed: 2026-11-10
@@ -1764,7 +1773,7 @@
   short: FarmingUK
   url: "https://www.farminguk.com/news/uk-watercress-harvest-underway-as-planned-despite-covid-19_55746.html"
   kind: veg
-  rank: 72
+  rank: 73
   type: trade
   published: 2020
   accessed: 2026-11-10
@@ -1833,7 +1842,7 @@
   short: FoodIngredientsFirst
   url: "https://www.foodingredientsfirst.com/news/tesco-to-offer-english-pears-all-year-round.html"
   kind: veg
-  rank: 73
+  rank: 74
   type: trade
   published: 2010
   accessed: 2026-11-10
@@ -1982,7 +1991,7 @@
   short: "Food and Travel"
   url: "https://foodandtravel.com/food/in-season/artichokes"
   kind: veg
-  rank: 74
+  rank: 75
   type: secondary
   published: undated
   accessed: 2026-11-10
@@ -1992,7 +2001,7 @@
   short: "Food and Travel"
   url: "https://foodandtravel.com/food/in-season/broad-beans"
   kind: veg
-  rank: 75
+  rank: 76
   type: secondary
   published: undated
   accessed: 2026-11-10
@@ -2002,7 +2011,7 @@
   short: "Food and Travel"
   url: "https://foodandtravel.com/food/in-season/french-beans"
   kind: veg
-  rank: 76
+  rank: 77
   type: secondary
   published: undated
   accessed: 2026-11-10
@@ -2022,7 +2031,7 @@
   short: "Foodomarket (wholesaler)"
   url: "https://www.foodomarket.com/en-gb/guides/whats-in-season-uk"
   kind: veg
-  rank: 77
+  rank: 78
   type: secondary
   published: 2026
   accessed: 2026-11-10
@@ -2032,7 +2041,7 @@
   short: "The Foraging Course Company"
   url: "https://www.foragingcoursecompany.co.uk/foraging-guide-gooseberry"
   kind: veg
-  rank: 78
+  rank: 79
   type: secondary
   published: 2025
   accessed: 2026-11-10
@@ -2042,7 +2051,7 @@
   short: "The Foraging Course Company"
   url: "https://foragingcoursecompany.co.uk/foraging-guide-horseradish"
   kind: veg
-  rank: 79
+  rank: 80
   type: secondary
   published: 2025
   accessed: 2026-11-10
@@ -2052,7 +2061,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://fruitnet.com/fresh-produce-journal/apple-and-pear-season-start-brought-forward/143395.article"
   kind: veg
-  rank: 80
+  rank: 81
   type: trade
   published: 2007
   accessed: 2026-11-10
@@ -2062,7 +2071,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://fruitnet.com/fresh-produce-journal/early-start-for-uk-apples/143263.article"
   kind: veg
-  rank: 81
+  rank: 82
   type: trade
   published: 2007
   accessed: 2026-11-10
@@ -2072,7 +2081,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://www.fruitnet.com/fresh-produce-journal/british-asparagus-season-officially-begins/271291.article"
   kind: veg
-  rank: 82
+  rank: 83
   type: trade
   published: 2026
   accessed: 2026-11-10
@@ -2082,7 +2091,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://fruitnet.com/fresh-produce-journal/english-aubergines-hit-shelves/153354.article"
   kind: veg
-  rank: 83
+  rank: 84
   type: trade
   published: 2011
   accessed: 2026-11-10
@@ -2092,7 +2101,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://fruitnet.com/fresh-produce-journal/barfoots-expands-uk-butternut-production/263808.article"
   kind: veg
-  rank: 84
+  rank: 85
   type: trade
   published: 2025
   accessed: 2026-11-10
@@ -2102,7 +2111,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://fruitnet.com/fresh-produce-journal/uk-beetroot-season-underway/151758.article"
   kind: veg
-  rank: 85
+  rank: 86
   type: trade
   published: undated
   accessed: 2026-11-10
@@ -2112,7 +2121,7 @@
   short: "Fresh Produce Journal"
   url: "https://fruitnet.com/fresh-produce-journal/berries-switch-over/134805.article"
   kind: veg
-  rank: 86
+  rank: 87
   type: trade
   published: 2005
   accessed: 2026-11-10
@@ -2122,7 +2131,7 @@
   short: "Fresh Produce Journal (Fruitnet), quoting the Blackcurrant Foundation"
   url: "https://fruitnet.com/fresh-produce-journal/british-blackcurrant-season-underway/151774.article"
   kind: veg
-  rank: 87
+  rank: 88
   type: trade
   published: 2010
   accessed: 2026-11-10
@@ -2132,7 +2141,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://fruitnet.com/fresh-produce-journal/growers-forecast-bumper-crop-of-uk-blueberries/249334.article"
   kind: veg
-  rank: 88
+  rank: 89
   type: trade
   published: 2023
   accessed: 2026-11-10
@@ -2142,7 +2151,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://fruitnet.com/fresh-produce-journal/english-braeburn-makes-its-mark/145201.article"
   kind: veg
-  rank: 89
+  rank: 90
   type: trade
   published: 2008
   accessed: 2026-11-10
@@ -2152,7 +2161,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://fruitnet.com/fresh-produce-journal/british-veg-shows-shoppers-their-roots/151817.article"
   kind: veg
-  rank: 90
+  rank: 91
   type: trade
   published: undated
   accessed: 2026-11-10
@@ -2162,7 +2171,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://www.fruitnet.com/fresh-produce-journal/buy-british-tomatoes-growers-say/248824.article"
   kind: veg
-  rank: 91
+  rank: 92
   type: trade
   published: 2023
   accessed: 2026-11-10
@@ -2172,7 +2181,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://fruitnet.com/fresh-produce-journal/uk-carrots-close-hungry-gap/136620.article"
   kind: veg
-  rank: 92
+  rank: 93
   type: trade
   published: undated
   accessed: 2026-11-10
@@ -2182,7 +2191,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://www.fruitnet.com/fresh-produce-journal/celeriac-back-in-fashion-with-sales-surge/248522.article"
   kind: veg
-  rank: 93
+  rank: 94
   type: trade
   published: undated
   accessed: 2026-11-10
@@ -2192,7 +2201,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://fruitnet.com/fresh-produce-journal/best-british-cherry-season-in-30-years/166383.article"
   kind: veg
-  rank: 94
+  rank: 95
   type: trade
   published: 2015
   accessed: 2026-11-10
@@ -2202,7 +2211,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://www.fruitnet.com/fresh-produce-journal/better-weather-gives-rise-to-larger-english-cherry-crop-says-supplier/246593.article"
   kind: veg
-  rank: 95
+  rank: 96
   type: trade
   published: 2022
   accessed: 2026-11-10
@@ -2212,7 +2221,7 @@
   short: "Fresh Produce Journal (Fruitnet), quoting the Kentish Cobnuts Association"
   url: "https://www.fruitnet.com/fresh-produce-journal/cobnuts-arrive-early/154153.article"
   kind: veg
-  rank: 96
+  rank: 97
   type: trade
   published: 2011
   accessed: 2026-11-10
@@ -2222,7 +2231,7 @@
   short: "Fresh Produce Journal (Fruitnet), quoting the Association of Kentish Cobnuts Growers"
   url: "https://fruitnet.com/fresh-produce-journal/cobnuts-on-market-too-early/146254.article"
   kind: veg
-  rank: 97
+  rank: 98
   type: trade
   published: 2008
   accessed: 2026-11-10
@@ -2232,7 +2241,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://www.fruitnet.com/fresh-produce-journal/first-cornish-spuds-on-sale-with-new-campaign/175844.article"
   kind: veg
-  rank: 98
+  rank: 99
   type: trade
   published: undated
   accessed: 2026-11-10
@@ -2242,7 +2251,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://www.fruitnet.com/fresh-produce-journal/first-cornish-new-potatoes-lifted/151183.article"
   kind: veg
-  rank: 99
+  rank: 100
   type: trade
   published: undated
   accessed: 2026-11-10
@@ -2252,7 +2261,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://www.fruitnet.com/fresh-produce-journal/dyson-farming-extends-uk-strawberry-season/184759.article"
   kind: veg
-  rank: 100
+  rank: 101
   type: trade
   published: 2021
   accessed: 2026-11-10
@@ -2262,7 +2271,7 @@
   short: "Fresh Produce Journal (Fruitnet), quoting English Apples & Pears"
   url: "https://www.fruitnet.com/fresh-produce-journal/eap-hits-back-at-tabloid-apple-investigation/146861.article"
   kind: veg
-  rank: 101
+  rank: 102
   type: trade
   published: 2008
   accessed: 2026-11-10
@@ -2272,7 +2281,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://www.fruitnet.com/fresh-produce-journal/first-british-figs-of-the-season-on-sale-at-sainsburys/166245.article"
   kind: veg
-  rank: 102
+  rank: 103
   type: trade
   published: 2015
   accessed: 2026-11-10
@@ -2282,7 +2291,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://www.fruitnet.com/fresh-produce-journal/veterans-chew-the-garlic/141693.article"
   kind: veg
-  rank: 103
+  rank: 104
   type: trade
   published: undated
   accessed: 2026-11-10
@@ -2292,7 +2301,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://www.fruitnet.com/fresh-produce-journal/gooseberries-nobodys-fool/146342.article"
   kind: veg
-  rank: 104
+  rank: 105
   type: trade
   published: 2008
   accessed: 2026-11-10
@@ -2322,7 +2331,7 @@
   short: "Fresh Produce Journal"
   url: "https://fruitnet.com/fresh-produce-journal/kent-seedless-grape-trial-targets-2016-crop/155456.article"
   kind: veg
-  rank: 105
+  rank: 106
   type: trade
   published: 2011
   accessed: 2026-11-10
@@ -2332,7 +2341,7 @@
   short: "Fresh Produce Journal"
   url: "https://fruitnet.com/fresh-produce-journal/a-little-gem-for-yorkshire-asda-stores/145012.article"
   kind: veg
-  rank: 106
+  rank: 107
   type: trade
   published: undated
   accessed: 2026-11-10
@@ -2342,7 +2351,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://fruitnet.com/fresh-produce-journal/medlars-making-east-anglian-comeback/171953.article"
   kind: veg
-  rank: 107
+  rank: 108
   type: trade
   published: 2016
   accessed: 2026-11-10
@@ -2362,7 +2371,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://fruitnet.com/fresh-produce-journal/fighting-the-cause/147569.article"
   kind: veg
-  rank: 108
+  rank: 109
   type: trade
   published: 2009
   accessed: 2026-11-10
@@ -2372,7 +2381,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://fruitnet.com/fresh-produce-journal/closing-in-on-year-round-uk-onions/170264.article"
   kind: veg
-  rank: 109
+  rank: 110
   type: trade
   published: 2016
   accessed: 2026-11-10
@@ -2382,7 +2391,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://fruitnet.com/fresh-produce-journal/parsnip-suppliers-urge-consumers-to-root-for-the-underdog/165603.article"
   kind: veg
-  rank: 110
+  rank: 111
   type: trade
   published: undated
   accessed: 2026-11-10
@@ -2392,7 +2401,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://www.fruitnet.com/fresh-produce-journal/24-hour-british-pea-harvest-underway/182242.article"
   kind: veg
-  rank: 111
+  rank: 112
   type: trade
   published: 2020
   accessed: 2026-11-10
@@ -2402,7 +2411,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://www.fruitnet.com/fresh-produce-journal/peas-pop-up-early-at-sainsburys/142104.article"
   kind: veg
-  rank: 112
+  rank: 113
   type: trade
   published: 2007
   accessed: 2026-11-10
@@ -2412,7 +2421,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://www.fruitnet.com/fresh-produce-journal/english-plums-set-for-bumper-crop/149247.article"
   kind: veg
-  rank: 113
+  rank: 114
   type: trade
   published: 2009
   accessed: 2026-11-10
@@ -2422,7 +2431,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://fruitnet.com/fresh-produce-journal/potato-stocks-keep-pace-with-2015-16-season/172196.article"
   kind: veg
-  rank: 114
+  rank: 115
   type: trade
   published: 2017
   accessed: 2026-11-10
@@ -2432,7 +2441,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://fruitnet.com/fresh-produce-journal/raspberry-volumes-set-for-big-rise-as-season-begins/185604.article"
   kind: veg
-  rank: 115
+  rank: 116
   type: trade
   published: 2021
   accessed: 2026-11-10
@@ -2442,7 +2451,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://www.fruitnet.com/fresh-produce-journal/uk-raspberries-hit-shop-shelves-for-first-time-in-march/164720.article"
   kind: veg
-  rank: 116
+  rank: 117
   type: trade
   published: 2015
   accessed: 2026-11-10
@@ -2452,7 +2461,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://www.fruitnet.com/fresh-produce-journal/quality-raspberry-crop-to-last-until-november/182320.article"
   kind: veg
-  rank: 117
+  rank: 118
   type: trade
   published: 2020
   accessed: 2026-11-10
@@ -2462,7 +2471,7 @@
   short: "Fresh Produce Journal"
   url: "https://www.fruitnet.com/fresh-produce-journal/new-sweet-lettuce-variety-unveiled-at-sainsburys/165717.article"
   kind: veg
-  rank: 118
+  rank: 119
   type: trade
   published: 2015
   accessed: 2026-11-10
@@ -2472,7 +2481,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://www.fruitnet.com/fresh-produce-journal/roots-face-differing-seasons/134895.article"
   kind: veg
-  rank: 119
+  rank: 120
   type: trade
   published: 2004
   accessed: 2026-11-10
@@ -2482,7 +2491,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://fruitnet.com/fresh-produce-journal/suppliers-throw-weight-behind-runner-bean-campaign/154166.article"
   kind: veg
-  rank: 120
+  rank: 121
   type: trade
   published: 2011
   accessed: 2026-11-10
@@ -2492,7 +2501,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://fruitnet.com/fresh-produce-journal/sainsburys-goes-100-per-cent-english-on-braeburn/132299.article"
   kind: veg
-  rank: 121
+  rank: 122
   type: trade
   published: 2005
   accessed: 2026-11-10
@@ -2512,7 +2521,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://fruitnet.com/fresh-produce-journal/british-sea-kale-lands-at-waitrose-stores/167669.article"
   kind: veg
-  rank: 122
+  rank: 123
   type: trade
   published: 2016
   accessed: 2026-11-10
@@ -2522,7 +2531,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://fruitnet.com/fresh-produce-journal/british-shallots-back-on-the-menu/146211.article"
   kind: veg
-  rank: 123
+  rank: 124
   type: trade
   published: 2008
   accessed: 2026-11-10
@@ -2532,7 +2541,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://fruitnet.com/fresh-produce-journal/british-strawberries-sweet-and-plentiful-as-season-gets-underway/246264.article"
   kind: veg
-  rank: 124
+  rank: 125
   type: trade
   published: 2022
   accessed: 2026-11-10
@@ -2541,7 +2550,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://fruitnet.com/fresh-produce-journal/strawberries-and-cream/155771.article"
   kind: veg
-  rank: 125
+  rank: 126
   type: trade
   published: 2011
   accessed: 2026-11-10
@@ -2551,7 +2560,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://www.fruitnet.com/fresh-produce-journal/uk-figs-olives-and-citrus-near/183331.article"
   kind: veg
-  rank: 126
+  rank: 127
   type: trade
   published: 2020
   accessed: 2026-11-10
@@ -2561,7 +2570,7 @@
   short: "Fresh Produce Journal"
   url: "https://www.fruitnet.com/fresh-produce-journal/uk-grown-grapes-ready-for-retail/162217.article"
   kind: veg
-  rank: 127
+  rank: 128
   type: trade
   published: 2014
   accessed: 2026-11-10
@@ -2571,7 +2580,7 @@
   short: "Fresh Produce Journal"
   url: "https://fruitnet.com/fresh-produce-journal/waitrose-unveils-posh-uk-grapes/154292.article"
   kind: veg
-  rank: 128
+  rank: 129
   type: trade
   published: 2011
   accessed: 2026-11-10
@@ -2581,7 +2590,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://fruitnet.com/fresh-produce-journal/warm-autumn-drags-english-apples-back/170294.article"
   kind: veg
-  rank: 129
+  rank: 130
   type: trade
   published: 2016
   accessed: 2026-11-10
@@ -2591,7 +2600,7 @@
   short: "Fresh Produce Journal (Fruitnet)"
   url: "https://fruitnet.com/fresh-produce-journal/year-round-english-apples-nearing/159619.article"
   kind: veg
-  rank: 130
+  rank: 131
   type: trade
   published: 2012
   accessed: 2026-11-10
@@ -2601,7 +2610,7 @@
   short: "Fresh Direct"
   url: "https://freshdirect.co.uk/media/ebhdyzgt/fresh-direct-market-review-summer-2024-digital.pdf"
   kind: veg
-  rank: 131
+  rank: 132
   type: secondary
   published: 2024
   accessed: 2026-11-10
@@ -2610,7 +2619,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/north-america/article/2150006/british-grapes-on-shelves-after-3-years/"
   kind: veg
-  rank: 132
+  rank: 133
   type: trade
   published: 2015
   accessed: 2026-11-10
@@ -2619,7 +2628,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/article/9404295/low-demand-and-prices-in-leek-market-while-costs-continue-to-increase"
   kind: veg
-  rank: 133
+  rank: 134
   type: trade
   published: undated
   accessed: '2026-11-11'
@@ -2629,7 +2638,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/north-america/article/9421091/by-the-first-week-of-may-it-should-be-100-british-asparagus-on-the-shelves/"
   kind: veg
-  rank: 134
+  rank: 135
   type: trade
   published: 2022
   accessed: 2026-11-10
@@ -2638,7 +2647,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/asia/article/9816283/uk-grower-harvests-asparagus-six-weeks-early-using-coir-tunnels"
   kind: veg
-  rank: 135
+  rank: 136
   type: trade
   published: 2026
   accessed: 2026-11-10
@@ -2647,7 +2656,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/europe/article/9801118/the-uk-carrot-crop-won-t-be-far-from-going-right-through-to-the-new-season/"
   kind: veg
-  rank: 136
+  rank: 137
   type: trade
   published: 2026
   accessed: 2026-11-10
@@ -2656,7 +2665,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/asia/article/9835711/there-is-still-a-fair-bit-of-uk-carrots-around-but-we-are-also-seeing-some-imports/"
   kind: veg
-  rank: 137
+  rank: 138
   type: trade
   published: 2026
   accessed: 2026-11-10
@@ -2665,7 +2674,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/article/9109509/british-onion-producers-association-reports-a-positive-start-for-2019-season/"
   kind: veg
-  rank: 138
+  rank: 139
   type: trade
   published: 2019
   accessed: 2026-11-10
@@ -2674,7 +2683,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/europe/article/9864084/british-onion-crop-faces-early-harvest-smaller-bulbs-and-lower-yields/"
   kind: veg
-  rank: 139
+  rank: 140
   type: trade
   published: 2026
   accessed: 2026-11-10
@@ -2683,7 +2692,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/north-america/article/9775848/good-end-to-broccoli-season-but-it-will-not-make-up-for-losses-at-the-start-of-the-uk-brassica-campaign/"
   kind: veg
-  rank: 140
+  rank: 141
   type: trade
   published: 2025
   accessed: 2026-11-10
@@ -2692,7 +2701,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/europe/article/9734784/uk-broccoli-harvest-expected-three-weeks-early/"
   kind: veg
-  rank: 141
+  rank: 142
   type: trade
   published: 2025
   accessed: 2026-11-10
@@ -2701,7 +2710,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/oceania/article/9886628/vogue-has-called-2026-the-year-of-the-cabbage/"
   kind: veg
-  rank: 142
+  rank: 143
   type: trade
   published: 2026
   accessed: 2026-11-10
@@ -2710,7 +2719,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/north-america/article/2154406/uk-cabbage-prices-picking-up/"
   kind: veg
-  rank: 143
+  rank: 144
   type: trade
   published: 2016
   accessed: 2026-11-10
@@ -2719,7 +2728,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/north-america/article/2186430/cornish-cauliflower-in-good-supply/"
   kind: veg
-  rank: 144
+  rank: 145
   type: trade
   published: 2017
   accessed: 2026-11-10
@@ -2728,7 +2737,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/article/9306067/cauliflower-availability-is-now-very-strong-and-will-continue-to-be-so-into-april"
   kind: veg
-  rank: 145
+  rank: 146
   type: trade
   published: 2021
   accessed: 2026-11-10
@@ -2737,7 +2746,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/north-america/article/9597793/big-demand-for-cornwall-s-cauliflower/"
   kind: veg
-  rank: 146
+  rank: 147
   type: trade
   published: 2024
   accessed: 2026-11-10
@@ -2746,7 +2755,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/europe/article/9746298/we-have-been-bold-with-our-cavolo-nero-growing-plan-to-ensure-we-can-meet-demand/"
   kind: veg
-  rank: 147
+  rank: 148
   type: trade
   published: 2025
   accessed: 2026-11-10
@@ -2755,7 +2764,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/north-america/article/2162318/uk-cavolo-nero-is-back-in-season/"
   kind: veg
-  rank: 148
+  rank: 149
   type: trade
   published: 2016
   accessed: 2026-11-10
@@ -2764,7 +2773,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/europe/article/9328184/uk-growers-set-for-another-strong-cherry-season"
   kind: veg
-  rank: 149
+  rank: 150
   type: trade
   published: 2021
   accessed: 2026-11-10
@@ -2774,7 +2783,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/latin-america/article/9859930/i-am-very-optimistic-for-the-remainder-of-the-season-through-to-september/"
   kind: veg
-  rank: 150
+  rank: 151
   type: trade
   published: 2026
   accessed: 2026-11-10
@@ -2784,7 +2793,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/europe/article/9637854/cornish-new-potatoes-herald-the-arrival-of-uk-summer/"
   kind: veg
-  rank: 151
+  rank: 152
   type: trade
   published: 2024
   accessed: 2026-11-10
@@ -2803,7 +2812,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/north-america/article/2178799/uk-new-season-blackcurrants-selling-like-hot-cakes"
   kind: veg
-  rank: 152
+  rank: 153
   type: trade
   published: 2017
   accessed: 2026-11-10
@@ -2812,7 +2821,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/europe/article/9812954/we-are-having-to-plan-our-harvesting-very-carefully-to-minimise-impact-on-soils/"
   kind: veg
-  rank: 153
+  rank: 154
   type: trade
   published: 2026
   accessed: 2026-11-10
@@ -2821,7 +2830,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/europe/article/9776912/neeps-rising-scotland-s-rooted-revolution-begins"
   kind: veg
-  rank: 154
+  rank: 155
   type: trade
   published: 2025
   accessed: 2026-11-10
@@ -2830,7 +2839,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/north-america/article/2114248/uk-fenland-celery-wins-protected-status-from-european-commission/"
   kind: veg
-  rank: 155
+  rank: 156
   type: trade
   published: 2013
   accessed: 2026-11-10
@@ -2839,7 +2848,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/europe/article/9780351/fenland-celery-harvest-begins-in-eastern-england/"
   kind: veg
-  rank: 156
+  rank: 157
   type: trade
   published: 2025
   accessed: 2026-11-10
@@ -2848,7 +2857,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/north-america/article/2112244/uk-grown-figs-go-on-sale-at-sainsbury-s/"
   kind: veg
-  rank: 157
+  rank: 158
   type: trade
   published: 2013
   accessed: 2026-11-10
@@ -2857,7 +2866,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/north-america/article/9276423/mkc-only-uk-grower-to-produce-year-round-kale/"
   kind: veg
-  rank: 158
+  rank: 159
   type: trade
   published: 2020
   accessed: 2026-11-10
@@ -2866,7 +2875,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/north-america/article/2152621/terrible-season-uk-for-kale-growers/"
   kind: veg
-  rank: 159
+  rank: 160
   type: trade
   published: 2016
   accessed: 2026-11-10
@@ -2875,7 +2884,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/north-america/article/2174743/uk-iceberg-lettuce-harvest-comes-early-ending-spanish-veg-shortage/"
   kind: veg
-  rank: 160
+  rank: 161
   type: trade
   published: 2017
   accessed: 2026-11-10
@@ -2884,7 +2893,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/article/9056389/uk-leek-shortage-will-worsen-in-january/"
   kind: veg
-  rank: 161
+  rank: 162
   type: trade
   published: undated
   accessed: '2026-11-11'
@@ -2904,7 +2913,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/article/9868785/uk-apples-begin-as-summer-produce-season-winds-down/"
   kind: veg
-  rank: 162
+  rank: 163
   type: trade
   published: 2026
   accessed: 2026-11-10
@@ -2913,7 +2922,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/north-america/article/2111687/first-british-plums-at-waitrose/"
   kind: veg
-  rank: 163
+  rank: 164
   type: trade
   published: 2013
   accessed: 2026-11-10
@@ -2922,7 +2931,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/north-america/article/2145057/uk-positive-plum-season-despite-english-weather/"
   kind: veg
-  rank: 164
+  rank: 165
   type: trade
   published: 2015
   accessed: 2026-11-10
@@ -2931,7 +2940,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/north-america/article/2143242/first-british-plums-of-the-season-at-waitrose"
   kind: veg
-  rank: 165
+  rank: 166
   type: trade
   published: 2015
   accessed: 2026-11-10
@@ -2940,7 +2949,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/north-america/article/2137417/uk-raspberries-2-weeks-early-on-the-shelves/"
   kind: veg
-  rank: 166
+  rank: 167
   type: trade
   published: 2015
   accessed: 2026-11-10
@@ -2949,7 +2958,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/north-america/article/2142305/100-british-lettuce-turns-heads/"
   kind: veg
-  rank: 167
+  rank: 168
   type: trade
   published: 2015
   accessed: 2026-11-10
@@ -2958,7 +2967,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/north-america/article/2135889/uk-red-cabbage-in-big-demand/"
   kind: veg
-  rank: 168
+  rank: 169
   type: trade
   published: 2015
   accessed: 2026-11-10
@@ -2967,7 +2976,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/article/9878908/most-growers-were-expecting-an-earlier-start-and-seem-to-have-harvest-well-under-control/"
   kind: veg
-  rank: 169
+  rank: 170
   type: trade
   published: undated
   accessed: '2026-11-11'
@@ -2977,7 +2986,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/north-america/article/9768091/we-are-very-pleased-with-quality-the-fruit-size-looks-to-be-very-good-for-the-uk-market/"
   kind: veg
-  rank: 170
+  rank: 171
   type: trade
   published: undated
   accessed: '2026-11-11'
@@ -2997,7 +3006,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/north-america/article/2138827/first-uk-spring-onions-hit-the-shelves/"
   kind: veg
-  rank: 171
+  rank: 172
   type: trade
   published: 2015
   accessed: 2026-11-10
@@ -3006,7 +3015,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/north-america/article/2091055/uk-east-yorkshire-farm-benefits-from-sprouts-bonanza"
   kind: veg
-  rank: 172
+  rank: 173
   type: trade
   published: 2012
   accessed: 2026-11-10
@@ -3015,7 +3024,7 @@
   short: FreshPlaza
   url: "https://www.freshplaza.com/article/9870914/british-strawberry-growers-expect-higher-late-season-volumes/"
   kind: veg
-  rank: 173
+  rank: 174
   type: trade
   published: 2026
   accessed: 2026-11-10
@@ -3025,7 +3034,7 @@
   short: "Freshview Foods"
   url: "https://freshviewfoods.co.uk/freshview-foods-crop-report-july-2025"
   kind: veg
-  rank: 174
+  rank: 175
   type: secondary
   published: 2025
   accessed: 2026-11-10
@@ -3035,7 +3044,7 @@
   short: "Freshview Foods"
   url: "https://freshviewfoods.co.uk/wp-content/uploads/2026/06/Freshview-Foods-Crop-Report-6-June-2026.pdf"
   kind: veg
-  rank: 175
+  rank: 176
   type: secondary
   published: 2026
   accessed: '2026-11-11'
@@ -3044,7 +3053,7 @@
   short: "Freshview Foods"
   url: "https://freshviewfoods.co.uk/seasonality-calendar/"
   kind: veg
-  rank: 176
+  rank: 177
   type: secondary
   published: 2025
   accessed: 2026-11-10
@@ -3064,7 +3073,7 @@
   short: "Fruit & Vine"
   url: "https://www.fruitandvine.co.uk/?p=65587"
   kind: veg
-  rank: 177
+  rank: 178
   type: trade
   published: 2022
   accessed: 2026-11-10
@@ -3073,7 +3082,7 @@
   short: "Fruit & Vine, quoting the Blackcurrant Foundation"
   url: "https://www.fruitandvine.co.uk/?p=73892"
   kind: veg
-  rank: 178
+  rank: 179
   type: trade
   published: 2025
   accessed: 2026-11-10
@@ -3082,7 +3091,7 @@
   short: "Fruit & Vine"
   url: "https://www.fruitandvine.co.uk/?p=70806"
   kind: veg
-  rank: 179
+  rank: 180
   type: trade
   published: 2024
   accessed: 2026-11-10
@@ -3092,7 +3101,7 @@
   short: "Food Standards Agency"
   url: "https://science.food.gov.uk/article/122719-rapid-risk-assessment-of-the-detection-of-listeria-monocytogenes-in-enoki-mushrooms"
   kind: veg
-  rank: 180
+  rank: 181
   type: primary
   published: 2024
   accessed: '2026-11-10'
@@ -3131,7 +3140,7 @@
   short: "Farmers Weekly"
   url: "https://fwi.co.uk/arable/discover-secrets-successfully-growing-leeks"
   kind: veg
-  rank: 181
+  rank: 182
   type: trade
   published: undated
   accessed: '2026-11-11'
@@ -3266,7 +3275,7 @@
   short: "Galloway Wild Foods"
   url: "https://gallowaywildfoods.com/?p=365"
   kind: veg
-  rank: 182
+  rank: 183
   type: secondary
   published: undated
   accessed: 2026-11-10
@@ -3286,7 +3295,7 @@
   short: "The Garlic Farm (Isle of Wight)"
   url: "https://www.thegarlicfarm.co.uk/collections/garlic-for-eating/products/rustic-early-wight-5-bulb-bunch"
   kind: veg
-  rank: 183
+  rank: 184
   type: secondary
   published: 2026
   accessed: 2026-11-10
@@ -3296,7 +3305,7 @@
   short: "The Garlic Farm (Isle of Wight)"
   url: "https://www.thegarlicfarm.co.uk/blogs/news/a-guide-to-garlic-growing"
   kind: veg
-  rank: 184
+  rank: 185
   type: secondary
   published: undated
   accessed: 2026-11-10
@@ -3306,7 +3315,7 @@
   short: "The Garlic Farm (Isle of Wight)"
   url: "https://thegarlicfarm.co.uk/products/new-season-rhapsody-wight-bulb"
   kind: veg
-  rank: 185
+  rank: 186
   type: secondary
   published: 2026
   accessed: 2026-11-10
@@ -3316,7 +3325,7 @@
   short: "Great British Chefs"
   url: "https://www.greatbritishchefs.com/how-to-cook/how-to-cook-courgette/amp"
   kind: veg
-  rank: 186
+  rank: 187
   type: secondary
   published: 2025
   accessed: 2026-11-10
@@ -3345,7 +3354,7 @@
   short: "GOV.UK (Defra)"
   url: "https://www.gov.uk/protected-food-drink-names/fenland-celery"
   kind: veg
-  rank: 187
+  rank: 188
   type: primary
   published: 2021
   accessed: 2026-11-10
@@ -3471,7 +3480,7 @@
   short: "The Grocer"
   url: "https://thegrocer.co.uk/news/albert-bartlett-brings-back-forgotten-veg-salsify/573561.article"
   kind: veg
-  rank: 188
+  rank: 189
   type: trade
   published: 2018
   accessed: 2026-11-10
@@ -3491,7 +3500,7 @@
   short: "The Grocer"
   url: "https://www.thegrocer.co.uk/fruit-and-veg/cherry-crop-booms-as-youthful-farmers-innovate/521942.article"
   kind: veg
-  rank: 189
+  rank: 190
   type: trade
   published: 2015
   accessed: 2026-11-10
@@ -3501,7 +3510,7 @@
   short: "The Grocer"
   url: "https://www.thegrocer.co.uk/news/cobnut-renaissance-hailed-by-growers-/122524.article"
   kind: veg
-  rank: 190
+  rank: 191
   type: trade
   published: undated
   accessed: 2026-11-10
@@ -3511,7 +3520,7 @@
   short: "The Grocer"
   url: "https://www.thegrocer.co.uk/news/here-come-the-cornish/109274.article"
   kind: veg
-  rank: 191
+  rank: 192
   type: trade
   published: undated
   accessed: 2026-11-10
@@ -3521,7 +3530,7 @@
   short: "The Grocer"
   url: "https://www.thegrocer.co.uk/news/campaign-to-impress-with-cress/108952.article"
   kind: veg
-  rank: 192
+  rank: 193
   type: trade
   published: undated
   accessed: 2026-11-10
@@ -3531,7 +3540,7 @@
   short: "The Grocer"
   url: "https://www.thegrocer.co.uk/fruit-and-veg/goatham-and-son-to-sell-royal-gala-apples-in-summer-for-first-time/593881.article"
   kind: veg
-  rank: 193
+  rank: 194
   type: trade
   published: 2019
   accessed: 2026-11-10
@@ -3541,7 +3550,7 @@
   short: "The Grocer"
   url: "https://www.thegrocer.co.uk/fresh/winter-hardy-kale-is-new-star-of-brassicas/237738.article"
   kind: veg
-  rank: 194
+  rank: 195
   type: trade
   published: 2013
   accessed: 2026-11-10
@@ -3571,7 +3580,7 @@
   short: "The Grocer"
   url: "https://www.thegrocer.co.uk/news/severe-frosts-wreck-purple-broccoli-crops/215885.article"
   kind: veg
-  rank: 195
+  rank: 196
   type: trade
   published: 2011
   accessed: 2026-11-10
@@ -3581,7 +3590,7 @@
   short: "The Grocer"
   url: "https://www.thegrocer.co.uk/news/spring-in-step-of-raspberry-growers-as-uk-season-kicks-off-early/594304.article"
   kind: veg
-  rank: 196
+  rank: 197
   type: trade
   published: 2019
   accessed: 2026-11-10
@@ -3601,11 +3610,21 @@
   short: "The Grocer"
   url: "https://thegrocer.co.uk/news/waitrose-claims-first-with-british-sea-kale-listing/530850.article"
   kind: veg
-  rank: 197
+  rank: 198
   type: trade
   published: 2016
   accessed: 2026-11-10
   note: "No date line. Year estimated from The Grocer article number (between its mid-2015 and 2019 articles)."
+- key: grocer-tozer-squash-2006
+  name: "Tozer rises to meet demand for gourds (23 September 2006)"
+  short: "The Grocer"
+  url: "https://www.thegrocer.co.uk/news/tozer-rises-to-meet-demand-for-gourds/113516.article"
+  kind: veg
+  rank: 199
+  type: trade
+  published: 2006
+  accessed: 2027-01-02
+  note: "Quotes Jim Joby, technologist at Tozer Seeds."
 - key: grocer-waitrose-venison
   name: "Waitrose to source 100% British venison meat from autumn 2021"
   short: "The Grocer"
@@ -3621,7 +3640,7 @@
   short: "Grocery Gazette"
   url: "https://www.grocerygazette.co.uk/2022/10/10/tesco-pumpkin-good-quality/"
   kind: veg
-  rank: 198
+  rank: 200
   type: trade
   published: 2022
   accessed: 2026-11-10
@@ -3631,7 +3650,7 @@
   short: "G's Fresh"
   url: "https://www.gs-fresh.com/sandfields-farms"
   kind: veg
-  rank: 199
+  rank: 201
   type: secondary
   published: 2026
   accessed: 2026-11-10
@@ -3758,7 +3777,7 @@
   short: Hodmedod's
   url: "https://hodmedods.co.uk/products/whole-wet-walnuts-in-shell"
   kind: veg
-  rank: 200
+  rank: 202
   type: secondary
   published: undated
   accessed: 2026-11-10
@@ -3773,12 +3792,22 @@
   published: undated
   accessed: 2026-11-10
   note: "No date line; the event is dated 13 April with no year, and the footer copyright (2026) is site-wide."
+- key: horticulture-marrows
+  name: "Follow These Guidelines When Growing Marrows For A Bumper Harvest"
+  short: Horticulture.co.uk
+  url: "https://horticulture.co.uk/marrows/"
+  kind: veg
+  rank: 203
+  type: secondary
+  published: 2025
+  accessed: 2027-01-02
+  note: "Updated 30 October 2025. A growing guide for gardeners."
 - key: hortidaily-gooseberries-pittormie
   name: "Every year is different for our gooseberry production and demand is also a bit unpredictable"
   short: HortiDaily
   url: "https://www.hortidaily.com/article/9443246/every-year-is-different-for-our-gooseberry-production-and-demand-is-also-a-bit-unpredictable/"
   kind: veg
-  rank: 201
+  rank: 204
   type: trade
   published: 2022
   accessed: 2026-11-10
@@ -3798,7 +3827,7 @@
   short: HortiDaily
   url: "https://www.hortidaily.com/article/6036261/uk-peppers-see-good-production-and-demand/"
   kind: veg
-  rank: 202
+  rank: 205
   type: trade
   published: 2017
   accessed: 2026-11-10
@@ -3808,7 +3837,7 @@
   short: HortiDaily
   url: "https://www.hortidaily.com/article/9826261/british-tomato-fortnight-dates-announced-for-2026"
   kind: veg
-  rank: 203
+  rank: 206
   type: trade
   published: 2026
   accessed: 2026-11-10
@@ -3817,7 +3846,7 @@
   short: HortiDaily
   url: "https://www.hortidaily.com/article/6008768/uk-watercress-farmers-help-get-bride-to-the-church-on-time/"
   kind: veg
-  rank: 204
+  rank: 207
   type: trade
   published: 2014
   accessed: 2026-11-10
@@ -3826,7 +3855,7 @@
   short: "Hortnews (The Commercial Greenhouse Grower)"
   url: "https://hortnews.com/uk-grown-cucumbers-show-promise-planting-area-continues-grow/"
   kind: veg
-  rank: 205
+  rank: 208
   type: trade
   published: 2018
   accessed: 2026-11-10
@@ -3836,7 +3865,7 @@
   short: Hortnews
   url: "https://hortnews.com/?p=7406"
   kind: veg
-  rank: 206
+  rank: 209
   type: trade
   published: 2017
   accessed: 2026-11-10
@@ -3845,7 +3874,7 @@
   short: Hortnews
   url: "https://hortnews.com/uks-largest-turnip-grower-packs-up/"
   kind: veg
-  rank: 207
+  rank: 210
   type: trade
   published: 2023
   accessed: 2026-11-10
@@ -3864,7 +3893,7 @@
   short: Hubbub
   url: "https://hubbub.org.uk/how-to-eat-seasonally-in-the-uk-a-month-by-month-guide"
   kind: veg
-  rank: 208
+  rank: 211
   type: secondary
   published: undated
   accessed: 2026-11-10
@@ -3921,7 +3950,7 @@
   short: "Jack Buck Farms / Farmers Guardian"
   url: "https://jackbuckfarms.squarespace.com/news-overview/farmers-guardian-interview-september-2020"
   kind: veg
-  rank: 209
+  rank: 212
   type: trade
   published: 2020
   accessed: 2026-11-10
@@ -3940,7 +3969,7 @@
   short: "The Kentish Cobnuts Association"
   url: "https://kentishcobnutsassociation.org.uk/the-cobnut/"
   kind: veg
-  rank: 210
+  rank: 213
   type: primary
   published: undated
   accessed: 2026-11-10
@@ -3950,7 +3979,7 @@
   short: "The Kentish Cobnuts Association"
   url: "https://kentishcobnutsassociation.org.uk/faqs/"
   kind: veg
-  rank: 211
+  rank: 214
   type: primary
   published: undated
   accessed: 2026-11-10
@@ -4109,7 +4138,7 @@
   short: "Kentish Stour Countryside Partnership"
   url: "https://kentishstour.org.uk/about-the-stour-valley/action-to-help-the-stour-valley/countryside-products/seasonal-calendar/"
   kind: veg
-  rank: 212
+  rank: 215
   type: secondary
   published: 2021
   accessed: 2026-11-10
@@ -4119,7 +4148,7 @@
   short: "Kentish Stour Countryside Partnership"
   url: "https://kentishstour.org.uk/about-the-stour-valley/action-to-help-the-stour-valley/countryside-products/seasonal-calendar/"
   kind: veg
-  rank: 213
+  rank: 216
   type: secondary
   published: 2021
   accessed: 2026-11-10
@@ -4258,7 +4287,7 @@
   short: "The List"
   url: "https://list.co.uk/news/7608/innovating-soft-fruits"
   kind: veg
-  rank: 214
+  rank: 217
   type: secondary
   published: undated
   accessed: 2026-11-10
@@ -4268,7 +4297,7 @@
   short: "The List"
   url: "https://list.co.uk/news/meet-the-only-sea-kale-producer-in-scotland-7609"
   kind: veg
-  rank: 215
+  rank: 218
   type: secondary
   published: undated
   accessed: 2026-11-10
@@ -4297,7 +4326,7 @@
   short: lovefood.com
   url: "https://lovefood.com/news/59104/the-uks-top-pea-and-broad-bean-producers"
   kind: veg
-  rank: 216
+  rank: 219
   type: secondary
   published: 2011
   accessed: 2026-11-10
@@ -4307,7 +4336,7 @@
   short: "Countryside Classroom / Let's Talk Farming"
   url: "https://countrysideclassroom.org.uk/storage/resource/downloads/c1e80e28-1125-40b3-934c-476b3f5e1304/original/wfm-poster-seasons-a3-high-res-1.pdf"
   kind: veg
-  rank: 217
+  rank: 220
   type: secondary
   published: undated
   accessed: 2026-11-10
@@ -4317,7 +4346,7 @@
   short: "Lea Valley Growers Association"
   url: "https://www.lvga.co.uk/"
   kind: veg
-  rank: 218
+  rank: 221
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4327,7 +4356,7 @@
   short: "The Morning Advertiser"
   url: "https://www.morningadvertiser.co.uk/Article/2007/06/28/In-season-Summer-specials/"
   kind: veg
-  rank: 219
+  rank: 222
   type: trade
   published: 2007
   accessed: 2026-11-10
@@ -5102,7 +5131,7 @@
   short: "The Morning Advertiser"
   url: "https://www.morningadvertiser.co.uk/Article/2007/10/31/In-season-Cold-weather-comfort-food"
   kind: veg
-  rank: 220
+  rank: 223
   type: trade
   published: 2007
   accessed: 2026-11-10
@@ -5260,7 +5289,7 @@
   short: "New Covent Garden Market (Covent Garden Market Authority)"
   url: "https://newcoventgardenmarket.com/?p=1063"
   kind: veg
-  rank: 221
+  rank: 224
   type: trade
   published: 2021
   accessed: 2026-11-10
@@ -5269,7 +5298,7 @@
   short: "New Covent Garden Market"
   url: "https://newcoventgardenmarket.com/?p=669034"
   kind: veg
-  rank: 222
+  rank: 225
   type: secondary
   published: 2024
   accessed: 2026-11-10
@@ -5279,7 +5308,7 @@
   short: "New Covent Garden Market"
   url: "https://newcoventgardenmarket.com/blog/fruit-and-veg-in-season-for-august-2025/"
   kind: veg
-  rank: 223
+  rank: 226
   type: secondary
   published: 2025
   accessed: 2026-11-10
@@ -5289,7 +5318,7 @@
   short: "New Covent Garden Market (Covent Garden Market Authority)"
   url: "https://newcoventgardenmarket.com/blog/fruit-and-veg-in-season-this-december/"
   kind: veg
-  rank: 224
+  rank: 227
   type: trade
   published: 2021
   accessed: 2026-11-10
@@ -5298,7 +5327,7 @@
   short: "New Covent Garden Market (Covent Garden Market Authority)"
   url: "https://newcoventgardenmarket.com/blog/fruit-and-veg-in-season-this-october/"
   kind: veg
-  rank: 225
+  rank: 228
   type: trade
   published: 2021
   accessed: 2026-11-10
@@ -5307,7 +5336,7 @@
   short: "New Covent Garden Market"
   url: "https://newcoventgardenmarket.com/blog/fruit-and-veg-in-season-for-october-2025/"
   kind: veg
-  rank: 226
+  rank: 229
   type: secondary
   published: 2025
   accessed: 2026-11-10
@@ -5316,7 +5345,7 @@
   short: "New Covent Garden Market"
   url: "https://newcoventgardenmarket.com/blog/fruit-and-veg-in-season-for-september-2025/"
   kind: veg
-  rank: 227
+  rank: 230
   type: secondary
   published: 2025
   accessed: 2026-11-10
@@ -5366,7 +5395,7 @@
   short: "National Farmers' Union"
   url: "https://www.nfuonline.com/news/back-british-farming-seasonality-chart"
   kind: veg
-  rank: 228
+  rank: 231
   type: primary
   published: 2024
   accessed: 2026-11-10
@@ -5376,7 +5405,7 @@
   short: NIAB
   url: "https://www.niab.com/node/2795"
   kind: veg
-  rank: 229
+  rank: 232
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -5644,7 +5673,7 @@
   short: Ocado
   url: "https://www.ocado.com/content/in-season-courgettes"
   kind: veg
-  rank: 230
+  rank: 233
   type: secondary
   published: undated
   accessed: 2026-11-10
@@ -5654,7 +5683,7 @@
   short: Oddbox
   url: "https://www.oddbox.co.uk/blog/whats-in-season-when-a-guide-to-uk-seasonal-eating"
   kind: veg
-  rank: 231
+  rank: 234
   type: secondary
   published: 2021
   accessed: 2026-11-10
@@ -5663,7 +5692,7 @@
   short: "Oldershaw Group"
   url: "https://www.oldershawgroup.co.uk/shallots"
   kind: veg
-  rank: 232
+  rank: 235
   type: primary
   published: undated
   accessed: '2026-11-11'
@@ -5683,7 +5712,7 @@
   short: "Oso Local"
   url: "https://www.osolocal2u.com/collections/all-products/products/courgette-flowers"
   kind: veg
-  rank: 233
+  rank: 236
   type: secondary
   published: 2022
   accessed: 2026-11-10
@@ -5763,7 +5792,7 @@
   short: "Yes Peas! (PEAS / BGA Ltd)"
   url: "https://peas.org/?p=450"
   kind: veg
-  rank: 234
+  rank: 237
   type: primary
   published: 2021
   accessed: 2026-11-10
@@ -5803,7 +5832,7 @@
   short: Plantura
   url: "https://plantura.garden/uk/garden-calendar/seasonal-calendar"
   kind: veg
-  rank: 235
+  rank: 238
   type: secondary
   published: 2023
   accessed: 2026-11-10
@@ -5813,7 +5842,7 @@
   short: "Pocklington Post"
   url: "https://www.pocklingtonpost.co.uk/news/environment/farm-of-the-week-enterprise-on-the-cress-of-a-wave-1892233"
   kind: veg
-  rank: 236
+  rank: 239
   type: secondary
   published: undated
   accessed: 2026-11-10
@@ -5833,7 +5862,7 @@
   short: PotatoPro
   url: "https://www.potatopro.com/zh-hans/news/2025/scientists-chip-away-potato-storage-problems"
   kind: veg
-  rank: 237
+  rank: 240
   type: trade
   published: 2025
   accessed: 2026-11-10
@@ -5851,7 +5880,7 @@
   short: "Produced in Kent"
   url: "https://www.producedinkent.co.uk/news/august-update-from-kent-veg-box"
   kind: veg
-  rank: 238
+  rank: 241
   type: secondary
   published: 2024
   accessed: 2026-11-10
@@ -5897,7 +5926,7 @@
   short: "Rectory Farm (Stanton St John, Oxford)"
   url: "https://rectoryfarmpyo.co.uk/?p=33821"
   kind: veg
-  rank: 239
+  rank: 242
   type: secondary
   published: 2026
   accessed: 2026-11-10
@@ -5957,7 +5986,7 @@
   short: "Royal Horticultural Society"
   url: "https://www.rhs.org.uk/vegetables/cucumbers/grow-your-own?type=v"
   kind: veg
-  rank: 240
+  rank: 243
   type: secondary
   published: 2026
   accessed: 2026-11-10
@@ -5967,7 +5996,7 @@
   short: "Royal Horticultural Society"
   url: "https://www.rhs.org.uk/fruit/damsons/grow-your-own"
   kind: veg
-  rank: 241
+  rank: 244
   type: secondary
   published: 2026
   accessed: 2026-11-10
@@ -5987,7 +6016,7 @@
   short: "Royal Horticultural Society"
   url: "https://www.rhs.org.uk/fruit/figs/grow-your-own"
   kind: veg
-  rank: 242
+  rank: 245
   type: secondary
   published: 2026
   accessed: 2026-11-10
@@ -5997,7 +6026,7 @@
   short: "Royal Horticultural Society"
   url: "https://www.rhs.org.uk/vegetables/garlic/grow-your-own?type=v"
   kind: veg
-  rank: 243
+  rank: 246
   type: secondary
   published: 2026
   accessed: 2026-11-10
@@ -6007,7 +6036,7 @@
   short: "Royal Horticultural Society"
   url: "https://www.rhs.org.uk/vegetables/horseradish/grow-your-own"
   kind: veg
-  rank: 244
+  rank: 247
   type: secondary
   published: 2026
   accessed: 2026-11-10
@@ -6017,7 +6046,7 @@
   short: "Royal Horticultural Society"
   url: "https://www.rhs.org.uk/vegetables/kohl-rabi"
   kind: veg
-  rank: 245
+  rank: 248
   type: secondary
   published: 2026
   accessed: 2026-11-10
@@ -6047,7 +6076,7 @@
   short: "Royal Horticultural Society"
   url: "https://www.rhs.org.uk/fruit/medlars/grow-your-own"
   kind: veg
-  rank: 246
+  rank: 249
   type: secondary
   published: 2026
   accessed: 2026-11-10
@@ -6107,7 +6136,7 @@
   short: "Royal Horticultural Society"
   url: "https://www.rhs.org.uk/vegetables/shallots/grow-your-own"
   kind: veg
-  rank: 247
+  rank: 250
   type: secondary
   published: 2026
   accessed: 2026-11-10
@@ -6137,7 +6166,7 @@
   short: "Royal Horticultural Society"
   url: "https://www.rhs.org.uk/plants/131374/rubus-tayberry-group-f/details"
   kind: veg
-  rank: 248
+  rank: 251
   type: secondary
   published: 2026
   accessed: 2026-11-10
@@ -6167,7 +6196,7 @@
   short: "Wicked Leeks (Riverford)"
   url: "https://wickedleeks.riverford.co.uk/opinion/growing-caulis-is-in-my-cornish-heritage/"
   kind: veg
-  rank: 249
+  rank: 252
   type: trade
   published: 2020
   accessed: 2026-11-10
@@ -6216,7 +6245,7 @@
   short: "Roughway Farm"
   url: "https://roughwayfarm.co.uk/shop/kent-cobnuts-frequently-asked-questions/"
   kind: veg
-  rank: 250
+  rank: 253
   type: secondary
   published: 2026
   accessed: 2026-11-10
@@ -6226,7 +6255,7 @@
   short: "Roughway Farm"
   url: "https://roughwayfarm.co.uk/product/british-walnuts-500g-10kg/"
   kind: veg
-  rank: 251
+  rank: 254
   type: secondary
   published: 2026
   accessed: 2026-11-10
@@ -6323,7 +6352,7 @@
   short: "Scottish Government"
   url: "https://consult.gov.scot/food-and-drink/aryshire-early-new-potatoes-ayrshire-earlies/results/specification-ayrshire-earlies---final.pdf"
   kind: veg
-  rank: 252
+  rank: 255
   type: primary
   published: 2019
   accessed: 2026-11-10
@@ -6362,7 +6391,7 @@
   short: "The Scottish Farmer"
   url: "https://www.thescottishfarmer.co.uk/news/17210797.bartlett-revives-classic-root-vegetable/"
   kind: veg
-  rank: 253
+  rank: 256
   type: trade
   published: 2018
   accessed: 2026-11-10
@@ -6428,7 +6457,7 @@
   short: "Sharpham Park"
   url: "https://sharphampark.com/blogs/news/wet-v-dry-walnuts"
   kind: veg
-  rank: 254
+  rank: 257
   type: secondary
   published: 2024
   accessed: 2026-11-10
@@ -6487,7 +6516,7 @@
   short: "Sleaford Standard"
   url: "https://www.sleafordstandard.co.uk/news/ready-to-harvest-150m-plus-sprouts-754274"
   kind: veg
-  rank: 255
+  rank: 258
   type: secondary
   published: undated
   accessed: 2026-11-10
@@ -6566,7 +6595,7 @@
   short: "The Staff Canteen"
   url: "https://www.thestaffcanteen.com/Editorials-and-Advertorials/the-british-sea-kale-season-is-now-upon-us-advertorial-by-westlands"
   kind: veg
-  rank: 256
+  rank: 259
   type: trade
   published: 2017
   accessed: 2026-11-10
@@ -6744,7 +6773,7 @@
   short: "Totally Wild UK"
   url: "https://totallywilduk.co.uk/2021/04/14/identify-horseradish/"
   kind: veg
-  rank: 257
+  rank: 260
   type: secondary
   published: 2026
   accessed: 2026-11-10
@@ -6754,7 +6783,7 @@
   short: "Tozer Seeds"
   url: "https://www.tozerseeds.com/product-category/brassicas/broccoli-purple-sprouting/?country=UK"
   kind: veg
-  rank: 258
+  rank: 261
   type: secondary
   published: 2026
   accessed: 2026-11-10
@@ -6764,7 +6793,7 @@
   short: Tracklements
   url: "https://tracklements.co.uk/?p=2004"
   kind: veg
-  rank: 259
+  rank: 262
   type: secondary
   published: 2026
   accessed: 2026-11-10
@@ -6831,7 +6860,7 @@
   short: "Unicorn Grocery"
   url: "https://www.unicorn-grocery.coop/?p=11734"
   kind: veg
-  rank: 260
+  rank: 263
   type: secondary
   published: 2026
   accessed: 2026-11-10
@@ -6840,7 +6869,7 @@
   short: "The Vegetarian Society"
   url: "https://vegsoc.org/blog/seasonal-uk-grown-produce/"
   kind: veg
-  rank: 261
+  rank: 264
   type: secondary
   published: 2026
   accessed: 2026-11-10
@@ -6860,7 +6889,7 @@
   short: "Visit Armagh"
   url: "https://visitarmagh.com/?p=15420"
   kind: veg
-  rank: 262
+  rank: 265
   type: secondary
   published: 2018
   accessed: 2026-11-10
@@ -6890,7 +6919,7 @@
   short: "Westmorland Damson Association"
   url: "https://lythdamsons.org.uk/thedamson.html"
   kind: veg
-  rank: 263
+  rank: 266
   type: primary
   published: undated
   accessed: 2026-11-10
@@ -6900,7 +6929,7 @@
   short: "Westmorland Damson Association"
   url: "https://www.lythdamsons.org.uk/fruit-and-trees-for-sale"
   kind: veg
-  rank: 264
+  rank: 267
   type: primary
   published: undated
   accessed: 2026-11-10
@@ -6910,7 +6939,7 @@
   short: "Westmorland Damson Association"
   url: "https://lythdamsons.org.uk/"
   kind: veg
-  rank: 265
+  rank: 268
   type: primary
   published: undated
   accessed: 2026-11-10
@@ -6939,7 +6968,7 @@
   short: "Westlands UK"
   url: "https://westlandsuk.co.uk/2025/10/17/about-westlands-uk-watercress/"
   kind: veg
-  rank: 266
+  rank: 269
   type: trade
   published: 2025
   accessed: 2026-11-10
@@ -6967,7 +6996,7 @@
   short: Wikipedia
   url: "https://en.wikipedia.org/wiki/List_of_United_Kingdom_food_and_drink_products_with_protected_status"
   kind: veg
-  rank: 267
+  rank: 270
   type: secondary
   published: 2026
   accessed: 2026-11-10
@@ -7007,7 +7036,7 @@
   short: "Wild Food UK"
   url: "https://www.wildfooduk.com/wild-plants/wild-gooseberry/"
   kind: veg
-  rank: 268
+  rank: 271
   type: secondary
   published: 2018
   accessed: 2026-11-10
@@ -7057,7 +7086,7 @@
   short: "Wild Food UK"
   url: "https://www.wildfooduk.com/edible-wild-plants/watercress/"
   kind: veg
-  rank: 269
+  rank: 272
   type: secondary
   published: 2024
   accessed: 2026-11-10
@@ -7247,7 +7276,7 @@
   short: "Woodland Trust"
   url: "https://www.woodlandtrust.org.uk/blog/foraging-in-august/"
   kind: veg
-  rank: 270
+  rank: 273
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -7327,7 +7356,7 @@
   short: "Woodland Trust"
   url: "https://woodlandtrust.org.uk/blog/2025/10/foraging-in-october/"
   kind: veg
-  rank: 271
+  rank: 274
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -7347,7 +7376,7 @@
   short: "Woodland Trust"
   url: "https://www.woodlandtrust.org.uk/blog/foraging-in-september/"
   kind: veg
-  rank: 272
+  rank: 275
   type: primary
   published: 2024
   accessed: 2026-11-10
@@ -7357,7 +7386,7 @@
   short: "Woodland Trust"
   url: "https://www.woodlandtrust.org.uk/blog/2019/08/hazelnuts-where-and-when-to-forage/"
   kind: veg
-  rank: 273
+  rank: 276
   type: primary
   published: 2019
   accessed: 2026-11-10
@@ -7397,7 +7426,7 @@
   short: "Yahoo News UK"
   url: "https://uk.news.yahoo.com/mild-winter-brings-british-asparagus-161721387.html"
   kind: veg
-  rank: 274
+  rank: 277
   type: secondary
   published: 2022
   accessed: 2026-11-10

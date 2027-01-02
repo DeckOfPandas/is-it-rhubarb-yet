@@ -783,6 +783,13 @@
   published: 2023
   published_note: First published Mar 2022; updated Sep 2023.
   accessed: 2026-11-10
+- key: countryfile-pumpkins-2014
+  title: Adam Henson on the rise of pumpkin farming (31 October 2014)
+  publisher: BBC Countryfile Magazine
+  url: https://www.countryfile.com/countryfile-tv-show/countryfile-presenters/adam-henson-on-the-rise-of-pumpkin-farming/
+  type: trade
+  published: 2014
+  accessed: 2027-01-02
 - key: countryfile-wood-sorrel
   title: 'Wood sorrel: how to identify, forage and use this zingy herb (Sonya Patel Ellis)'
   publisher: BBC Countryfile
@@ -2662,6 +2669,14 @@
   published: 2016
   published_note: No date line. Year estimated from The Grocer article number (between its mid-2015 and 2019 articles).
   accessed: 2026-11-10
+- key: grocer-tozer-squash-2006
+  title: Tozer rises to meet demand for gourds (23 September 2006)
+  publisher: The Grocer
+  url: https://www.thegrocer.co.uk/news/tozer-rises-to-meet-demand-for-gourds/113516.article
+  type: trade
+  published: 2006
+  published_note: Quotes Jim Joby, technologist at Tozer Seeds.
+  accessed: 2027-01-02
 - key: grocer-waitrose-venison
   title: Waitrose to source 100% British venison meat from autumn 2021
   publisher: The Grocer
@@ -2755,6 +2770,15 @@
   published_note: Chart weeks taken from Helen's foods.yml transcription (her source key 'ffs'); the chart itself
     is an image and was not re-read.
   accessed: '2026-11-10'
+- key: helen-ncgm-calendar
+  title: 'New Covent Garden Market: British seasonal fruit and veg calendar (weeks as transcribed by Helen)'
+  publisher: New Covent Garden Market
+  url: https://newcoventgardenmarket.com/wp-content/uploads/2022/02/British-seasonal-fruit-veg-calendar-new-covent-garden-market-2.pdf
+  type: trade
+  published: 2022
+  published_note: Year from the URL. Weeks taken from Helen's foods.yml transcription (her source key 'ncgm'); the
+    calendar's month grid was not re-read.
+  accessed: 2026-11-10
 - key: helen-northumberland-chart
   title: 'Northumberland Seafood: Seasonality chart (weeks as transcribed by Helen)'
   publisher: Northumberland Seafood
@@ -2780,6 +2804,14 @@
   published: undated
   published_note: No date line; the event is dated 13 April with no year, and the footer copyright (2026) is site-wide.
   accessed: 2026-11-10
+- key: horticulture-marrows
+  title: Follow These Guidelines When Growing Marrows For A Bumper Harvest
+  publisher: Horticulture.co.uk
+  url: https://horticulture.co.uk/marrows/
+  type: secondary
+  published: 2025
+  published_note: Updated 30 October 2025. A growing guide for gardeners.
+  accessed: 2027-01-02
 - key: hortidaily-gooseberries-pittormie
   title: Every year is different for our gooseberry production and demand is also a bit unpredictable
   publisher: HortiDaily

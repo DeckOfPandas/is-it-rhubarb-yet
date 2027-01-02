@@ -398,3 +398,34 @@
   published: 2022
   published_note: "Product listing created 8 April 2022; site copyright 2026."
   accessed: 2026-11-10
+- key: helen-ncgm-calendar
+  title: "New Covent Garden Market: British seasonal fruit and veg calendar (weeks as transcribed by Helen)"
+  publisher: "New Covent Garden Market"
+  url: "https://newcoventgardenmarket.com/wp-content/uploads/2022/02/British-seasonal-fruit-veg-calendar-new-covent-garden-market-2.pdf"
+  type: trade
+  published: 2022
+  published_note: "Year from the URL. Weeks taken from Helen's foods.yml transcription (her source key 'ncgm'); the calendar's month grid was not re-read."
+  accessed: 2026-11-10
+- key: horticulture-marrows
+  title: "Follow These Guidelines When Growing Marrows For A Bumper Harvest"
+  publisher: "Horticulture.co.uk"
+  url: "https://horticulture.co.uk/marrows/"
+  type: secondary
+  published: 2025
+  published_note: "Updated 30 October 2025. A growing guide for gardeners."
+  accessed: 2027-01-02
+- key: countryfile-pumpkins-2014
+  title: "Adam Henson on the rise of pumpkin farming (31 October 2014)"
+  publisher: "BBC Countryfile Magazine"
+  url: "https://www.countryfile.com/countryfile-tv-show/countryfile-presenters/adam-henson-on-the-rise-of-pumpkin-farming/"
+  type: trade
+  published: 2014
+  accessed: 2027-01-02
+- key: grocer-tozer-squash-2006
+  title: "Tozer rises to meet demand for gourds (23 September 2006)"
+  publisher: "The Grocer"
+  url: "https://www.thegrocer.co.uk/news/tozer-rises-to-meet-demand-for-gourds/113516.article"
+  type: trade
+  published: 2006
+  published_note: "Quotes Jim Joby, technologist at Tozer Seeds."
+  accessed: 2027-01-02

@@ -251,11 +251,14 @@
     - name: "Marrow"
       kind: whole
       confidence: low
-      sources: [kentishstour-calendar, vegsoc-seasonal]
+      sources: [helen-ncgm-calendar, horticulture-marrows, kentishstour-calendar, vegsoc-seasonal]
       weeks:
-        - [18, 43, in]
+        - [27, 30, avail]
+        - [31, 43, in]
+        - [44, 48, avail]
       notes:
-        season: "Only secondary calendars found: May to October (kentishstour-calendar); vegsoc-seasonal lists May, June and August to October, skipping July, which looks like an omission. Second pass: not in AHDB's produce guide or Defra's wholesale series; no grower or trade source found."
+        season: "New Covent Garden Market's calendar, as Helen transcribed it: first ones in July, in season August to October, a tail in November (helen-ncgm-calendar). A growing guide agrees that marrows are ready from July and ripen until October (horticulture-marrows). Not in AHDB's produce guide or Defra's wholesale series; no grower or trade source found."
+        discrepancy: "Two calendars start in May (kentishstour-calendar, to October; vegsoc-seasonal, which skips July). Not used: a marrow is a courgette left to grow, and UK courgettes start in June (Helen's decision, 2027-01-02)."
 
 - name: "Peppers"
   slug: peppers
@@ -288,14 +291,13 @@
     - name: "Pumpkin"
       kind: whole
       confidence: low
-      sources: [vegsoc-seasonal, kentishstour-calendar, foodomarket-season, grocerygazette-pumpkins-2022]
+      sources: [helen-ncgm-calendar, countryfile-pumpkins-2014, foodomarket-season, grocerygazette-pumpkins-2022, vegsoc-seasonal, kentishstour-calendar]
       weeks:
-        - [1, 13, avail]
-        - [30, 30, avail]
-        - [31, 52, in]
+        - [1, 13, store]
+        - [36, 52, in]
       notes:
-        season: "Only secondary sources found for the window. August to December (vegsoc-seasonal); late July to March (kentishstour-calendar). A large UK grower's pumpkins went into Tesco stores from about 10 Oct 2022 for Halloween (grocerygazette-pumpkins-2022), which gives no season length. January to March was store in the first pass, but no source says UK pumpkins are sold from store, so it is now avail, citing the two sources that list those months."
-        discrepancy: "foodomarket-season gives September to February; kentishstour-calendar runs to March."
+        season: "The UK harvest runs from the beginning of September to the end of October (countryfile-pumpkins-2014, the farmer Adam Henson), and New Covent Garden Market's calendar, as Helen transcribed it, has them in season September to December (helen-ncgm-calendar). Harvest is over by January, so the January to March weeks the calendars list are store (Helen's decision, 2027-01-02). A large UK grower's pumpkins went into Tesco stores from about 10 Oct 2022 for Halloween (grocerygazette-pumpkins-2022)."
+        discrepancy: "vegsoc-seasonal starts in August and kentishstour-calendar in late July, both before the harvest. foodomarket-season gives September to February; kentishstour-calendar runs to March."
 
 - name: "Squash"
   slug: squash
@@ -304,14 +306,14 @@
     - name: "Winter"
       kind: variety
       confidence: low
-      sources: [fpj-barfoots-butternut, vegsoc-seasonal, foodomarket-season, plantura-calendar]
+      sources: [fpj-barfoots-butternut, grocer-tozer-squash-2006, vegsoc-seasonal, foodomarket-season, plantura-calendar]
       weeks:
-        - [1, 8, avail]
+        - [1, 13, store]
         - [36, 39, avail]
         - [40, 52, in]
       notes:
-        season: "Split added because sources list summer and winter squash separately. Barfoots harvests its British butternut in October (fpj-barfoots-butternut, quoting its farm director), and vegsoc-seasonal gives winter squash October to December, so October to December is in. September (vegsoc-seasonal butternut, foodomarket-season) and January to February (plain 'squash' in vegsoc-seasonal; foodomarket-season to February) are avail. The first pass marked January and February store, but no source says UK squash is sold from store, so that was removed."
-        discrepancy: "vegsoc-seasonal gives butternut from September, about four weeks before the Barfoots harvest; plantura-calendar lists butternut in November only."
+        season: "Split added because sources list summer and winter squash separately. Barfoots harvests its British butternut in October (fpj-barfoots-butternut, quoting its farm director), and vegsoc-seasonal gives winter squash October to December, so October to December is in. September (vegsoc-seasonal butternut, foodomarket-season) is avail. January to March is store: a UK breeder, Tozer Seeds, says naturally cured squash can be stored until March (grocer-tozer-squash-2006; Helen's decision, 2027-01-02)."
+        discrepancy: "vegsoc-seasonal gives butternut from September, about four weeks before the Barfoots harvest; plantura-calendar lists butternut in November only. foodomarket-season ends in February, a month before the breeder's storage limit."
     - name: "Summer"
       kind: variety
       confidence: low

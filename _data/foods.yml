@@ -1329,11 +1329,11 @@
     colour: "#179d59"
     text_on_custard: "#007e3c"
     weeks:
-    - [1, 52, in]
+    - [14, 48, in]
     sources: [defra-wholesale-prices, fpj-littlegem-snaith]
     confidence: low
     research:
-      season: "Earlier dates were copied from Cos; replaced with little gem's own data. Defra quotes home-grown little gem at every fortnightly date read (December 2025 to October 2026), with no named peak, so in all year (rule 3). Some is grown in frost-protected unheated greenhouses (fpj-littlegem-snaith, grower Mark Hardwick, Snaith), but no source says how much, so no separate field and protected split. Low because the line rests on price data alone and may mix methods (rule 6)."
+      season: "Defra quotes home-grown little gem at every fortnightly date read (December 2025 to October 2026), with no named peak, so April to November is in (rule 3). December to March is left out (Helen's decision, 2027-01-02). Winter rests on those prices alone, and the one grower source describes frost-protected greenhouses (fpj-littlegem-snaith, grower Mark Hardwick, Snaith), so the Glasshouse line covers it (rule 6). Low because the line rests on price data alone."
   - name: Round
     colour: "#988639"
     text_on_custard: "#7e6d1b"
@@ -1805,7 +1805,9 @@
   text_on_shed: "#a557eb"
   sources: [caterer-aubergines-2017, fpj-aubergines-evs, lvga-home, ahdb-grown-in-britain]
   varieties:
-  - name: ""
+  - name: Glasshouse
+    ring: method
+    method: glasshouse
     weeks:
     - [9, 43, in]
     - [44, 48, avail]
@@ -1890,15 +1892,18 @@
   colour: "#677e33"
   text_on_shed: "#6f873c"
   text_on_custard: "#5f762b"
-  sources: [kentishstour-calendar, vegsoc-seasonal]
+  sources: [ncgm, horticulture-marrows, kentishstour-calendar, vegsoc-seasonal]
   varieties:
   - name: ""
     weeks:
-    - [18, 43, in]
-    sources: [kentishstour-calendar, vegsoc-seasonal]
+    - [27, 30, avail]
+    - [31, 43, in]
+    - [44, 48, avail]
+    sources: [ncgm, horticulture-marrows, kentishstour-calendar, vegsoc-seasonal]
     confidence: low
     research:
-      season: "Only secondary calendars found: May to October (kentishstour-calendar); vegsoc-seasonal lists May, June and August to October, skipping July, which looks like an omission. Second pass: not in AHDB's produce guide or Defra's wholesale series; no grower or trade source found."
+      season: "New Covent Garden Market's calendar, as Helen transcribed it: first ones in July, in season August to October, a tail in November (helen-ncgm-calendar). A growing guide agrees that marrows are ready from July and ripen until October (horticulture-marrows). Not in AHDB's produce guide or Defra's wholesale series; no grower or trade source found."
+      discrepancy: "Two calendars start in May (kentishstour-calendar, to October; vegsoc-seasonal, which skips July). Not used: a marrow is a courgette left to grow, and UK courgettes start in June (Helen's decision, 2027-01-02)."
   confidence: low
 - name: Peppers
   slug: peppers
@@ -1944,18 +1949,29 @@
   also: [veg, vegetables]
   colour: "#9c6300"
   text_on_shed: "#ac721d"
-  sources: [vegsoc-seasonal, kentishstour-calendar, foodomarket-season, grocerygazette-pumpkins-2022]
+  sources:
+  - ncgm
+  - countryfile-pumpkins-2014
+  - foodomarket-season
+  - grocerygazette-pumpkins-2022
+  - vegsoc-seasonal
+  - kentishstour-calendar
   varieties:
   - name: ""
     weeks:
-    - [1, 13, avail]
-    - [30, 30, avail]
-    - [31, 52, in]
-    sources: [vegsoc-seasonal, kentishstour-calendar, foodomarket-season, grocerygazette-pumpkins-2022]
+    - [1, 13, store]
+    - [36, 52, in]
+    sources:
+    - ncgm
+    - countryfile-pumpkins-2014
+    - foodomarket-season
+    - grocerygazette-pumpkins-2022
+    - vegsoc-seasonal
+    - kentishstour-calendar
     confidence: low
     research:
-      season: "Only secondary sources found for the window. August to December (vegsoc-seasonal); late July to March (kentishstour-calendar). A large UK grower's pumpkins went into Tesco stores from about 10 Oct 2022 for Halloween (grocerygazette-pumpkins-2022), which gives no season length. January to March was store in the first pass, but no source says UK pumpkins are sold from store, so it is now avail, citing the two sources that list those months."
-      discrepancy: "foodomarket-season gives September to February; kentishstour-calendar runs to March."
+      season: "The UK harvest runs from the beginning of September to the end of October (countryfile-pumpkins-2014, the farmer Adam Henson), and New Covent Garden Market's calendar, as Helen transcribed it, has them in season September to December (helen-ncgm-calendar). Harvest is over by January, so the January to March weeks the calendars list are store (Helen's decision, 2027-01-02). A large UK grower's pumpkins went into Tesco stores from about 10 Oct 2022 for Halloween (grocerygazette-pumpkins-2022)."
+      discrepancy: "vegsoc-seasonal starts in August and kentishstour-calendar in late July, both before the harvest. foodomarket-season gives September to February; kentishstour-calendar runs to March."
     notes:
     - "Covent Garden marks pumpkins in season January-March and July-August as well as September-December. January-March recoded as available from storage (its own squash row shows stored stock then); July-August dropped."
   confidence: low
@@ -1966,18 +1982,28 @@
   also: [veg, vegetables]
   colour: "#c87500"
   text_on_custard: "#a25d00"
-  sources: [fpj-barfoots-butternut, vegsoc-seasonal, foodomarket-season, plantura-calendar]
+  sources:
+  - fpj-barfoots-butternut
+  - grocer-tozer-squash-2006
+  - vegsoc-seasonal
+  - foodomarket-season
+  - plantura-calendar
   varieties:
   - name: ""
     weeks:
-    - [1, 8, avail]
+    - [1, 13, store]
     - [36, 39, avail]
     - [40, 52, in]
-    sources: [fpj-barfoots-butternut, vegsoc-seasonal, foodomarket-season, plantura-calendar]
+    sources:
+    - fpj-barfoots-butternut
+    - grocer-tozer-squash-2006
+    - vegsoc-seasonal
+    - foodomarket-season
+    - plantura-calendar
     confidence: low
     research:
-      season: "Split added because sources list summer and winter squash separately. Barfoots harvests its British butternut in October (fpj-barfoots-butternut, quoting its farm director), and vegsoc-seasonal gives winter squash October to December, so October to December is in. September (vegsoc-seasonal butternut, foodomarket-season) and January to February (plain 'squash' in vegsoc-seasonal; foodomarket-season to February) are avail. The first pass marked January and February store, but no source says UK squash is sold from store, so that was removed."
-      discrepancy: "vegsoc-seasonal gives butternut from September, about four weeks before the Barfoots harvest; plantura-calendar lists butternut in November only."
+      season: "Split added because sources list summer and winter squash separately. Barfoots harvests its British butternut in October (fpj-barfoots-butternut, quoting its farm director), and vegsoc-seasonal gives winter squash October to December, so October to December is in. September (vegsoc-seasonal butternut, foodomarket-season) is avail. January to March is store: a UK breeder, Tozer Seeds, says naturally cured squash can be stored until March (grocer-tozer-squash-2006; Helen's decision, 2027-01-02)."
+      discrepancy: "vegsoc-seasonal gives butternut from September, about four weeks before the Barfoots harvest; plantura-calendar lists butternut in November only. foodomarket-season ends in February, a month before the breeder's storage limit."
   - name: Summer
     lead: false
     proposed: true
@@ -2933,8 +2959,8 @@
   - name: ""
     weeks:
     - [5, 8, avail]
-    - [9, 13, in]
-    - [14, 26, avail]
+    - [9, 18, in]
+    - [19, 26, avail]
     sources:
     - wt-wild-garlic
     - wt-foraging-feb
@@ -2946,8 +2972,8 @@
     - caterer-wild-garlic
     confidence: medium
     research:
-      season: "Leaves can appear from February (wt-foraging-feb); leaves come up in March and are best young (srwt-wild-garlic). Leaves are best before flowering (wt-wild-garlic), and flowers open from April, so April onwards is avail; WT says pick before the flowers die, usually by early May (wt-foraging-mar), and woods carry it to June (srwt-wild-garlic)."
-      discrepancy: "wt-wild-garlic-pesto says visit woods late March to July (weeks 12-30). natgeo-calendar puts the peak in April (14-17). caterer-wild-garlic says growth starts in Cornwall in late December and runs about 12 weeks, about two weeks later per degree north."
+      season: "Leaves can appear from February (wt-foraging-feb); leaves come up in March and are best young (srwt-wild-garlic). The Woodland Trust says to pick before the flowers die, usually by early May (wt-foraging-mar), so March to early May is in (Helen's decision, 2027-01-02). Woods carry it to June (srwt-wild-garlic), so the rest is avail."
+      discrepancy: "wt-wild-garlic says leaves are best before flowering, and flowers open from April. wt-wild-garlic-pesto says visit woods late March to July (weeks 12-30). natgeo-calendar puts the peak in April (14-17). caterer-wild-garlic says growth starts in Cornwall in late December and runs about 12 weeks, about two weeks later per degree north."
   - name: Scotland
     ring: region
     lead: false
@@ -4452,7 +4478,7 @@
     ring: region
     lead: false
     weeks:
-    - [1, 8, in]
+    - [1, 8, landed]
     - [14, 48, in]
     sources:
     - kefca-kent-2026-jan-may
@@ -4465,7 +4491,7 @@
     - bnfs
     confidence: low
     research:
-      season: "Rule 5, no named window (Helen's decision, 2026-11-11): no source names a best-to-eat window for this line, so every landed week is in. No current SE best-to-eat source, so no best-to-eat window. Landings: Kent and Essex IFCA report mackerel arriving earlier than usual at Dover in spring 2026 (kefca-kent-2026-jan-may) and appearing on the Essex coast in late summer 2025 (kefca-essex-2025-jul-nov); Sussex IFCA says the local catch is mostly by angling with low-level drift netting, no months (sussexifca-species). May-Sep joins those two reports, so the middle months are extrapolated. Brighton & Newhaven Fish Sales' seasonality chart is an image not legible as text (bnfs-seasonality). ICES IVc/VIId. Landings include weeks Helen transcribed from Brighton & Newhaven Fish Sales's seasonality chart, which the web tools could not read (an image or colour-only page); not re-checked against the chart (coordinator, 2026-11-10)."
+      season: "Rule 5, no named window: no source names a best-to-eat window for this line, so a landed week is in, except those Brighton & Newhaven Fish Sales's chart (helen-bnfs-chart) marks as weaker, January and February, which are avail (Helen's decision, 2027-01-02). No current SE best-to-eat source, so no best-to-eat window. Landings: Kent and Essex IFCA report mackerel arriving earlier than usual at Dover in spring 2026 (kefca-kent-2026-jan-may) and appearing on the Essex coast in late summer 2025 (kefca-essex-2025-jul-nov); Sussex IFCA says the local catch is mostly by angling with low-level drift netting, no months (sussexifca-species). May-Sep joins those two reports, so the middle months are extrapolated. Brighton & Newhaven Fish Sales' seasonality chart is an image not legible as text (bnfs-seasonality). ICES IVc/VIId. Landings include weeks Helen transcribed from Brighton & Newhaven Fish Sales's seasonality chart, which the web tools could not read (an image or colour-only page); not re-checked against the chart (coordinator, 2026-11-10)."
       discrepancy: "cgsg-mackerel (western Channel) marks Jan-Mar and Jul-Dec as best to eat. seafish-seafood-guide (2009) is background only under the fish brief (all year, best in summer); its in weeks (Jun-Aug) were dropped."
   - name: "South West"
     ring: region
@@ -4565,7 +4591,7 @@
     ring: region
     lead: false
     weeks:
-    - [1, 8, in]
+    - [1, 8, landed]
     - [31, 52, in]
     sources:
     - mcs-sardine
@@ -4578,7 +4604,7 @@
     - bnfs
     confidence: low
     research:
-      season: "Rule 5, no named window (Helen's decision, 2026-11-11): no source names a best-to-eat window for this line, so every landed week is in. Reset under rule 8: the earlier dates were copied from SW. Searched Sussex IFCA's species page (no sardine entry; sussexifca-species), Kent and Essex IFCA quarterly shore reports for 2025-26 (no sardines mentioned; kefca-essex-2025-jul-nov, kefca-kent-2025-nov-jan), Fishing News sardine coverage (Cornish only) and Cefas/ICES landings pages. No SE sardine fishery or landing season found. Third pass, 2026-11-10: the full Seafish guide has no sardine season (it says most UK catch goes to France; seafish-seafood-guide), and searches for sardine landings in Sussex, Kent, Norfolk or the North Sea found only Cornish coverage. Fish pass, 2026-11-10: Brighton & Newhaven Fish Sales' seasonality chart is an image not legible as text (bnfs-seasonality); no other SE landings source mentions sardines. Landings include weeks Helen transcribed from Brighton & Newhaven Fish Sales's seasonality chart, which the web tools could not read (an image or colour-only page); not re-checked against the chart (coordinator, 2026-11-10)."
+      season: "Rule 5, no named window: no source names a best-to-eat window for this line, so a landed week is in, except those Brighton & Newhaven Fish Sales's chart (helen-bnfs-chart) marks as weaker, January and February, which are avail (Helen's decision, 2027-01-02). Reset under rule 8: the earlier dates were copied from SW. Searched Sussex IFCA's species page (no sardine entry; sussexifca-species), Kent and Essex IFCA quarterly shore reports for 2025-26 (no sardines mentioned; kefca-essex-2025-jul-nov, kefca-kent-2025-nov-jan), Fishing News sardine coverage (Cornish only) and Cefas/ICES landings pages. No SE sardine fishery or landing season found. Third pass, 2026-11-10: the full Seafish guide has no sardine season (it says most UK catch goes to France; seafish-seafood-guide), and searches for sardine landings in Sussex, Kent, Norfolk or the North Sea found only Cornish coverage. Fish pass, 2026-11-10: Brighton & Newhaven Fish Sales' seasonality chart is an image not legible as text (bnfs-seasonality); no other SE landings source mentions sardines. Landings include weeks Helen transcribed from Brighton & Newhaven Fish Sales's seasonality chart, which the web tools could not read (an image or colour-only page); not re-checked against the chart (coordinator, 2026-11-10)."
   - name: "South West"
     ring: region
     weeks:
@@ -4880,7 +4906,8 @@
     ring: region
     lead: false
     weeks:
-    - [1, 52, in]
+    - [1, 8, landed]
+    - [9, 52, in]
     sources:
     - govscot-hake-fmp-2025
     - mcs-hake
@@ -4889,12 +4916,15 @@
     - northumberland
     confidence: low
     research:
-      season: "Rule 5, no named window (Helen's decision, 2026-11-11): no source names a best-to-eat window for this line, so every landed week is in. Reset under rule 8: the earlier dates were copied from SW. Searched Scottish Government's proposed Northern Shelf hake FMP (hake landed at Peterhead, Lerwick, Scrabster and others, but no months; spawning later in the year for more northerly fish, no months; govscot-hake-fmp-2025), Seafish's 2013 hake sourcing guide (no seasonality) and Fishing News. No NE season found. Third pass, 2026-11-10: the full Seafish guide has no hake availability line (seafish-seafood-guide); the MCS northern-stock rating page has no season text; Scottish Sea Fisheries Statistics give annual, not monthly, landings by port. Fish pass, 2026-11-10: Northumberland Seafood's seasonality chart is an image not legible as text (northumberland-seasonality); its hake page gives spawning habits but no months. Landings include weeks Helen transcribed from Northumberland Seafood's seasonality chart, which the web tools could not read (an image or colour-only page); not re-checked against the chart (coordinator, 2026-11-10)."
+      season: "Rule 5, no named window: no source names a best-to-eat window for this line, so a landed week is in, except those Northumberland Seafood's chart (helen-northumberland-chart) marks as weaker, January and February, which are avail (Helen's decision, 2027-01-02). Reset under rule 8: the earlier dates were copied from SW. Searched Scottish Government's proposed Northern Shelf hake FMP (hake landed at Peterhead, Lerwick, Scrabster and others, but no months; spawning later in the year for more northerly fish, no months; govscot-hake-fmp-2025), Seafish's 2013 hake sourcing guide (no seasonality) and Fishing News. No NE season found. Third pass, 2026-11-10: the full Seafish guide has no hake availability line (seafish-seafood-guide); the MCS northern-stock rating page has no season text; Scottish Sea Fisheries Statistics give annual, not monthly, landings by port. Fish pass, 2026-11-10: Northumberland Seafood's seasonality chart is an image not legible as text (northumberland-seasonality); its hake page gives spawning habits but no months. Landings include weeks Helen transcribed from Northumberland Seafood's seasonality chart, which the web tools could not read (an image or colour-only page); not re-checked against the chart (coordinator, 2026-11-10). Landed all year; weaker in January and February (helen-northumberland-chart). Here avail means out of its best season, not hard to get."
+      year_round: "On sale all year; at its best March–December. The rest of the year it's still easy to find, just not at its peak."
   - name: "South East"
     ring: region
     lead: false
     weeks:
-    - [5, 48, in]
+    - [5, 8, landed]
+    - [9, 43, in]
+    - [44, 48, landed]
     sources:
     - mcs-hake
     - sussexifca-species
@@ -4907,7 +4937,7 @@
     - bnfs
     confidence: low
     research:
-      season: "Rule 5, no named window (Helen's decision, 2026-11-11): no source names a best-to-eat window for this line, so every landed week is in. Reset under rule 8: the earlier dates were copied from SW. Searched Sussex IFCA's species page (no hake entry; sussexifca-species), Kent and Essex IFCA 2025-26 shore reports (no hake mentioned; kefca-essex-2025-jul-nov, kefca-kent-2025-nov-jan) and Seafish's 2013 hake guide. No SE season found. Third pass, 2026-11-10: the full Seafish guide has no hake availability line (seafish-seafood-guide), and Kent and Essex IFCA's 2025 shore reports and Sussex IFCA's commercial-fishing page do not mention hake (kefca-kent-2025-feb-jun, kefca-essex-2025-jan-jun). Fish pass, 2026-11-10: Brighton & Newhaven Fish Sales' seasonality chart is an image not legible as text (bnfs-seasonality). Landings include weeks Helen transcribed from Brighton & Newhaven Fish Sales's seasonality chart, which the web tools could not read (an image or colour-only page); not re-checked against the chart (coordinator, 2026-11-10)."
+      season: "Rule 5, no named window: no source names a best-to-eat window for this line, so a landed week is in, except those Brighton & Newhaven Fish Sales's chart (helen-bnfs-chart) marks as weaker, February and November, which are avail (Helen's decision, 2027-01-02). Reset under rule 8: the earlier dates were copied from SW. Searched Sussex IFCA's species page (no hake entry; sussexifca-species), Kent and Essex IFCA 2025-26 shore reports (no hake mentioned; kefca-essex-2025-jul-nov, kefca-kent-2025-nov-jan) and Seafish's 2013 hake guide. No SE season found. Third pass, 2026-11-10: the full Seafish guide has no hake availability line (seafish-seafood-guide), and Kent and Essex IFCA's 2025 shore reports and Sussex IFCA's commercial-fishing page do not mention hake (kefca-kent-2025-feb-jun, kefca-essex-2025-jan-jun). Fish pass, 2026-11-10: Brighton & Newhaven Fish Sales' seasonality chart is an image not legible as text (bnfs-seasonality). Landings include weeks Helen transcribed from Brighton & Newhaven Fish Sales's seasonality chart, which the web tools could not read (an image or colour-only page); not re-checked against the chart (coordinator, 2026-11-10)."
   - name: "South West"
     ring: region
     weeks:
@@ -5208,7 +5238,8 @@
     ring: region
     lead: false
     weeks:
-    - [1, 52, in]
+    - [1, 48, in]
+    - [49, 52, landed]
     sources:
     - northumberland-seasonality
     - mcs-monkfish
@@ -5218,7 +5249,8 @@
     - northumberland
     confidence: low
     research:
-      season: "Rule 5, no named window (Helen's decision, 2026-11-11): no source names a best-to-eat window for this line, so every landed week is in. Reset in the fish pass, 2026-11-10: the dates rested only on Seafish's 2009 national guide (all year, best Oct-May; seafish-seafood-guide), now background only. No current best-to-eat or landings calendar found: Northumberland Seafood's seasonality chart is an image not legible as text (northumberland-seasonality). ICES IVb. Landings include weeks Helen transcribed from Northumberland Seafood's seasonality chart, which the web tools could not read (an image or colour-only page); not re-checked against the chart (coordinator, 2026-11-10)."
+      season: "Rule 5, no named window: no source names a best-to-eat window for this line, so a landed week is in, except those Northumberland Seafood's chart (helen-northumberland-chart) marks as weaker, December, which are avail (Helen's decision, 2027-01-02). Reset in the fish pass, 2026-11-10: the dates rested only on Seafish's 2009 national guide (all year, best Oct-May; seafish-seafood-guide), now background only. No current best-to-eat or landings calendar found: Northumberland Seafood's seasonality chart is an image not legible as text (northumberland-seasonality). ICES IVb. Landings include weeks Helen transcribed from Northumberland Seafood's seasonality chart, which the web tools could not read (an image or colour-only page); not re-checked against the chart (coordinator, 2026-11-10). Landed all year; weaker in December (helen-northumberland-chart). Here avail means out of its best season, not hard to get."
+      year_round: "On sale all year; at its best January–November. The rest of the year it's still easy to find, just not at its peak."
   - name: "South East"
     ring: region
     lead: false
@@ -6302,11 +6334,13 @@
     ring: region
     lead: false
     weeks:
-    - [23, 52, in]
+    - [23, 35, in]
+    - [36, 39, landed]
+    - [40, 52, in]
     sources: [northumberland-seasonality, mcs-red-mullet, seafish-seafood-guide, northumberland]
     confidence: low
     research:
-      season: "Rule 5, no named window (Helen's decision, 2026-11-11): no source names a best-to-eat window for this line, so every landed week is in. Reset in the fish pass, 2026-11-10: the dates rested only on Seafish's 2009 national guide (UK season May-Nov, best in summer; seafish-seafood-guide), now background only. No current NE best-to-eat or landings source found: Northumberland Seafood's seasonality chart is an image not legible as text (northumberland-seasonality), and Northumberland Seafood has no red mullet species page. ICES IVb. Landings include weeks Helen transcribed from Northumberland Seafood's seasonality chart, which the web tools could not read (an image or colour-only page); not re-checked against the chart (coordinator, 2026-11-10)."
+      season: "Rule 5, no named window: no source names a best-to-eat window for this line, so a landed week is in, except those Northumberland Seafood's chart (helen-northumberland-chart) marks as weaker, September, which are avail (Helen's decision, 2027-01-02). Reset in the fish pass, 2026-11-10: the dates rested only on Seafish's 2009 national guide (UK season May-Nov, best in summer; seafish-seafood-guide), now background only. No current NE best-to-eat or landings source found: Northumberland Seafood's seasonality chart is an image not legible as text (northumberland-seasonality), and Northumberland Seafood has no red mullet species page. ICES IVb. Landings include weeks Helen transcribed from Northumberland Seafood's seasonality chart, which the web tools could not read (an image or colour-only page); not re-checked against the chart (coordinator, 2026-11-10)."
       sustainability: "MCS: northern stock (North Sea, eastern Channel, Skagerrak/Kattegat) demersal seine Best Choice (2); otter trawl and gill net OK (3) (read 2026-11-10)."
   - name: "South West"
     ring: region

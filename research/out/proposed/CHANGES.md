@@ -1,11 +1,11 @@
 # Proposed changes to foods.yml
 
-- Rings whose weeks and sources now come from the clean-room data: 255 (210 with different weeks)
+- Rings whose weeks and sources now come from the clean-room data: 255 (202 with different weeks)
 - Rings kept as they were, because there's no clean-room data: 5
 - Whole-food rings now combining several clean-room lines: 7
 - New rings added as proposed (lead: false): 63
 - NEVER candidates: 1
-- Sources added: 738
+- Sources added: 741
 - Helen's sources dropped because nothing cites them: 34
 - Food-level confidence: 12 high, 93 medium, 73 low (the weakest of each food's lead rings)
 - Meat and game with a sustainability block and a buy line: 17

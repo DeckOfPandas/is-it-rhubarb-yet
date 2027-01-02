@@ -7401,3 +7401,32 @@
   type: secondary
   published: 2022
   accessed: 2026-11-10
+- key: countryfile-pumpkins-2014
+  name: "Adam Henson on the rise of pumpkin farming (31 October 2014)"
+  short: "BBC Countryfile Magazine"
+  url: "https://www.countryfile.com/countryfile-tv-show/countryfile-presenters/adam-henson-on-the-rise-of-pumpkin-farming/"
+  kind: veg
+  rank: 259
+  type: trade
+  published: 2014
+  accessed: 2027-01-02
+- key: grocer-tozer-squash-2006
+  name: "Tozer rises to meet demand for gourds (23 September 2006)"
+  short: "The Grocer"
+  url: "https://www.thegrocer.co.uk/news/tozer-rises-to-meet-demand-for-gourds/113516.article"
+  kind: veg
+  rank: 260
+  type: trade
+  published: 2006
+  accessed: 2027-01-02
+  note: "Quotes Jim Joby, technologist at Tozer Seeds."
+- key: horticulture-marrows
+  name: "Follow These Guidelines When Growing Marrows For A Bumper Harvest"
+  short: Horticulture.co.uk
+  url: "https://horticulture.co.uk/marrows/"
+  kind: veg
+  rank: 261
+  type: secondary
+  published: 2025
+  accessed: 2027-01-02
+  note: "Updated 30 October 2025. A growing guide for gardeners."

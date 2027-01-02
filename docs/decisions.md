@@ -32,6 +32,21 @@ now is in `docs/design.md` and `docs/data.md`; how to work on it is in
   Northumberland Seafood's weeks instead. Langoustines, squid and scallops
   keep their weeks, resting on that fishmonger's chart and no longer on
   Scottish landings.
+- **A fishmonger's weaker weeks are not in season** (Helen). Where no
+  guide names a fish's best weeks, those Northumberland Seafood's chart or
+  Brighton & Newhaven's marks as weaker are landed, not in: North East
+  hake, monkfish and red mullet, South East hake, mackerel and sardines.
+  The South West stays, since the Cornwall guide outranks the chart.
+- **A fish landed before its best weeks says both:** "Landed from early
+  June, best from early August", not "First ones".
+- **Six plants' seasons are corrected** (Helen). Marrow goes back to
+  August to October: a May start is before courgettes. Pumpkin goes back
+  to September to December, as harvest starts in September, then storage
+  to March. Winter squash is from storage to March, as far as a UK breeder
+  says it keeps. Wild garlic is in until early May, when the Woodland Trust
+  says to stop picking. Little gem is in April to November: its winter
+  rested on Defra's prices alone, and the grower behind it describes
+  greenhouses. Aubergine is a glasshouse crop, so YES-ISH as cucumber is.
 - **A dial's arcs all start 0.02 of a week late.** Chromium drew a tooth
   on an arc that began or ended at a quarter of the circle.
 

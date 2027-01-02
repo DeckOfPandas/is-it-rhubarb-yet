@@ -6,9 +6,9 @@ You have 267 rings. Each one is matched to my line of the same name, or to the l
 
 | | Rings |
 |---|---|
-| Agree | 82 |
-| Same supply, different peak | 58 |
-| Mine is longer | 67 |
+| Agree | 88 |
+| Same supply, different peak | 54 |
+| Mine is longer | 65 |
 | Mine is shorter | 26 |
 | Shifted (the seasons overlap but start or end at different times) | 26 |
 | I found no data; yours stands | 4 |
@@ -66,7 +66,7 @@ Mine     ···································�
 - **Yours:** in April–September; avail March and October. Sources: New Covent Garden Market.
 - **Mine (low):** NEVER / unsold / no supply. Sources: Produced in Kent (secondary), Royal Horticultural Society (secondary), Hortnews (The Commercial Greenhouse Grower) (trade).
 
-## 2. Mine is longer (67)
+## 2. Mine is longer (65)
 
 My line is on sale in every week yours is, and in more weeks besides.
 
@@ -418,19 +418,6 @@ Mine     aaaaaaaaIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIaaaa
 - **Mine (moderate):** in March–November; avail December–February. Sources: British Tomato Growers' Association (primary), HortiDaily (trade).
 - **My discrepancy note:** btga-about gives March to October; ahdb-grown-in-britain starts in February; both about four weeks off btga-fortnight-2025. Defra's wholesale series quoted home-grown round tomatoes from 27 Apr to 26 Oct 2026, with vine and cherry also quoted in December 2025 but not January to mid-April (defra-wholesale-prices). In one year the association announced the season start on 17 April (fpj-buy-british-t
 
-#### Wild garlic, (whole) (vs my *UK-wide*)
-
-```
-         J   F   M    A   M   J    J   A   S    O   N   D    
-Yours    ········aaaaaIIIIIIIII······························
-Mine     ····aaaaIIIIIaaaaaaaaaaaaa··························
-```
-*Key: I = in season · a = avail · s = store · · = none*
-
-- **Yours:** in April–May; avail March. Sources: Common knowledge — includes "common knowledge".
-- **Mine (moderate):** in March; avail February and April–June. Sources: Woodland Trust (primary).
-- **My discrepancy note:** wt-wild-garlic-pesto says visit woods late March to July (weeks 12-30). natgeo-calendar puts the peak in April (14-17). caterer-wild-garlic says growth starts in Cornwall in late December and runs about 12 weeks, about two weeks later per degree north.
-
 #### Tea, (whole) (vs my *Cornwall*)
 
 ```
@@ -520,6 +507,19 @@ Mine     IIIIIIIIIIIIIaaaaaaaaaaaaaaaaaaaaaaIIIIIIIIIIIIIIIII
 - **Yours:** in September–April; avail August. Sources: New Covent Garden Market, Defra.
 - **Mine (moderate):** in September–March; avail April–August. Sources: FreshPlaza (trade), The Grocer (trade), New Covent Garden Market (Covent Garden Market Authority) (trade).
 - **My discrepancy note:** grocer-kale-hardy gives June to early March, over 4 weeks earlier at the start than Reynolds. Secondary: September-April (oddbox-seasonal); September-February plus April (vegsoc-seasonal); August-March (hubbub-seasonal); curly kale also July-September (freshview-seasonality).
+
+#### Wild garlic, (whole) (vs my *UK-wide*)
+
+```
+         J   F   M    A   M   J    J   A   S    O   N   D    
+Yours    ········aaaaaIIIIIIIII······························
+Mine     ····aaaaIIIIIIIIIIaaaaaaaa··························
+```
+*Key: I = in season · a = avail · s = store · · = none*
+
+- **Yours:** in April–May; avail March. Sources: Common knowledge — includes "common knowledge".
+- **Mine (moderate):** in March–May; avail February and May–June. Sources: Woodland Trust (primary).
+- **My discrepancy note:** wt-wild-garlic says leaves are best before flowering, and flowers open from April. wt-wild-garlic-pesto says visit woods late March to July (weeks 12-30). natgeo-calendar puts the peak in April (14-17). caterer-wild-garlic says growth starts in Cornwall in late December and runs about 12 weeks, about two weeks later per degree north.
 
 #### Rosehips, (whole)
 
@@ -686,18 +686,6 @@ Mine     IIIIIIIIaaaaaaaaaaaaaaaaaaaaaaaaaaaIIIIIIIIIIIIIIIII
 - **Mine (low):** in September–February; avail March–August. Sources: The Vegetarian Society (secondary), Oddbox (secondary), Hubbub (secondary).
 - **My discrepancy note:** vegsoc-seasonal marks all twelve months; oddbox-seasonal March-July and September-February; hubbub-seasonal September-November and January-February.
 
-#### Lettuce, Little gem
-
-```
-         J   F   M    A   M   J    J   A   S    O   N   D    
-Yours    ········aaaaaIIIIIIIIIIIIIIIIIIIIIIIIIIaaaa·········
-Mine     IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
-```
-*Key: I = in season · a = avail · s = store · · = none*
-
-- **Yours:** in April–September; avail March and October. Sources: New Covent Garden Market.
-- **Mine (low):** in January–December. Sources: Defra (primary), Fresh Produce Journal (trade).
-
 #### Dandelion, (whole)
 
 ```
@@ -749,19 +737,6 @@ Mine     aaaaaaaaaaaaaaaaaIIIIIIIIIIIIIIIIIIaaaaaaaaaaaaaaaaa
 - **Yours:** in May–October; avail April and November. Sources: Common knowledge — includes "common knowledge".
 - **Mine (low):** in May–August; avail September–April. Sources: Royal Horticultural Society (secondary), Fresh Produce Journal (trade).
 - **My discrepancy note:** Category-wide window Apr-Sep (fpj-herbs-uk-kitchens) is not specific to evergreen herbs.
-
-#### Pumpkin, (whole)
-
-```
-         J   F   M    A   M   J    J   A   S    O   N   D    
-Yours    sssssssssssss······················IIIIIIIIIIIIIIIII
-Mine     aaaaaaaaaaaaa················aIIIIIIIIIIIIIIIIIIIIII
-```
-*Key: I = in season · a = avail · s = store · · = none*
-
-- **Yours:** in September–December; store January–March. Sources: New Covent Garden Market.
-- **Mine (low):** in August–December; avail January–March and July. Sources: The Vegetarian Society (secondary), Kentish Stour Countryside Partnership (secondary), Foodomarket (wholesaler) (secondary), Grocery Gazette (trade).
-- **My discrepancy note:** foodomarket-season gives September to February; kentishstour-calendar runs to March.
 
 #### Kohlrabi, (whole)
 
@@ -1461,19 +1436,6 @@ Mine     ······················IIIIIIIIIIIIIIIIIIIIIIIIII�
 - **Yours:** in April–September. Sources: New Covent Garden Market.
 - **Mine (low):** in June–November. Sources: Fresh Produce Journal (trade), FreshPlaza (trade).
 
-#### Squash, (whole) (vs my *Winter*)
-
-```
-         J   F   M    A   M   J    J   A   S    O   N   D    
-Yours    sssssssssssss·················aaaaaIIIIIIIIsssssssss
-Mine     aaaaaaaa···························aaaaIIIIIIIIIIIII
-```
-*Key: I = in season · a = avail · s = store · · = none*
-
-- **Yours:** in September–October; avail August; store November–March. Sources: New Covent Garden Market.
-- **Mine (low):** in October–December; avail January–February and September. Sources: Fresh Produce Journal (Fruitnet) (trade), The Vegetarian Society (secondary), Foodomarket (wholesaler) (secondary), Plantura (secondary).
-- **My discrepancy note:** vegsoc-seasonal gives butternut from September, about four weeks before the Barfoots harvest; plantura-calendar lists butternut in November only.
-
 #### Chard, (whole)
 
 ```
@@ -1487,17 +1449,18 @@ Mine     ······················IIIIIIIIIIIIIIIIIIIIIIIIIII
 - **Mine (low):** in June–December. Sources: The Vegetarian Society (secondary), Oddbox (secondary), Hubbub (secondary), Freshview Foods (secondary).
 - **My discrepancy note:** hubbub-seasonal gives June-August; freshview-seasonality April and July-August from an Evesham grower.
 
-#### Marrow, (whole)
+#### Squash, (whole) (vs my *Winter*)
 
 ```
          J   F   M    A   M   J    J   A   S    O   N   D    
-Yours    ··························aaaaIIIIIIIIIIIIIaaaaa····
-Mine     ·················IIIIIIIIIIIIIIIIIIIIIIIIII·········
+Yours    sssssssssssss·················aaaaaIIIIIIIIsssssssss
+Mine     sssssssssssss······················aaaaIIIIIIIIIIIII
 ```
 *Key: I = in season · a = avail · s = store · · = none*
 
-- **Yours:** in August–October; avail July and November. Sources: New Covent Garden Market.
-- **Mine (low):** in May–October. Sources: Kentish Stour Countryside Partnership (secondary), The Vegetarian Society (secondary).
+- **Yours:** in September–October; avail August; store November–March. Sources: New Covent Garden Market.
+- **Mine (low):** in October–December; avail September; store January–March. Sources: Fresh Produce Journal (Fruitnet) (trade), The Grocer (trade), The Vegetarian Society (secondary), Foodomarket (wholesaler) (secondary).
+- **My discrepancy note:** vegsoc-seasonal gives butternut from September, about four weeks before the Barfoots harvest; plantura-calendar lists butternut in November only. foodomarket-season ends in February, a month before the breeder's storage limit.
 
 #### Sorrel, (whole) (vs my *Outdoor*)
 
@@ -1562,6 +1525,18 @@ Mine     ··························aaaaIIIIIIIII···
 - **Yours:** in June–August. Sources: BBC Good Food.
 - **Mine (low):** in August–September; avail July. Sources: The Vegetarian Society (secondary), Kentish Stour Countryside Partnership (secondary).
 
+#### Lettuce, Little gem
+
+```
+         J   F   M    A   M   J    J   A   S    O   N   D    
+Yours    ········aaaaaIIIIIIIIIIIIIIIIIIIIIIIIIIaaaa·········
+Mine     ·············IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII····
+```
+*Key: I = in season · a = avail · s = store · · = none*
+
+- **Yours:** in April–September; avail March and October. Sources: New Covent Garden Market.
+- **Mine (low):** in April–November. Sources: Defra (primary), Fresh Produce Journal (trade).
+
 #### Lovage, (whole) (vs my *Outdoor*)
 
 ```
@@ -1588,7 +1563,7 @@ Mine     ······················IIIIIIIIIIIII·······
 - **Mine (low):** in June–August. Sources: Wild Food UK (secondary), The Foraging Course Company (secondary).
 - **My discrepancy note:** The Foraging Course Company gives fruit from summer to early autumn (foragingcourse-gooseberry), running about four weeks past Wild Food UK's August end.
 
-## 5. Same supply, different peak (58)
+## 5. Same supply, different peak (54)
 
 Both say the food is on sale in the same weeks, to within four. They disagree only on which of those weeks are `in`. Most of these come from the year-round rule or from a regional guide's best months.
 
@@ -2258,55 +2233,6 @@ Mine     aaaaaaaaIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIaaaa
 - **Mine (low):** in March–November; avail December–February. Sources: Northumberland Seafood (Amble Development Trust) (secondary), Fish Focus (trade), Marine Stewardship Council (primary).
 - **My discrepancy note:** The second pass had in = mid-Jul-Aug from the fishery report alone (fishfocus-mackerel-2024); under the fish brief that is a landings window, and the Northumberland best-to-eat window is wider. gov-sea4-fish-baseline gives Aug-Sep Buchan/Shetland spawning, inside the in window; no source links it to eating quality.
 
-#### Hake, South East
-
-```
-         J   F   M    A   M   J    J   A   S    O   N   D    
-Yours    ····aaaaIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIaaaaa····
-Mine     ····IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII····
-```
-*Key: I = in season · a = avail · s = store · · = none*
-
-- **Yours:** in March–October; avail February and November. Sources: Brighton & Newhaven Fish Sales.
-- **Mine (low):** in February–November. Sources: Marine Conservation Society, Good Fish Guide (primary), Sussex Inshore Fisheries and Conservation Authority (primary), Kent and Essex Inshore Fisheries and Conservation Authority (primary).
-
-#### Mackerel, South East
-
-```
-         J   F   M    A   M   J    J   A   S    O   N   D    
-Yours    aaaaaaaa·····IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII····
-Mine     IIIIIIII·····IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII····
-```
-*Key: I = in season · a = avail · s = store · · = none*
-
-- **Yours:** in April–November; avail January–February. Sources: Brighton & Newhaven Fish Sales.
-- **Mine (low):** in January–February and April–November. Sources: Kent and Essex Inshore Fisheries and Conservation Authority (primary), Sussex Inshore Fisheries and Conservation Authority (primary), Brighton & Newhaven Fish Sales (secondary).
-- **My discrepancy note:** cgsg-mackerel (western Channel) marks Jan-Mar and Jul-Dec as best to eat. seafish-seafood-guide (2009) is background only under the fish brief (all year, best in summer); its in weeks (Jun-Aug) were dropped.
-
-#### Sardines, South East
-
-```
-         J   F   M    A   M   J    J   A   S    O   N   D    
-Yours    aaaaaaaa······················IIIIIIIIIIIIIIIIIIIIII
-Mine     IIIIIIII······················IIIIIIIIIIIIIIIIIIIIII
-```
-*Key: I = in season · a = avail · s = store · · = none*
-
-- **Yours:** in August–December; avail January–February. Sources: Brighton & Newhaven Fish Sales.
-- **Mine (low):** in August–February. Sources: Marine Conservation Society, Good Fish Guide (primary), Sussex Inshore Fisheries and Conservation Authority (primary), Kent and Essex Inshore Fisheries and Conservation Authority (primary).
-
-#### Hake, North East
-
-```
-         J   F   M    A   M   J    J   A   S    O   N   D    
-Yours    aaaaaaaaIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
-Mine     IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
-```
-*Key: I = in season · a = avail · s = store · · = none*
-
-- **Yours:** in March–December; avail January–February. Sources: Northumberland Seafood.
-- **Mine (low):** in January–December. Sources: Scottish Government (primary), Marine Conservation Society, Good Fish Guide (primary), Seafish (primary), Northumberland Seafood (Amble Development Trust) (secondary).
-
 #### Hops, Shoots
 
 ```
@@ -2339,9 +2265,9 @@ Mine     ······························IIIIIIIII·
 - Courgette flowers, (whole): yours is in June–August (BBC Good Food)
 - Grapes, (whole): yours is in September–October; avail August (RHS, FreshPlaza)
 
-## 7. Agree (82)
+## 7. Agree (88)
 
-Romanesco, Runner & French beans, Quince, Bilberries, Spruce tips, Coriander, Mint, Cuttlefish (South East), Plums, Elderflower, Wild duck, Gooseberries (Cultivated), Hazelnuts (Cultivated), Spinach, Sea kale (Wild), Apples (Braeburn), Apples (Golden Delicious), Apples (Royal Gala), Apples (Russet), Dill, Sea bass (South East), Monkfish (North East), Red mullet (North East), Clams (South West), Goose, Grouse, Partridge, Asparagus, Apples (Cox), Figs, Sea trout (North East), Pheasant, Woodcock, Venison (Red & fallow), Hare, Cauliflower, Pak choi (Glasshouse), Lettuce (Glasshouse), Rocket, Cress, Apples (Bramley), Cherries, Loganberries & Tayberries, Giant puffball, Oyster mushrooms (Cultivated), Cultivated mushrooms, Shiitake, Bay, Mackerel (North East), Cod (North East), Cod (South East), Haddock (North East), Haddock (South East), Pollock (North East), Monkfish (South East), Gurnard (North East), Gurnard (South East), Lobster (North East), Lobster (South East), Lobster (South West), Oysters (Rock), Oysters (Porthilly rock), Scallops (Orkney, hand-dived), Skates and rays (North East), Skates and rays (South East), Grey mullet (South East), Dab (North East), Halibut (North East), Farmed salmon (Glenarm, Northern Ireland), Farmed salmon (Loch Duart, Scotland), Spider crab (South East), Whelks (South East), Beef, Pork, Venison (Roe), Venison (Chinese water deer), Venison (Muntjac), Wood pigeon, Rabbit, Squirrel, Chicken, Duck.
+Romanesco, Runner & French beans, Quince, Bilberries, Spruce tips, Coriander, Mint, Cuttlefish (South East), Plums, Elderflower, Wild duck, Gooseberries (Cultivated), Hazelnuts (Cultivated), Spinach, Sea kale (Wild), Apples (Braeburn), Apples (Golden Delicious), Apples (Royal Gala), Apples (Russet), Dill, Sea bass (South East), Clams (South West), Goose, Grouse, Partridge, Asparagus, Apples (Cox), Figs, Sea trout (North East), Pheasant, Woodcock, Venison (Red & fallow), Hare, Cauliflower, Pak choi (Glasshouse), Lettuce (Glasshouse), Rocket, Cress, Marrow, Pumpkin, Apples (Bramley), Cherries, Loganberries & Tayberries, Giant puffball, Oyster mushrooms (Cultivated), Cultivated mushrooms, Shiitake, Bay, Mackerel (North East), Mackerel (South East), Sardines (South East), Cod (North East), Cod (South East), Haddock (North East), Haddock (South East), Hake (North East), Hake (South East), Pollock (North East), Monkfish (North East), Monkfish (South East), Gurnard (North East), Gurnard (South East), Lobster (North East), Lobster (South East), Lobster (South West), Oysters (Rock), Oysters (Porthilly rock), Scallops (Orkney, hand-dived), Red mullet (North East), Skates and rays (North East), Skates and rays (South East), Grey mullet (South East), Dab (North East), Halibut (North East), Farmed salmon (Glenarm, Northern Ireland), Farmed salmon (Loch Duart, Scotland), Spider crab (South East), Whelks (South East), Beef, Pork, Venison (Roe), Venison (Chinese water deer), Venison (Muntjac), Wood pigeon, Rabbit, Squirrel, Chicken, Duck.
 
 ## 8. Lines I have that you don't (48)
 
@@ -2398,5 +2324,5 @@ These are splits the research found. Each has a reason in its `notes.season`.
 
 ## 9. Sources
 
-- You cite 60 sources and I cite 696. Only 30 websites appear in both: agriland.co.uk, ahdb.org.uk, basc.org.uk, brighton-fish-sales.co.uk, britishapplesandpears.co.uk, businesswales.gov.wales, countrylife.co.uk, devonandsevernifca.gov.uk, en.wikipedia.org, farming.co.uk, first-nature.com, flyingfishseafoods.co.uk, foodingredientsfirst.com, freshplaza.com, fruitnet.com, fwi.co.uk, gallowaywildfoods.com, gov.uk, greatbritishchefs.com, legislation.gov.uk, lishmansbutchers.co.uk, mcsuk.org, msc.org, nature.scot, newcoventgardenmarket.com, northumberlandseafood.co.uk, rhs.org.uk, seafish.org, thestaffcanteen.com, tregothnan.co.uk.
+- You cite 60 sources and I cite 700. Only 30 websites appear in both: agriland.co.uk, ahdb.org.uk, basc.org.uk, brighton-fish-sales.co.uk, britishapplesandpears.co.uk, businesswales.gov.wales, countrylife.co.uk, devonandsevernifca.gov.uk, en.wikipedia.org, farming.co.uk, first-nature.com, flyingfishseafoods.co.uk, foodingredientsfirst.com, freshplaza.com, fruitnet.com, fwi.co.uk, gallowaywildfoods.com, gov.uk, greatbritishchefs.com, legislation.gov.uk, lishmansbutchers.co.uk, mcsuk.org, msc.org, nature.scot, newcoventgardenmarket.com, northumberlandseafood.co.uk, rhs.org.uk, seafish.org, thestaffcanteen.com, tregothnan.co.uk.
 - Your rings citing "common knowledge" (38): Basil, Bay, Beef, Bilberries, Brown shrimp, Ceps, Chervil, Chicken, Chives, Cockles, Coriander, Crab apples, Dandelion, Dill, Duck, Elderberries, Elderflower, Field mushrooms, Lovage, Marjoram & Oregano, Meadowsweet, Mint, Nettles, Parsley, Pork, Rosehips, Rosemary, Sage, Sea beet, Sea buckthorn, Sloes, Sorrel, Squirrel, Sweet chestnuts, Tarragon, Thyme, Wild garlic, Wild strawberries.

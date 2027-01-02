@@ -24,7 +24,8 @@ from compare import REGION, RING, SLUG  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = f"{ROOT}/out/proposed"
-KEYMAP = {"helen-ffs-chart": "ffs", "helen-northumberland-chart": "northumberland", "helen-bnfs-chart": "bnfs"}
+KEYMAP = {"helen-ffs-chart": "ffs", "helen-northumberland-chart": "northumberland", "helen-bnfs-chart": "bnfs",
+          "helen-ncgm-calendar": "ncgm"}
 REGION_NAME = {v: k for k, v in REGION.items()}
 RANK = {"store": 1, "landed": 2, "avail": 3, "in": 4}
 CONF = {"low": 0, "moderate": 1, "medium": 1, "high": 2}

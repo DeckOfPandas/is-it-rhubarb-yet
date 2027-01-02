@@ -152,6 +152,8 @@
   // relative to the year of the week asked about:
   //   from     the week the next presence starts (NEARLY, NO)
   //   inFrom   the week it is properly in, when that is later than `from`
+  //   landedFirst  true when that presence starts with landed weeks, and
+  //            `fresh` is then when it is best (NEARLY, NO)
   //   until    the last week it is in season (YES) or present at all (JUST)
   //   since    weeks since the in-season run began (YES, JUST from "in")
   //   weeksUntil  weeks until `from` (NEARLY, NO)
@@ -228,6 +230,7 @@
     var start = { week: nextWeek(gap.week), years: (gap.wrapped || gap.week === 52) ? 1 : 0 };
     r.from = start;
     r.inFrom = firstInFrom(variety, start);
+    if (stateAt(variety, start.week) === "landed") { r.landedFirst = true; r.fresh = nextFresh(variety, week); }
     r.weeksUntil = gap.steps + 1;
     r.verdict = r.weeksUntil <= C.NEARLY_WEEKS ? "NEARLY" : "NO";
     return r;
@@ -360,6 +363,7 @@
     var start = { week: nextWeek(gap.week), years: (gap.wrapped || gap.week === 52) ? 1 : 0 };
     r.from = start;
     r.inFrom = firstInFrom(t, start);
+    if (stateAt(t, start.week) === "landed") { r.landedFirst = true; r.fresh = nextFresh(t, week); }
     r.weeksUntil = gap.steps + 1;
     r.verdict = r.weeksUntil <= C.NEARLY_WEEKS ? "NEARLY" : "NO";
     return r;
@@ -540,6 +544,14 @@
     return "First ones " + sa + ", in earnest " + sb;
   }
 
+  // A fish landed before its best weeks: "Landed from early June, best
+  // from early August", either half in weeks once it is near. Where both
+  // would say the same, the first stands alone.
+  function landedFirst(r, year, today) {
+    var a = fromSaid(r.from, year, today), b = r.fresh ? fromSaid(r.fresh.at, year, today) : a;
+    return (r.fish ? "Landed " : "Around ") + a + (a === b ? "" : ", best " + b);
+  }
+
   // The phrase for one variety's verdict, without its full stop: the date
   // line on a food page, the line under a food in a list. `year` is the
   // year of the week asked about and `today` the day the question is
@@ -620,10 +632,12 @@
         return heldSaid(r, year, today);
       case "NEARLY":
         if (r.state === "avail") return "A few about now, in earnest " + arriving(r.from, year, today).after;
+        if (r.landedFirst) return landedFirst(r, year, today);
         if (r.inFrom && r.inFrom.week !== r.from.week) return firstOnes(r, year, today);
         return cap(arriving(r.from, year, today).soon);
       case "NO":
         if (r.never) return "Never, on this data";
+        if (r.landedFirst) return landedFirst(r, year, today);
         if (r.inFrom && r.inFrom.week !== r.from.week) return firstOnes(r, year, today);
         return cap(arriving(r.from, year, today).back);
       default:
@@ -663,7 +677,7 @@
     if (!r.inFrom || r.inFrom.week === r.from.week) return whole;
     var first = arriving(r.from, year, today), then = arriving(r.inFrom, year, today);
     if (first.soon === then.soon) return whole;
-    return { when: cap(then.soon), aside: "first ones " + first.after, days: daysBetween(today, startDate(r.inFrom, year)) };
+    return { when: cap(then.soon), aside: r.landedFirst ? "landed " + fromSaid(r.from, year, today) : "first ones " + first.after, days: daysBetween(today, startDate(r.inFrom, year)) };
   }
 
   // --- Naming a variety ----------------------------------------------------

@@ -2,7 +2,7 @@
 
 Generated 2027-01-02 by `build/merge.py`. Rules: `rules.md`.
 
-178 foods, 323 lines, 696 cited sources (published 403 from 2021, 107 2016-20, 106 before 2016, 80 undated).
+178 foods, 323 lines, 700 cited sources (published 405 from 2021, 107 2016-20, 108 before 2016, 80 undated).
 
 ## Confidence by group
 

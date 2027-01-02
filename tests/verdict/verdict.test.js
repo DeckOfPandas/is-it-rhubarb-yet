@@ -380,7 +380,13 @@ test("on sale but not at its best: YES-ISH, a fish landed and a plant around", (
   assert.equal(lineIn("fish", gap, 9), "YES-ISH Landed until late March. Best from early August.");
   assert.equal(lineIn("fish", gap, 13), "YES-ISH Landed, a few days left. Best from early August.");
   assert.equal(lineIn("fish", gap, 25), "YES-ISH Landed now, best from early August.");
-  assert.equal(lineIn("fish", gap, 16), "NO First ones from early June, in earnest in August.");
+  assert.equal(lineIn("fish", gap, 16), "NO Landed from early June, best from early August.");
+  assert.equal(lineIn("fish", gap, 21), "NEARLY Landed in a week or two, best from early August.");
+  assert.equal(lineIn("fish", [[18, 19, "landed"], [20, 30, "in"]], 16), "NEARLY Landed in a week or two, best in two or three weeks.");
+  assert.equal(lineIn("fish", [[18, 18, "landed"], [19, 30, "in"]], 15), "NEARLY Landed in two or three weeks.", "the same words are not said twice");
+  assert.equal(lineIn("fish", [[18, 22, "in"], [30, 35, "landed"]], 26), "NO Landed in two or three weeks, best from early May.", "best after a second gap");
+  const soon = V.foodVerdict({ name: "T", slug: "t", group: "fish", varieties: [{ name: "", weeks: gap }] }, 21).whole;
+  assert.equal(V.timing(soon, 2027, V.midOfToday(21, 2027)).aside, "landed in a week or two", "Now says it beside the fish");
   assert.equal(lineIn("fish", [[1, 52, "landed"]], 20), "YES-ISH Landed all year.", "no best weeks to name");
 });
 
@@ -411,9 +417,9 @@ function longestRun(f, verdict) {
 }
 const weeksOf = (f, verdict) => Array.from({ length: 52 }, (_, i) => i + 1).filter((w) => V.foodVerdict(f, w).verdict === verdict);
 
-test("twenty fish are YES-ISH for some of the year, and none is NEARLY for more than three weeks running", () => {
+test("twenty-one fish are YES-ISH for some of the year, and none is NEARLY for more than three weeks running", () => {
   const fish = live.filter((f) => f.group === "fish");
-  assert.equal(fish.filter((f) => weeksOf(f, "YES-ISH").length).length, 20);
+  assert.equal(fish.filter((f) => weeksOf(f, "YES-ISH").length).length, 21);
   assert.deepEqual(fish.filter((f) => longestRun(f, "NEARLY") > V.C.NEARLY_WEEKS).map((f) => f.slug), []);
   assert.deepEqual(weeksOf(live.find((f) => f.slug === "langoustines"), "YES-ISH"), Array.from({ length: 31 }, (_, i) => i + 9));
   fish.forEach((f) => f.varieties.forEach((v) => assert.ok(!v.weeks.some((r) => r[2] === "avail"), f.slug + " " + v.name + " is landed, never just about")));
@@ -761,4 +767,22 @@ test("quotations are stable for a food for a week and prefer pinned lines", () =
   const q1 = V.pickQuote(quotes, "YES", "kale", 42), q2 = V.pickQuote(quotes, "YES", "kale", 42);
   assert.equal(q1, q2);
   assert.equal(V.pickQuote(quotes, "NEVER", "bananas", 42), null);
+});
+
+test("plants Helen corrected answer as their sources say, through the year", () => {
+  const spans = (slug) => {
+    const f = live.find((x) => x.slug === slug), out = [];
+    for (let w = 1; w <= 52; w++) {
+      const v = V.foodVerdict(f, w).verdict, last = out[out.length - 1];
+      if (last && last[0] === v) last[2] = w; else out.push([v, w, w]);
+    }
+    return out.map(([v, a, b]) => `${v} ${a}-${b}`).join(", ");
+  };
+  assert.equal(spans("marrow"), "NO 1-23, NEARLY 24-30, YES 31-43, JUST 44-48, NO 49-52");
+  assert.equal(spans("pumpkin"), "YES-ISH 1-13, NO 14-32, NEARLY 33-35, YES 36-50, JUST 51-52");
+  assert.equal(spans("squash"), "YES-ISH 1-13, NO 14-32, NEARLY 33-39, YES 40-50, JUST 51-52");
+  assert.equal(spans("wild-garlic"), "NO 1-1, NEARLY 2-8, YES 9-18, JUST 19-26, NO 27-52");
+  assert.equal(spans("lettuce"), "YES-ISH 1-13, YES 14-46, JUST 47-48, YES-ISH 49-52");
+  assert.equal(spans("aubergine"), "NO 1-5, NEARLY 6-8, YES-ISH 9-43, NO 44-52");
+  assert.equal(V.dateLine(V.foodVerdict(live.find((f) => f.slug === "aubergine"), 20).whole, 2027, V.midOfToday(20, 2027)), "Under glass until late October.");
 });

@@ -261,7 +261,8 @@ statement):
   Best from early August." where landings stop first. A plant says
   "Around" for "Landed". A season that landed weeks follow says so only
   in its last four weeks: "A few days left, then landed, but past the
-  best." No semicolons
+  best." A fish landed before its best weeks: "Landed from early June,
+  best from early August." No semicolons
   in anything a visitor reads: a note, a counter line or a date line is
   two sentences instead.
 - **Dates** are ordinals, "22nd October 2026", with the letters raised

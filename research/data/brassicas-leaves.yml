@@ -641,15 +641,15 @@
     - defra-wholesale-prices
     - fpj-littlegem-snaith
     weeks:
-    - - 1
-      - 52
+    - - 14
+      - 48
       - in
     notes:
-      season: Earlier dates were copied from Cos; replaced with little gem's own data. Defra quotes home-grown little
-        gem at every fortnightly date read (December 2025 to October 2026), with no named peak, so in all year (rule
-        3). Some is grown in frost-protected unheated greenhouses (fpj-littlegem-snaith, grower Mark Hardwick, Snaith),
-        but no source says how much, so no separate field and protected split. Low because the line rests on price
-        data alone and may mix methods (rule 6).
+      season: Defra quotes home-grown little gem at every fortnightly date read (December 2025 to October 2026), with
+        no named peak, so April to November is in (rule 3). December to March is left out (Helen's decision, 2027-01-02).
+        Winter rests on those prices alone, and the one grower source describes frost-protected greenhouses (fpj-littlegem-snaith,
+        grower Mark Hardwick, Snaith), so the Glasshouse line covers it (rule 6). Low because the line rests on price
+        data alone.
   - name: Round
     kind: variety
     confidence: low

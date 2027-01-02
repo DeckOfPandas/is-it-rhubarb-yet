@@ -14,11 +14,11 @@
       sources: [wt-wild-garlic, wt-foraging-feb, wt-foraging-mar, wt-foraging-apr, srwt-wild-garlic, wt-wild-garlic-pesto, natgeo-calendar, caterer-wild-garlic]
       weeks:
         - [5, 8, avail]
-        - [9, 13, in]
-        - [14, 26, avail]
+        - [9, 18, in]
+        - [19, 26, avail]
       notes:
-        season: "Leaves can appear from February (wt-foraging-feb); leaves come up in March and are best young (srwt-wild-garlic). Leaves are best before flowering (wt-wild-garlic), and flowers open from April, so April onwards is avail; WT says pick before the flowers die, usually by early May (wt-foraging-mar), and woods carry it to June (srwt-wild-garlic)."
-        discrepancy: "wt-wild-garlic-pesto says visit woods late March to July (weeks 12-30). natgeo-calendar puts the peak in April (14-17). caterer-wild-garlic says growth starts in Cornwall in late December and runs about 12 weeks, about two weeks later per degree north."
+        season: "Leaves can appear from February (wt-foraging-feb); leaves come up in March and are best young (srwt-wild-garlic). The Woodland Trust says to pick before the flowers die, usually by early May (wt-foraging-mar), so March to early May is in (Helen's decision, 2027-01-02). Woods carry it to June (srwt-wild-garlic), so the rest is avail."
+        discrepancy: "wt-wild-garlic says leaves are best before flowering, and flowers open from April. wt-wild-garlic-pesto says visit woods late March to July (weeks 12-30). natgeo-calendar puts the peak in April (14-17). caterer-wild-garlic says growth starts in Cornwall in late December and runs about 12 weeks, about two weeks later per degree north."
     - name: "Scotland"
       kind: region
       confidence: low

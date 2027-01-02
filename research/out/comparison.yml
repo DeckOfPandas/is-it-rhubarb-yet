@@ -351,23 +351,6 @@ rows:
   note: 'cgsg-red-gurnard ticks Mar-May and Aug-Dec, but its text says to avoid Apr-Aug (spawning). Rule 1 applied (text): Apr, May and Aug set to avail. ffs-seasonality (gurnard, species not named) marks
     best quality May-Sep, which is mostly CGSG''s spawning period; CGSG (primary) kept.'
   cat: ours-longer
-- food: Lettuce
-  ring: Little gem
-  ours: Little gem
-  band: large
-  in_mis: 26
-  fresh_mis: 17
-  any_mis: 26
-  helen: in April–September; avail March and October
-  mine: in January–December
-  hstrip: ········aaaaaIIIIIIIIIIIIIIIIIIIIIIIIIIaaaa·········
-  ostrip: IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
-  helen_sources: New Covent Garden Market
-  helen_general: false
-  our_conf: low
-  our_sources: Defra (primary), Fresh Produce Journal (trade)
-  note: ''
-  cat: ours-longer
 - food: Dandelion
   ring: (whole)
   ours: Dandelion
@@ -595,23 +578,6 @@ rows:
   our_sources: The Caterer (trade), Fresh Produce Journal (Fruitnet) (trade), Lea Valley Growers Association (primary), Horticultural Development Company, a division of AHDB (primary)
   note: A Yorkshire grower said supply would run until November (fpj-aubergines-evs), about four weeks past caterer-aubergines-2017; November kept as avail.
   cat: ours-longer
-- food: Squash
-  ring: (whole)
-  ours: Winter
-  band: large
-  in_mis: 13
-  fresh_mis: 22
-  any_mis: 31
-  helen: in September–October; avail August; store November–March
-  mine: in October–December; avail January–February and September
-  hstrip: sssssssssssss·················aaaaaIIIIIIIIsssssssss
-  ostrip: aaaaaaaa···························aaaaIIIIIIIIIIIII
-  helen_sources: New Covent Garden Market
-  helen_general: false
-  our_conf: low
-  our_sources: Fresh Produce Journal (Fruitnet) (trade), The Vegetarian Society (secondary), Foodomarket (wholesaler) (secondary), Plantura (secondary)
-  note: vegsoc-seasonal gives butternut from September, about four weeks before the Barfoots harvest; plantura-calendar lists butternut in November only.
-  cat: shifted
 - food: Cod
   ring: South West
   ours: SW
@@ -912,22 +878,23 @@ rows:
   note: 'Naylor puts all stock in store from November (freshplaza-cabbage-naylor), but Produce World cuts fresh until March (freshplaza-redcabbage-produceworld). Secondary calendars: September-February
     (vegsoc-seasonal, oddbox-seasonal); March-August and October-January (freshview-seasonality).'
   cat: shifted
-- food: Marrow
+- food: Squash
   ring: (whole)
-  ours: Marrow
+  ours: Winter
   band: large
   in_mis: 13
   fresh_mis: 14
   any_mis: 18
-  helen: in August–October; avail July and November
-  mine: in May–October
-  hstrip: ··························aaaaIIIIIIIIIIIIIaaaaa····
-  ostrip: ·················IIIIIIIIIIIIIIIIIIIIIIIIII·········
+  helen: in September–October; avail August; store November–March
+  mine: in October–December; avail September; store January–March
+  hstrip: sssssssssssss·················aaaaaIIIIIIIIsssssssss
+  ostrip: sssssssssssss······················aaaaIIIIIIIIIIIII
   helen_sources: New Covent Garden Market
   helen_general: false
   our_conf: low
-  our_sources: Kentish Stour Countryside Partnership (secondary), The Vegetarian Society (secondary)
-  note: ''
+  our_sources: Fresh Produce Journal (Fruitnet) (trade), The Grocer (trade), The Vegetarian Society (secondary), Foodomarket (wholesaler) (secondary)
+  note: vegsoc-seasonal gives butternut from September, about four weeks before the Barfoots harvest; plantura-calendar lists butternut in November only. foodomarket-season ends in February, a month before
+    the breeder's storage limit.
   cat: shifted
 - food: Sea buckthorn
   ring: (whole)
@@ -1205,23 +1172,6 @@ rows:
   note: 'Whether Jan-Mar supply is stored roots or late liftings is not stated: AB''s harvest ends in December but supply continues to spring. The Caterer''s 2019 market report said salsify then on sale
     was mainly Belgian (caterer-salsify-2019).'
   cat: shifted
-- food: Pumpkin
-  ring: (whole)
-  ours: Pumpkin
-  band: large
-  in_mis: 5
-  fresh_mis: 19
-  any_mis: 19
-  helen: in September–December; store January–March
-  mine: in August–December; avail January–March and July
-  hstrip: sssssssssssss······················IIIIIIIIIIIIIIIII
-  ostrip: aaaaaaaaaaaaa················aIIIIIIIIIIIIIIIIIIIIII
-  helen_sources: New Covent Garden Market
-  helen_general: false
-  our_conf: low
-  our_sources: The Vegetarian Society (secondary), Kentish Stour Countryside Partnership (secondary), Foodomarket (wholesaler) (secondary), Grocery Gazette (trade)
-  note: foodomarket-season gives September to February; kentishstour-calendar runs to March.
-  cat: ours-longer
 - food: Carrots
   ring: (whole)
   ours: Carrots
@@ -1310,24 +1260,6 @@ rows:
   our_sources: British Tomato Growers' Association (primary), HortiDaily (trade)
   note: btga-about gives March to October; ahdb-grown-in-britain starts in February; both about four weeks off btga-fortnight-2025. Defra's wholesale series quoted home-grown round tomatoes from 27 Apr
     to 26 Oct 2026, with vine and cherry also quoted in December 2025 but not January to mid-April (defra-wholesale-prices). In one year the association announced the season start on 17 April (fpj-buy-british-t
-  cat: ours-longer
-- food: Wild garlic
-  ring: (whole)
-  ours: UK-wide
-  band: large
-  in_mis: 14
-  fresh_mis: 8
-  any_mis: 22
-  helen: in April–May; avail March
-  mine: in March; avail February and April–June
-  hstrip: ········aaaaaIIIIIIIII······························
-  ostrip: ····aaaaIIIIIaaaaaaaaaaaaa··························
-  helen_sources: Common knowledge
-  helen_general: true
-  our_conf: moderate
-  our_sources: Woodland Trust (primary)
-  note: wt-wild-garlic-pesto says visit woods late March to July (weeks 12-30). natgeo-calendar puts the peak in April (14-17). caterer-wild-garlic says growth starts in Cornwall in late December and runs
-    about 12 weeks, about two weeks later per degree north.
   cat: ours-longer
 - food: Field mushrooms
   ring: (whole)
@@ -1570,6 +1502,23 @@ rows:
   our_conf: moderate
   our_sources: FreshPlaza (trade), Defra (primary), The Vegetarian Society (secondary)
   note: 'Secondary calendars count winter months as in season with no store distinction: August-November and January-February (vegsoc-seasonal); July-February (oddbox-seasonal).'
+  cat: shifted
+- food: Lettuce
+  ring: Little gem
+  ours: Little gem
+  band: large
+  in_mis: 9
+  fresh_mis: 10
+  any_mis: 14
+  helen: in April–September; avail March and October
+  mine: in April–November
+  hstrip: ········aaaaaIIIIIIIIIIIIIIIIIIIIIIIIIIaaaa·········
+  ostrip: ·············IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII····
+  helen_sources: New Covent Garden Market
+  helen_general: false
+  our_conf: low
+  our_sources: Defra (primary), Fresh Produce Journal (trade)
+  note: ''
   cat: shifted
 - food: Turnips
   ring: (whole)
@@ -1831,6 +1780,24 @@ rows:
   our_sources: Fresh Produce Journal (Fruitnet) (trade), FreshPlaza (trade)
   note: ''
   cat: peak
+- food: Wild garlic
+  ring: (whole)
+  ours: UK-wide
+  band: large
+  in_mis: 9
+  fresh_mis: 8
+  any_mis: 17
+  helen: in April–May; avail March
+  mine: in March–May; avail February and May–June
+  hstrip: ········aaaaaIIIIIIIII······························
+  ostrip: ····aaaaIIIIIIIIIIaaaaaaaa··························
+  helen_sources: Common knowledge
+  helen_general: true
+  our_conf: moderate
+  our_sources: Woodland Trust (primary)
+  note: wt-wild-garlic says leaves are best before flowering, and flowers open from April. wt-wild-garlic-pesto says visit woods late March to July (weeks 12-30). natgeo-calendar puts the peak in April
+    (14-17). caterer-wild-garlic says growth starts in Cornwall in late December and runs about 12 weeks, about two weeks later per degree north.
+  cat: ours-longer
 - food: Rosehips
   ring: (whole)
   ours: Rosehips
@@ -2454,23 +2421,6 @@ rows:
   note: ''
   cat: ours-longer
 - food: Hake
-  ring: South East
-  ours: SE
-  band: large
-  in_mis: 9
-  fresh_mis: 0
-  any_mis: 9
-  helen: in March–October; avail February and November
-  mine: in February–November
-  hstrip: ····aaaaIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIaaaaa····
-  ostrip: ····IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII····
-  helen_sources: Brighton & Newhaven Fish Sales
-  helen_general: false
-  our_conf: low
-  our_sources: Marine Conservation Society, Good Fish Guide (primary), Sussex Inshore Fisheries and Conservation Authority (primary), Kent and Essex Inshore Fisheries and Conservation Authority (primary)
-  note: ''
-  cat: peak
-- food: Hake
   ring: South West
   ours: SW
   band: large
@@ -2970,58 +2920,6 @@ rows:
   helen_general: true
   our_conf: moderate
   our_sources: Woodland Trust (primary), National Geographic (secondary)
-  note: ''
-  cat: peak
-- food: Mackerel
-  ring: South East
-  ours: SE
-  band: small
-  in_mis: 8
-  fresh_mis: 0
-  any_mis: 8
-  helen: in April–November; avail January–February
-  mine: in January–February and April–November
-  hstrip: aaaaaaaa·····IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII····
-  ostrip: IIIIIIII·····IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII····
-  helen_sources: Brighton & Newhaven Fish Sales
-  helen_general: false
-  our_conf: low
-  our_sources: Kent and Essex Inshore Fisheries and Conservation Authority (primary), Sussex Inshore Fisheries and Conservation Authority (primary), Brighton & Newhaven Fish Sales (secondary)
-  note: cgsg-mackerel (western Channel) marks Jan-Mar and Jul-Dec as best to eat. seafish-seafood-guide (2009) is background only under the fish brief (all year, best in summer); its in weeks (Jun-Aug)
-    were dropped.
-  cat: peak
-- food: Sardines
-  ring: South East
-  ours: SE
-  band: small
-  in_mis: 8
-  fresh_mis: 0
-  any_mis: 8
-  helen: in August–December; avail January–February
-  mine: in August–February
-  hstrip: aaaaaaaa······················IIIIIIIIIIIIIIIIIIIIII
-  ostrip: IIIIIIII······················IIIIIIIIIIIIIIIIIIIIII
-  helen_sources: Brighton & Newhaven Fish Sales
-  helen_general: false
-  our_conf: low
-  our_sources: Marine Conservation Society, Good Fish Guide (primary), Sussex Inshore Fisheries and Conservation Authority (primary), Kent and Essex Inshore Fisheries and Conservation Authority (primary)
-  note: ''
-  cat: peak
-- food: Hake
-  ring: North East
-  ours: NE
-  band: small
-  in_mis: 8
-  fresh_mis: 0
-  any_mis: 8
-  helen: in March–December; avail January–February
-  mine: in January–December
-  hstrip: aaaaaaaaIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
-  ostrip: IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
-  helen_sources: Northumberland Seafood
-  helen_general: false
-  our_conf: low
-  our_sources: Scottish Government (primary), Marine Conservation Society, Good Fish Guide (primary), Seafish (primary), Northumberland Seafood (Amble Development Trust) (secondary)
   note: ''
   cat: peak
 - food: Lamb
@@ -3564,40 +3462,6 @@ rows:
   our_sources: GOV.UK (Defra / Marine Management Organisation) (primary), Marine Conservation Society, Good Fish Guide (primary), Brighton & Newhaven Fish Sales (secondary), Seafish (primary)
   note: seafish-seafood-guide (2009, background only) gives a wild season of Aug-Mar, which predates the Feb-Mar closure.
   cat: agree
-- food: Monkfish
-  ring: North East
-  ours: NE
-  band: agree
-  in_mis: 4
-  fresh_mis: 0
-  any_mis: 4
-  helen: in January–November; avail December
-  mine: in January–December
-  hstrip: IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIaaaa
-  ostrip: IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
-  helen_sources: Northumberland Seafood
-  helen_general: false
-  our_conf: low
-  our_sources: Northumberland Seafood (Amble Development Trust) (secondary), Marine Conservation Society, Good Fish Guide (primary)
-  note: ''
-  cat: agree
-- food: Red mullet
-  ring: North East
-  ours: NE
-  band: agree
-  in_mis: 4
-  fresh_mis: 0
-  any_mis: 4
-  helen: in June–August and October–December; avail September
-  mine: in June–December
-  hstrip: ······················IIIIIIIIIIIIIaaaaIIIIIIIIIIIII
-  ostrip: ······················IIIIIIIIIIIIIIIIIIIIIIIIIIIIII
-  helen_sources: Northumberland Seafood
-  helen_general: false
-  our_conf: low
-  our_sources: Northumberland Seafood (Amble Development Trust) (secondary), Marine Conservation Society, Good Fish Guide (primary), Seafish (primary), Northumberland Seafood (primary)
-  note: ''
-  cat: agree
 - food: Clams
   ring: South West
   ours: SW
@@ -3890,6 +3754,41 @@ rows:
   our_sources: Deliciouslyorkshire (trade), Pocklington Post (secondary), The Grocer (trade)
   note: ''
   cat: agree
+- food: Marrow
+  ring: (whole)
+  ours: Marrow
+  band: agree
+  in_mis: 0
+  fresh_mis: 0
+  any_mis: 0
+  helen: in August–October; avail July and November
+  mine: in August–October; avail July and November
+  hstrip: ··························aaaaIIIIIIIIIIIIIaaaaa····
+  ostrip: ··························aaaaIIIIIIIIIIIIIaaaaa····
+  helen_sources: New Covent Garden Market
+  helen_general: false
+  our_conf: low
+  our_sources: New Covent Garden Market (trade), Horticulture.co.uk (secondary), Kentish Stour Countryside Partnership (secondary), The Vegetarian Society (secondary)
+  note: 'Two calendars start in May (kentishstour-calendar, to October; vegsoc-seasonal, which skips July). Not used: a marrow is a courgette left to grow, and UK courgettes start in June (Helen''s decision,
+    2027-01-02).'
+  cat: agree
+- food: Pumpkin
+  ring: (whole)
+  ours: Pumpkin
+  band: agree
+  in_mis: 0
+  fresh_mis: 0
+  any_mis: 0
+  helen: in September–December; store January–March
+  mine: in September–December; store January–March
+  hstrip: sssssssssssss······················IIIIIIIIIIIIIIIII
+  ostrip: sssssssssssss······················IIIIIIIIIIIIIIIII
+  helen_sources: New Covent Garden Market
+  helen_general: false
+  our_conf: low
+  our_sources: New Covent Garden Market (trade), BBC Countryfile Magazine (trade), Foodomarket (wholesaler) (secondary), Grocery Gazette (trade)
+  note: vegsoc-seasonal starts in August and kentishstour-calendar in late July, both before the harvest. foodomarket-season gives September to February; kentishstour-calendar runs to March.
+  cat: agree
 - food: Apples
   ring: Bramley
   ours: Bramley
@@ -4047,6 +3946,41 @@ rows:
   note: The Scottish pelagic fleet off Shetland and Orkney fishes in January and early February, then from October to mid-November. Those are not landings into north-east England, so they set no dates here
     (Helen's decision, 2027-01-02).
   cat: agree
+- food: Mackerel
+  ring: South East
+  ours: SE
+  band: agree
+  in_mis: 0
+  fresh_mis: 0
+  any_mis: 0
+  helen: in April–November; avail January–February
+  mine: in April–November; avail January–February
+  hstrip: aaaaaaaa·····IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII····
+  ostrip: aaaaaaaa·····IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII····
+  helen_sources: Brighton & Newhaven Fish Sales
+  helen_general: false
+  our_conf: low
+  our_sources: Kent and Essex Inshore Fisheries and Conservation Authority (primary), Sussex Inshore Fisheries and Conservation Authority (primary), Brighton & Newhaven Fish Sales (secondary)
+  note: cgsg-mackerel (western Channel) marks Jan-Mar and Jul-Dec as best to eat. seafish-seafood-guide (2009) is background only under the fish brief (all year, best in summer); its in weeks (Jun-Aug)
+    were dropped.
+  cat: agree
+- food: Sardines
+  ring: South East
+  ours: SE
+  band: agree
+  in_mis: 0
+  fresh_mis: 0
+  any_mis: 0
+  helen: in August–December; avail January–February
+  mine: in August–December; avail January–February
+  hstrip: aaaaaaaa······················IIIIIIIIIIIIIIIIIIIIII
+  ostrip: aaaaaaaa······················IIIIIIIIIIIIIIIIIIIIII
+  helen_sources: Brighton & Newhaven Fish Sales
+  helen_general: false
+  our_conf: low
+  our_sources: Marine Conservation Society, Good Fish Guide (primary), Sussex Inshore Fisheries and Conservation Authority (primary), Kent and Essex Inshore Fisheries and Conservation Authority (primary)
+  note: ''
+  cat: agree
 - food: Cod
   ring: North East
   ours: NE
@@ -4116,6 +4050,40 @@ rows:
   our_sources: Brighton & Newhaven Fish Sales (secondary), Marine Conservation Society, Good Fish Guide (primary), Seafish (primary), Brighton & Newhaven Fish Sales (primary)
   note: ''
   cat: agree
+- food: Hake
+  ring: North East
+  ours: NE
+  band: agree
+  in_mis: 0
+  fresh_mis: 0
+  any_mis: 0
+  helen: in March–December; avail January–February
+  mine: in March–December; avail January–February
+  hstrip: aaaaaaaaIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+  ostrip: aaaaaaaaIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
+  helen_sources: Northumberland Seafood
+  helen_general: false
+  our_conf: low
+  our_sources: Scottish Government (primary), Marine Conservation Society, Good Fish Guide (primary), Seafish (primary), Northumberland Seafood (Amble Development Trust) (secondary)
+  note: ''
+  cat: agree
+- food: Hake
+  ring: South East
+  ours: SE
+  band: agree
+  in_mis: 0
+  fresh_mis: 0
+  any_mis: 0
+  helen: in March–October; avail February and November
+  mine: in March–October; avail February and November
+  hstrip: ····aaaaIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIaaaaa····
+  ostrip: ····aaaaIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIaaaaa····
+  helen_sources: Brighton & Newhaven Fish Sales
+  helen_general: false
+  our_conf: low
+  our_sources: Marine Conservation Society, Good Fish Guide (primary), Sussex Inshore Fisheries and Conservation Authority (primary), Kent and Essex Inshore Fisheries and Conservation Authority (primary)
+  note: ''
+  cat: agree
 - food: Pollock
   ring: North East
   ours: NE
@@ -4132,6 +4100,23 @@ rows:
   our_conf: low
   our_sources: UK Government (Offshore Energy Strategic Environmental Assessment) (primary), Marine Conservation Society, Good Fish Guide (primary), Seafish (primary), Northumberland Seafood (Amble Development
     Trust) (secondary)
+  note: ''
+  cat: agree
+- food: Monkfish
+  ring: North East
+  ours: NE
+  band: agree
+  in_mis: 0
+  fresh_mis: 0
+  any_mis: 0
+  helen: in January–November; avail December
+  mine: in January–November; avail December
+  hstrip: IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIaaaa
+  ostrip: IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIaaaa
+  helen_sources: Northumberland Seafood
+  helen_general: false
+  our_conf: low
+  our_sources: Northumberland Seafood (Amble Development Trust) (secondary), Marine Conservation Society, Good Fish Guide (primary)
   note: ''
   cat: agree
 - food: Monkfish
@@ -4287,6 +4272,23 @@ rows:
   helen_general: false
   our_conf: low
   our_sources: Scottish Government (primary), The Orkney News (secondary), Flying Fish Seafoods (secondary), Marine Conservation Society Good Fish Guide (primary)
+  note: ''
+  cat: agree
+- food: Red mullet
+  ring: North East
+  ours: NE
+  band: agree
+  in_mis: 0
+  fresh_mis: 0
+  any_mis: 0
+  helen: in June–August and October–December; avail September
+  mine: in June–August and October–December; avail September
+  hstrip: ······················IIIIIIIIIIIIIaaaaIIIIIIIIIIIII
+  ostrip: ······················IIIIIIIIIIIIIaaaaIIIIIIIIIIIII
+  helen_sources: Northumberland Seafood
+  helen_general: false
+  our_conf: low
+  our_sources: Northumberland Seafood (Amble Development Trust) (secondary), Marine Conservation Society, Good Fish Guide (primary), Seafish (primary), Northumberland Seafood (primary)
   note: ''
   cat: agree
 - food: Skates and rays

@@ -102,13 +102,14 @@
     weeks:
     - - 1
       - 8
-      - in
+      - avail
     - - 14
       - 48
       - in
     notes:
-      season: 'Rule 5, no named window (Helen''s decision, 2026-11-11): no source names a best-to-eat window for
-        this line, so every landed week is in. No current SE best-to-eat source, so no best-to-eat window. Landings:
+      season: 'Rule 5, no named window: no source names a best-to-eat window for this line, so a landed week is
+        in, except those Brighton & Newhaven Fish Sales''s chart (helen-bnfs-chart) marks as weaker, January and February,
+        which are avail (Helen''s decision, 2027-01-02). No current SE best-to-eat source, so no best-to-eat window. Landings:
         Kent and Essex IFCA report mackerel arriving earlier than usual at Dover in spring 2026 (kefca-kent-2026-jan-may)
         and appearing on the Essex coast in late summer 2025 (kefca-essex-2025-jul-nov); Sussex IFCA says the local
         catch is mostly by angling with low-level drift netting, no months (sussexifca-species). May-Sep joins those
@@ -326,13 +327,14 @@
     weeks:
     - - 1
       - 8
-      - in
+      - avail
     - - 31
       - 52
       - in
     notes:
-      season: 'Rule 5, no named window (Helen''s decision, 2026-11-11): no source names a best-to-eat window for
-        this line, so every landed week is in. Reset under rule 8: the earlier dates were copied from SW. Searched
+      season: 'Rule 5, no named window: no source names a best-to-eat window for this line, so a landed week is
+        in, except those Brighton & Newhaven Fish Sales''s chart (helen-bnfs-chart) marks as weaker, January and February,
+        which are avail (Helen''s decision, 2027-01-02). Reset under rule 8: the earlier dates were copied from SW. Searched
         Sussex IFCA''s species page (no sardine entry; sussexifca-species), Kent and Essex IFCA quarterly shore
         reports for 2025-26 (no sardines mentioned; kefca-essex-2025-jul-nov, kefca-kent-2025-nov-jan), Fishing
         News sardine coverage (Cornish only) and Cefas/ICES landings pages. No SE sardine fishery or landing season
@@ -787,11 +789,15 @@
     - helen-northumberland-chart
     weeks:
     - - 1
+      - 8
+      - avail
+    - - 9
       - 52
       - in
     notes:
-      season: 'Rule 5, no named window (Helen''s decision, 2026-11-11): no source names a best-to-eat window for
-        this line, so every landed week is in. Reset under rule 8: the earlier dates were copied from SW. Searched
+      season: 'Rule 5, no named window: no source names a best-to-eat window for this line, so a landed week is
+        in, except those Northumberland Seafood''s chart (helen-northumberland-chart) marks as weaker, January and February,
+        which are avail (Helen''s decision, 2027-01-02). Reset under rule 8: the earlier dates were copied from SW. Searched
         Scottish Government''s proposed Northern Shelf hake FMP (hake landed at Peterhead, Lerwick, Scrabster and
         others, but no months; spawning later in the year for more northerly fish, no months; govscot-hake-fmp-2025),
         Seafish''s 2013 hake sourcing guide (no seasonality) and Fishing News. No NE season found. Third pass, 2026-11-10:
@@ -801,6 +807,8 @@
         its hake page gives spawning habits but no months. Landings include weeks Helen transcribed from Northumberland
         Seafood''s seasonality chart, which the web tools could not read (an image or colour-only page); not re-checked
         against the chart (coordinator, 2026-11-10).'
+      year_round: Landed all year; weaker in January and February (helen-northumberland-chart). Here avail means
+        out of its best season, not hard to get.
     mcs:
       read: 2026-11-10
       ratings: &id005
@@ -832,11 +840,18 @@
     - helen-bnfs-chart
     weeks:
     - - 5
-      - 48
+      - 8
+      - avail
+    - - 9
+      - 43
       - in
+    - - 44
+      - 48
+      - avail
     notes:
-      season: 'Rule 5, no named window (Helen''s decision, 2026-11-11): no source names a best-to-eat window for
-        this line, so every landed week is in. Reset under rule 8: the earlier dates were copied from SW. Searched
+      season: 'Rule 5, no named window: no source names a best-to-eat window for this line, so a landed week is
+        in, except those Brighton & Newhaven Fish Sales''s chart (helen-bnfs-chart) marks as weaker, February and November,
+        which are avail (Helen''s decision, 2027-01-02). Reset under rule 8: the earlier dates were copied from SW. Searched
         Sussex IFCA''s species page (no hake entry; sussexifca-species), Kent and Essex IFCA 2025-26 shore reports
         (no hake mentioned; kefca-essex-2025-jul-nov, kefca-kent-2025-nov-jan) and Seafish''s 2013 hake guide. No
         SE season found. Third pass, 2026-11-10: the full Seafish guide has no hake availability line (seafish-seafood-guide),
@@ -1072,16 +1087,22 @@
     - helen-northumberland-chart
     weeks:
     - - 1
-      - 52
+      - 48
       - in
+    - - 49
+      - 52
+      - avail
     notes:
-      season: 'Rule 5, no named window (Helen''s decision, 2026-11-11): no source names a best-to-eat window for
-        this line, so every landed week is in. Reset in the fish pass, 2026-11-10: the dates rested only on Seafish''s
+      season: 'Rule 5, no named window: no source names a best-to-eat window for this line, so a landed week is
+        in, except those Northumberland Seafood''s chart (helen-northumberland-chart) marks as weaker, December,
+        which are avail (Helen''s decision, 2027-01-02). Reset in the fish pass, 2026-11-10: the dates rested only on Seafish''s
         2009 national guide (all year, best Oct-May; seafish-seafood-guide), now background only. No current best-to-eat
         or landings calendar found: Northumberland Seafood''s seasonality chart is an image not legible as text
         (northumberland-seasonality). ICES IVb. Landings include weeks Helen transcribed from Northumberland Seafood''s
         seasonality chart, which the web tools could not read (an image or colour-only page); not re-checked against
         the chart (coordinator, 2026-11-10).'
+      year_round: Landed all year; weaker in December (helen-northumberland-chart). Here avail means out of
+        its best season, not hard to get.
     mcs:
       read: 2026-11-10
       ratings: &id006
@@ -1305,11 +1326,18 @@
     - helen-northumberland-chart
     weeks:
     - - 23
+      - 35
+      - in
+    - - 36
+      - 39
+      - avail
+    - - 40
       - 52
       - in
     notes:
-      season: 'Rule 5, no named window (Helen''s decision, 2026-11-11): no source names a best-to-eat window for
-        this line, so every landed week is in. Reset in the fish pass, 2026-11-10: the dates rested only on Seafish''s
+      season: 'Rule 5, no named window: no source names a best-to-eat window for this line, so a landed week is
+        in, except those Northumberland Seafood''s chart (helen-northumberland-chart) marks as weaker, September,
+        which are avail (Helen''s decision, 2027-01-02). Reset in the fish pass, 2026-11-10: the dates rested only on Seafish''s
         2009 national guide (UK season May-Nov, best in summer; seafish-seafood-guide), now background only. No
         current NE best-to-eat or landings source found: Northumberland Seafood''s seasonality chart is an image
         not legible as text (northumberland-seasonality), and Northumberland Seafood has no red mullet species page.

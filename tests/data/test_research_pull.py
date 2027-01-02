@@ -56,7 +56,21 @@ def lines(name):
     return {(f["slug"], l["name"]): l for f in data for l in f["lines"]}
 
 
-NORTH_EAST = {k[0]: l for g in ("fish-round", "fish-flat-cephalopods", "shellfish") for k, l in lines(g).items() if k[1] == "NE"}
+FISH = {k: l for g in ("fish-round", "fish-flat-cephalopods", "shellfish") for k, l in lines(g).items()}
+NORTH_EAST = {slug: l for (slug, coast), l in FISH.items() if coast == "NE"}
+
+
+@pytest.mark.parametrize("slug, coast, weeks, chart", [
+    ("hake", "NE", [[1, 8, "avail"], [9, 52, "in"]], "northumberland"),
+    ("monkfish", "NE", [[1, 48, "in"], [49, 52, "avail"]], "northumberland"),
+    ("red-mullet", "NE", [[23, 35, "in"], [36, 39, "avail"], [40, 52, "in"]], "northumberland"),
+    ("hake", "SE", [[5, 8, "avail"], [9, 43, "in"], [44, 48, "avail"]], "bnfs"),
+    ("mackerel", "SE", [[1, 8, "avail"], [14, 48, "in"]], "bnfs"),
+    ("sardines", "SE", [[1, 8, "avail"], [31, 52, "in"]], "bnfs"),
+])
+def test_a_fishmongers_weaker_weeks_are_not_in_season(slug, coast, weeks, chart):
+    assert FISH[slug, coast]["weeks"] == weeks
+    assert f"helen-{chart}-chart" in FISH[slug, coast]["sources"]
 
 
 def test_mackerel_in_the_north_east_is_what_is_landed_there():
