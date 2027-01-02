@@ -8,7 +8,6 @@
 - Sources added: 743
 - Helen's sources dropped because nothing cites them: 34
 - Food-level confidence: 12 high, 93 medium, 73 low (the weakest of each food's lead rings)
-- Fish with a food-level MCS summary: 42 (sea trout isn't rated by the MCS)
 - Meat and game with a sustainability block and a buy line: 17
 
 Every change in weeks is set out in `comparison.md`, with week strips and both sets of sources.
@@ -57,7 +56,6 @@ Every change in weeks is set out in `comparison.md`, with week strips and both s
 - **Thyme:** new ring 'Glasshouse' (method, moderate)
 - **Tea:** new ring 'Scotland' (region, low)
 - **Herring:** new ring 'South East' (region, moderate)
-- **Sea trout:** no MCS rating
 - **Brown crab:** new ring 'Norfolk (Cromer)' (region, moderate)
 - **Langoustines:** new ring 'Farn Deeps' (region, low)
 - **Oysters:** new ring 'Native – Colchester' (region, high)

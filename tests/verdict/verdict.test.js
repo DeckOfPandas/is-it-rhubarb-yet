@@ -69,6 +69,29 @@ test("every food and every variety has a verdict and a date phrase in every week
   assert.deepEqual(missing, []);
 });
 
+test("no food or ring says undefined, null or NaN in any week", () => {
+  const wrong = [];
+  for (const f of foods) {
+    for (let w = 1; w <= 52; w++) {
+      const today = V.midOfToday(w, YEAR);
+      const fv = V.foodVerdict(f, w);
+      for (const r of [fv.whole, ...fv.varieties]) {
+        const line = V.dateLine(r, YEAR, today);
+        if (/undefined|null|NaN/.test(line)) wrong.push(`${f.slug}${r === fv.whole ? "" : "/" + r.name} week ${w}: ${line}`);
+      }
+    }
+  }
+  assert.deepEqual(wrong, []);
+});
+
+test("coasts that cover the year between them, none alone, say All year and name none", () => {
+  const coast = (name, ...weeks) => ({ name, ring: "region", weeks });
+  const food = { name: "T", slug: "t", colour: "#000000", varieties: [
+    coast("South East", [1, 30, "in"]), coast("South West", [25, 52, "in"])] };
+  for (const w of [1, 27, 52]) assert.equal(V.dateLine(V.foodVerdict(food, w).whole, YEAR, V.midOfToday(w, YEAR)), "All year.");
+  assert.equal(V.dateLine(verdictOf("mackerel").whole, YEAR, TODAY), "All year.");
+});
+
 test("leap years: the grid is by day of year, week 52 takes nine days", () => {
   assert.equal(V.weekOf(new Date(2028, 11, 31)), 52);
   assert.equal(V.weekOf(new Date(2028, 11, 23)), 52);
@@ -354,6 +377,22 @@ test("a fish answers for all its coasts together", () => {
   assert.equal(V.phrase(sw, YEAR, TODAY), "A week or two left", "its Cornish ring still has its own season, to week 43");
 });
 
+test("sea bass is out of season on every coast while boats may not fish for it, weeks 6 to 12", () => {
+  const bass = live.find((f) => f.slug === "sea-bass");
+  for (let w = 1; w <= 52; w++) {
+    const closed = w >= 6 && w <= 12;
+    for (const v of bass.varieties) assert.equal(V.stateAt(v, w) === "", closed, v.name + ", week " + w);
+  }
+  const say = (m, d) => {
+    const today = on(2027, m, d), fv = V.foodVerdict(bass, V.weekOf(today));
+    return fv.verdict + " " + V.dateLine(fv.whole, 2027, today);
+  };
+  assert.equal(say(1, 1), "YES Until early February.");
+  assert.equal(say(2, 4), "JUST A few days left.", "weeks 5 and 13 each hold an open day, so they count as open");
+  assert.equal(say(2, 5), "NO From late March.");
+  assert.equal(say(3, 26), "YES Until early February.");
+});
+
 test("rings run from the longest season to the shortest, ties in data order", () => {
   const food = { name: "T", varieties: [
     { name: "A", weeks: [[1, 10, "in"]] }, { name: "B", weeks: [[1, 20, "in"], [21, 30, "store"]] },
@@ -582,6 +621,47 @@ test("on the way out groups by distance alone: the tail and the sequel are aside
   assert.equal(item("tomatoes").line, "Tailing off, a week or two left, then under glass until late November");
   last.forEach((g) => assert.match(g.phrase, /^(A few days left|A week or two left|Two or three weeks left|Until )/, g.phrase));
   V.byPhrase(now.onway).forEach((g) => assert.match(g.phrase, /^(A few days away|A week or two away|Two or three weeks away|From |In |Next )/, g.phrase));
+});
+
+test("a rating's state is its number, or its label where there is none", () => {
+  assert.deepEqual([1, 2, 3, 4, 5].map((rating) => V.ratingState({ rating })), ["best", "best", "ok", "ok", "avoid"]);
+  assert.deepEqual(["Best Choice", "OK", "Avoid"].map((label) => V.ratingState({ label })), ["best", "ok", "avoid"]);
+  assert.equal(V.ratingState({ rating: 5, label: "OK" }), "avoid", "a number beats a label");
+  assert.equal(V.ratingState({ stock: "North Sea" }), "");
+});
+
+test("a fish's group comes from its UK ratings", () => {
+  const group = (...ratings) => V.fishGroup({ ratings: ratings.map((r) => (typeof r === "number" ? { rating: r } : r)) });
+  const abroad = (rating) => ({ rating, uk: false });
+  assert.equal(group(2), "yes-if");
+  assert.equal(group(1, 3, 4), "yes-if", "some best, no avoid");
+  assert.equal(group(2, 5), "depends", "some best, some avoid");
+  assert.equal(group(2, 3, 5), "depends");
+  assert.equal(group(3), "ok");
+  assert.equal(group(4, 5), "ok", "no best, some OK");
+  assert.equal(group(5, 5), "avoid", "all avoid");
+  assert.equal(group(), "none");
+  assert.equal(group(5, abroad(2)), "avoid", "a source outside the UK never counts");
+  assert.equal(group(1, abroad(5)), "yes-if");
+  assert.equal(group(abroad(1)), "none");
+  assert.equal(group({ label: "Best Choice" }, { label: "OK" }), "yes-if", "a label counts as a number does");
+});
+
+test("the second question follows the first one's answer", () => {
+  const cod = { slug: "cod", name: "Cod" };
+  for (const verdict of ["YES", "JUST", "YES-ISH", "NEARLY"]) assert.equal(V.fishQuestion(cod, verdict), "Should it be cod?", verdict);
+  assert.equal(V.fishQuestion(cod, "NO"), "And should it be?");
+  assert.equal(V.fishQuestion({ name: "John Dory", said: "John Dory" }, "YES"), "Should it be John Dory?");
+  const salmon = bySlug["wild-salmon"];
+  assert.equal(verdictOf("wild-salmon").verdict, "NO");
+  assert.equal(V.fishQuestion(salmon, "NO"), "Should it be wild salmon?", "a food that cannot be sold is always NO, so its question names it");
+});
+
+test("the 43 fish fall into five groups of 12, 11, 14, 5 and 1", () => {
+  const entries = loadYaml(path.join(DATA, "sustainability.yml"));
+  const counts = { "yes-if": 0, depends: 0, ok: 0, avoid: 0, none: 0 };
+  entries.forEach((s) => { counts[V.fishGroup(s)]++; });
+  assert.deepEqual(counts, { "yes-if": 12, depends: 11, ok: 14, avoid: 5, none: 1 });
 });
 
 test("quotations are stable for a food for a week and prefer pinned lines", () => {

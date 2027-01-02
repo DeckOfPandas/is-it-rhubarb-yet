@@ -9,8 +9,8 @@
 "use strict";
 
 const DATA_ONLY = {
-  food: ["confidence", "mcs", "mcs_note", "sustainability", "never_candidate"],
-  ring: ["confidence", "research", "mcs", "buy", "no_supply", "unsold", "proposed"]
+  food: ["confidence", "sustainability", "never_candidate"],
+  ring: ["confidence", "research", "no_supply", "unsold", "proposed"]
 };
 
 function isHidden(v) { return v.proposed === true || v.no_supply === true; }

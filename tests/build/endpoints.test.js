@@ -1,7 +1,8 @@
 // The built endpoints: search.json and foods.json parse and carry what
-// the scripts read; the calendar feeds are well formed as RFC 5545 asks,
-// every line CRLF-ended and at most 75 octets, every event complete and
-// its UID unique. Run after a build (tools/build.sh folds the feeds).
+// the scripts read; a fish's page and its JSON carry its second verdict
+// and no other food's do; the calendar feeds are well formed as RFC 5545
+// asks, every line CRLF-ended and at most 75 octets, every event complete
+// and its UID unique. Run after a build (tools/build.sh folds the feeds).
 //
 // usage: node --test tests/build/endpoints.test.js
 "use strict";
@@ -19,6 +20,7 @@ const SITE = path.join(ROOT, "_site");
 const data = loadYaml(path.join(ROOT, "_data", "foods.yml"));
 const foods = shownFoods(data);
 const never = loadYaml(path.join(ROOT, "_data", "never.yml"));
+const rated = Object.fromEntries(loadYaml(path.join(ROOT, "_data", "sustainability.yml")).map((s) => [s.slug, s]));
 
 function read(rel) {
   const file = path.join(SITE, rel);
@@ -53,9 +55,15 @@ test("foods.json parses and is the data as the site shows it, one entry per food
 });
 
 test("nothing hidden or data-only reaches a published file", () => {
-  // The JSON carries none of the data-only keys, each at its own level (a
-  // fish's food-level buy is shown; a ring's is data only).
-  const json = JSON.parse(read("foods.json")).concat(data.map((f) => JSON.parse(read(path.join("foods", f.slug + ".json")))));
+  // The JSON carries none of the data-only keys, each at its own level. A
+  // fish's own file has a `sustainability` of its own, its second verdict
+  // from sustainability.yml, never the research's.
+  const own = data.map((f) => JSON.parse(read(path.join("foods", f.slug + ".json"))));
+  own.filter((f) => rated[f.slug]).forEach((f) => {
+    assert.deepEqual(Object.keys(f.sustainability), ["group", "word", "lines", "edition"], f.slug);
+    delete f.sustainability;
+  });
+  const json = JSON.parse(read("foods.json")).concat(own);
   for (const f of json) {
     DATA_ONLY.food.forEach((k) => assert.ok(!(k in f), `${f.slug}: "${k}" is published`));
     for (const v of f.varieties) DATA_ONLY.ring.forEach((k) => assert.ok(!(k in v), `${f.slug}/${v.name}: "${k}" is published`));
@@ -84,7 +92,8 @@ test("each food and never-food has its own JSON, its data plus the bake's answer
   const all = JSON.parse(read("foods.json"));
   for (const f of all) {
     const one = JSON.parse(read(path.join("foods", f.slug + ".json")));
-    assert.deepEqual(Object.assign({}, one, { asOf: undefined }), Object.assign({}, f, { asOf: undefined }), `${f.slug}: its own data`);
+    const added = { asOf: undefined, sustainability: undefined };
+    assert.deepEqual(Object.assign({}, one, added), Object.assign({}, f, added), `${f.slug}: its own data`);
     assert.equal(one.asOf.date, baked.asof, `${f.slug}: the as-of date`);
     assert.equal(one.asOf.verdict, baked.foods[f.slug].verdict, `${f.slug}: the baked verdict`);
     assert.equal(one.asOf.line, baked.foods[f.slug].line, `${f.slug}: the baked line`);
@@ -98,6 +107,74 @@ test("each food and never-food has its own JSON, its data plus the bake's answer
   }
   const rhubarb = JSON.parse(read(path.join("foods", "rhubarb.json")));
   assert.ok(rhubarb.asOf.rings.some((r) => r.name === "Forced" && r.line), "rhubarb's forced ring has its own line");
+});
+
+test("a fish's own JSON has its second verdict, and no other endpoint does", () => {
+  const baked = JSON.parse(fs.readFileSync(path.join(ROOT, "_data", "baked.json"), "utf8"));
+  for (const f of foods) {
+    const one = JSON.parse(read(path.join("foods", f.slug + ".json")));
+    const s = rated[f.slug];
+    assert.deepEqual(one.sustainability,
+      s && { group: baked.foods[f.slug].sustainability.group, word: s.word, lines: s.lines, edition: s.as_of }, f.slug);
+  }
+  for (const rel of ["foods.json", "search.json"]) {
+    assert.ok(JSON.parse(read(rel)).every((f) => !("sustainability" in f)), `${rel} leaves it out`);
+  }
+});
+
+// The words of a built page's HTML, tags gone and spaces closed up.
+function words(html) { return html.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim(); }
+function between(html, from, to) {
+  const a = html.indexOf(from);
+  return a < 0 ? null : html.slice(a, html.indexOf(to, a));
+}
+function edition(asOf) { return new Date(asOf + "-01T12:00:00Z").toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }); }
+const STATE_WORDS = { best: "Best Choice", ok: "OK", avoid: "Avoid" };
+
+test("a fish's page asks and answers the second question, and no other page does", () => {
+  const baked = JSON.parse(fs.readFileSync(path.join(ROOT, "_data", "baked.json"), "utf8"));
+  for (const f of foods) {
+    const html = read(path.join(f.slug, "index.html"));
+    const s = rated[f.slug];
+    const block = between(html, '<section class="second"', "</section>");
+    if (!s) {
+      assert.equal(block, null, f.slug);
+      assert.ok(!/fish-mark|ring-rating|the guide’s rating/.test(html), `${f.slug}: nothing of a fish's`);
+      continue;
+    }
+    assert.ok(html.indexOf('id="date-line"') < html.indexOf('class="second"') && html.indexOf('class="second"') < html.indexOf('id="quote"'), `${f.slug}: under the date line, over the quotation`);
+    assert.equal(words(between(block, '<p class="second-ask"', "</p>")), baked.foods[f.slug].sustainability.ask, f.slug);
+    assert.equal(words(between(block, '<h2 class="second-word"', "</h2>")), s.word + (s.word === "Yes if" ? "" : "."), f.slug);
+    const lines = block.split("<li").slice(1);
+    assert.equal(lines.length, s.lines.length, f.slug);
+    s.lines.forEach((l, i) => {
+      const said = (l.strong || "") + (l.text && l.strong && !l.text.startsWith(",") ? " " : "") + (l.text || "") + ".";
+      assert.equal(words("<li" + lines[i].split("</li>")[0]), said, f.slug);
+      assert.ok(lines[i].includes("fish-" + l.state), `${f.slug}: the ${l.state} symbol`);
+      // A symbol whose line does not name its rating says it to a screen reader.
+      const named = l.state === "none" || l.strong === STATE_WORDS[l.state];
+      assert.equal(lines[i].includes(`aria-label="${STATE_WORDS[l.state]}"`), !named, `${f.slug}: ${l.strong}`);
+    });
+    const credit = between(block, '<p class="second-credit"', "</p>");
+    assert.equal(words(credit), (s.word === "Yes if" ? "Best Choice in the " : "") + "Good Fish Guide, " + edition(s.as_of), f.slug);
+    assert.ok(credit.includes(`href="${s.pages[0] || "https://www.mcsuk.org/goodfishguide/"}"`), `${f.slug}: linked`);
+    assert.ok(!html.includes('class="buy"'), `${f.slug}: no counter note`);
+  }
+});
+
+test("each coast in a fish's ring list has its ratings, each symbol over its words", () => {
+  for (const f of foods.filter((x) => x.group === "fish")) {
+    const html = read(path.join(f.slug, "index.html"));
+    if (f.varieties.length < 2) { assert.ok(!html.includes("ring-list"), f.slug); continue; }
+    assert.ok(html.includes("From the outside in, with the guide’s rating for each:"), f.slug);
+    const rows = between(html, '<ol class="ring-list', "</ol>").split("<li").slice(1);
+    for (const row of rows) {
+      const v = f.varieties[+/data-ring="(\d+)"/.exec(row)[1]];
+      const shown = rated[f.slug].coasts[v.name];
+      assert.deepEqual((row.match(/<svg[^>]*fish-(best|ok|avoid)/g) || []).map((m) => m.split("fish-").pop()), shown, `${f.slug}/${v.name}`);
+      assert.ok(words(row.slice(row.indexOf(">") + 1)).endsWith(shown.map((st) => STATE_WORDS[st]).join(" ")), `${f.slug}/${v.name}`);
+    }
+  }
 });
 
 // Unfold a feed's lines: a line starting with a space continues the one

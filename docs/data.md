@@ -8,14 +8,13 @@ is `docs/design.md`; the decision log is `docs/decisions.md`.
 
 - `_data/foods.yml` is one entry per food, and two owners share it, one
   way only. **The research owns the seasons**: a ring's `weeks`,
-  `sources`, `confidence`, `research`, `mcs`, `buy`, `no_supply` and
-  `unsold`, and a food's `confidence`, `mcs`, `mcs_note`,
-  `never_candidate`, `sustainability` and (on meat) `buy`. They change
-  only in `research/data/`, then `python3 tools/pull-research.py`
-  rewrites `foods.yml` and `sources.yml`. **Everything else is
-  editorial and edited here by hand**: names, colours, `said`,
-  `aliases`, `lead`, notes, a fish's `buy`, a ring's `proposed` flag
-  (remove it to show the ring). The pull keeps them. The checker runs
+  `sources`, `confidence`, `research`, `no_supply` and `unsold`, and a
+  food's `confidence`, `never_candidate` and (on meat) `sustainability`
+  and `buy`. They change only in `research/data/`, then
+  `python3 tools/pull-research.py` rewrites `foods.yml` and
+  `sources.yml`. **Everything else is editorial and edited here by
+  hand**: names, colours, `said`, `aliases`, `lead`, notes, a ring's
+  `proposed` flag (remove it to show the ring). The pull keeps them. The checker runs
   the pull from these files and fails if it would change anything, so a
   season edited here by hand never ships. A ring with no research data
   (marked `research.kept`) keeps its own weeks, and a food the research
@@ -52,6 +51,9 @@ is `docs/design.md`; the decision log is `docs/decisions.md`.
   `type` (primary, trade, secondary), `published` (a year, or
   `undated`), an optional `published_note` and `accessed`; its `note`
   is the research's and the page does not show it.
+- `_data/sustainability.yml` restates the Good Fish Guide for every food
+  in the group `fish`, one entry each (see Fish sustainability). Its
+  header is the schema.
 - Stubs, one per food, which the checker requires: `_foods/<slug>.md`
   (the page at `/<slug>/`), `_remind/<slug>.ics` (the food's calendar at
   `/remind/<slug>.ics`), `_wheels/<slug>.svg` (a standalone SVG of the
@@ -74,7 +76,7 @@ A real entry, cut down, with the optional fields marked:
   sources: [ncgm, defra, bap]   # keys in sources.yml
   notes:
     - "British Apples & Pears lists Bramleys as available all year, harvested in August and September and the rest from storage."
-  # buy: "What to ask for at the counter."  optional
+  # buy: "What to ask for at the counter."  optional, never on a fish
   # aliases: [zucchini]                     optional, this food's own
   # also: [mushrooms]                       optional, shared broader words
   # unsold: "It cannot be sold …"           optional: always NO, this line
@@ -176,12 +178,13 @@ A ring of the food itself, as a fish's coasts or a glasshouse crop has:
   alias unique across foods and never-foods, and no `also` word may be
   someone's alias.
 - **`sources`** on a food is every source it cites: its rings' and its
-  notes' (lobster's size rule cites `defra_lobster`, every counter line
-  `mcs`). On a ring, its own, each of which the food's list must carry;
-  a ring with none inherits the food's. There is no singular `source`
+  notes' (lobster's size rule cites `defra_lobster`), and on a fish
+  `mcs`, for its second verdict. On a ring, its own, each of which the
+  food's list must carry; a ring with none inherits the food's. There is no singular `source`
   or `note` any more. `notes` are sentences shown with the data on the
-  food page, the food's then each ring's; `buy` is the counter note (for
-  fish, from the Good Fish Guide). Every one of them is printed for
+  food page, the food's then each ring's; `buy` is the counter note, which
+  no food has now: a fish's advice is its second verdict, from
+  `sustainability.yml`. Every one of them is printed for
   visitors, so a note is a sentence a visitor can use, never a working
   note; the checker warns on one that opens with a working word.
 - **Reserved slugs** that no food may take are listed in
@@ -219,7 +222,8 @@ statement):
   A food in all year from some coasts and not others says which: "All
   year, from the North East and South East", only when every all-year
   ring is a `ring: region`; rock oysters make oysters' "All year" its
-  own.
+  own. Coasts that cover the year between them, with none in all year
+  (mackerel), say "All year." alone.
 - **Today is the UK's day.** `ukToday` reads the date in Europe/London
   from the clock, so a visitor east or west of it is answered for the
   day it is here, and a build at 03:30 UTC in summer for the day it
@@ -267,9 +271,69 @@ statement):
 Tests: `node --test tests/verdict/verdict.test.js` checks the grid, the
 cases in the scope document, and that every food and ring has a verdict
 and a date phrase in every week, with the verdict order and the storage
-words holding throughout. The cases pinned to a real food on a real day
-read `tests/verdict/fixture-foods.yml`, the data frozen as it was on 10
+words holding throughout, and no "undefined" in any of them. The cases
+pinned to a real food on a real day read
+`tests/verdict/fixture-foods.yml`, the data frozen as it was on 10
 November 2026; the every-food checks run on that and on the shown data.
+
+## Fish sustainability
+
+`_data/sustainability.yml` holds the Marine Conservation Society's
+ratings, and the words the site says them in. The site restates and
+credits the guide and never rates anything itself. It is the fish page's
+second verdict and its coasts' ratings (`docs/design.md`, Food page), and
+`sustainability` in the fish's own JSON.
+
+```yaml
+- slug: cod
+  body: mcs                     # a key in sources.yml
+  as_of: "2026-10"              # the guide's edition
+  checked: "2027-01-01"         # the day its ratings were last read
+  pages:                        # the guide's own pages for it
+    - "https://www.mcsuk.org/goodfishguide/species/atlantic-cod/"
+  word: "Avoid from UK"         # the second verdict
+  lines:                        # best, ok, avoid or none, in order
+    - { state: avoid, strong: "Avoid", text: "every cod from UK waters" }
+    - { state: best, strong: "Best Choice", text: "if it’s Icelandic, line- or net-caught and MSC-certified" }
+  ratings:                      # one per entry in the guide
+    - { rating: 5, stock: "Irish Sea", method: "otter trawl" }
+    - { rating: 2, stock: "Iceland, MSC-certified", method: "longline", uk: false }
+  coasts:                       # a food of two rings or more: each ring's states
+    "North East": [avoid]
+```
+
+- **A rating** of 1 or 2 is Best Choice, 3 or 4 OK, 5 Avoid. Where the
+  guide shows no number, `label` says which.
+- **`uk: false`** marks a source outside the UK. It may have a line, and
+  counts towards nothing else.
+- **The group** is worked out from the UK ratings by `fishGroup` in
+  `verdict.js` and baked to `baked.json` as the food's
+  `sustainability.group`, beside its question, `ask` (`fishQuestion`:
+  "Should it be haddock?", or "And should it be?" under a NO). The group
+  decides which words an entry may use:
+
+  | UK ratings | Group | `word` may be |
+  |---|---|---|
+  | Some best, no avoid | `yes-if` | Yes if |
+  | Some best, some avoid | `depends` | Depends where, Depends which |
+  | No best, some OK | `ok` | OK at best |
+  | All avoid | `avoid` | Avoid, Avoid from UK, Avoid if wild |
+  | None | `none` | Not rated |
+
+- **The lines** say what to ask for and what to refuse. A fish may have OK
+  ratings and no OK line.
+- **The coasts** are the one judgement here: the guide rates stocks, not
+  coasts, so each is a reading of which stocks that coast lands. "North
+  East" means north-east England, where the ring's fishmonger is, so a
+  rating for Scottish waters alone does not count towards it. They name
+  the rings a visitor sees, and an empty list shows no symbol. A ring
+  marked `proposed` or `no_supply` has none.
+- **One home.** The research read the guide too, and its `mcs` and `buy`
+  lines stay in `research/data/` as its record. The pull leaves them
+  there: where they differ, `sustainability.yml` is right.
+- **The guide changes each spring and autumn.** Read every fish again
+  then, and set its `as_of` and `checked`. The five counts in
+  `tests/verdict/verdict.test.js` change with it.
 
 ## Endpoints built from the data
 
@@ -280,7 +344,9 @@ November 2026; the every-food checks run on that and on the shown data.
   `_site` after Jekyll by `tools/food-json.js`: the food's data as the
   site shows it, plus `asOf` (the build day and its week, the
   baked verdict and date line, the season in months, a line per ring),
-  read from `_data/baked.json` and never recomputed. A never-food reads
+  read from `_data/baked.json` and never recomputed. A fish's also has
+  `sustainability`: its `group`, `word`, `lines` and `edition`, which
+  `foods.json` and `search.json` leave out. A never-food reads
   NEVER with its line. The Source data page says what the fields mean.
 - `search.json`: what the header search and the not-found page match
   against: every food and never-food with its name, its varieties as
@@ -303,27 +369,37 @@ November 2026; the every-food checks run on that and on the shown data.
 
 ## Checking the data
 
-`python3 -I tools/check-foods.py` validates all five data files and the
+`python3 -I tools/check-foods.py` validates all six data files and the
 stubs: the shape of every entry, the week ranges, the colour rules, the
 text colours, the `said`, `cultivar`, `ring`, `lead`, `short`, `aliases`
 and `also` fields, the source keys (a ring's within its food's, no
 empty list, no name twice once folded, no food whose every ring is
 `lead: false`), the reserved slugs, every stub, and that every verdict
 has a general quotation. It checks the research's keys for shape too
-(confidence, research notes by kind, Good Fish Guide ratings that agree
-with their labels, sustainability's source keys, a kept ring's
-`research.sources` and `research.searched` keys, a source's type and
-dates), and lets a hidden, `no_supply` or `unsold` ring have no weeks; a
-hidden ring is left out of the colour and season checks. Problems fail;
-warnings print: a source nothing cites (unless `pending`), a just-about
-run touching no season or nine weeks or longer, a shown ring never in
-season, a food whose lead ring is hidden, a note opening with a working
-word, two foods' colours within 2 OKLab units (and a count of the pairs
-within 4), and a whole-food verdict lasting one week, which
-`tools/sweep-verdicts.js` computes from `verdict.js` under Node. Run it
-after every data edit. Python here has no YAML library, so Ruby parses
-each file, allowing its bare dates and anchors. It does not
-check that source links resolve:
+(confidence, research notes by kind, a meat food's sustainability source
+keys, a kept ring's `research.sources` and `research.searched` keys, a
+source's type and dates), and lets a hidden, `no_supply` or `unsold` ring
+have no weeks; a hidden ring is left out of the colour and season checks.
+
+For fish sustainability it checks that fish and entries match one to one,
+that `word` is one its group allows, that every line and every coast has a
+rating behind it (a line's may be from outside the UK, a coast's may not),
+that a `yes-if` fish has no avoid line, that `coasts` names exactly the
+rings shown, and that `body` is a known source and every rating a whole
+number from 1 to 5 or a known label. It gets the group from `verdict.js`
+through `tools/fish-groups.js`, and fails if Node cannot run it. A fish
+with an `mcs` or `buy` key in `foods.yml` fails: its ratings have one home.
+`tests/data/` breaks an entry each way.
+
+Problems fail; warnings print: a guide edition over eight months old, a
+source nothing cites (unless `pending`), a just-about run touching no
+season or nine weeks or longer, a shown ring never in season, a food whose
+lead ring is hidden, a note opening with a working word, two foods'
+colours within 2 OKLab units (and a count of the pairs within 4), and a
+whole-food verdict lasting one week, which `tools/sweep-verdicts.js`
+computes from `verdict.js` under Node. Run it after every data edit.
+Python here has no YAML library, so Ruby parses each file, allowing its
+bare dates and anchors. It does not check that source links resolve:
 `sh scripts/check-link.sh <https-url>` does, one URL at a time, printing
 the status and the final address.
 
@@ -337,8 +413,8 @@ Apples & Pears and growers; fungi from First Nature and foraged plants
 from Forestheart and common knowledge; herbs common knowledge; fish from
 three fishmongers on three coasts (Flying Fish Seafoods, Brighton &
 Newhaven Fish Sales, Northumberland Seafood), Seafish and the law, with
-fish counter lines from the Marine Conservation Society's Good Fish
-Guide; game from BASC, and lamb, goose and turkey from industry bodies
+each fish's second verdict from the Marine Conservation Society's Good
+Fish Guide; game from BASC, and lamb, goose and turkey from industry bodies
 and butchers. A food whose only source is `general` is still to be
 checked; the checker warns on each.
 
@@ -373,43 +449,23 @@ their own terms.
 5. A renamed food keeps its old address as a page that forwards (copy
    `grey-squirrel/index.html`), and the old slug joins `RESERVED_SLUGS`.
 
-## Coming: sustainability and carbon
+## Coming: carbon
 
-The bundle's `sustainability.json` and `emissions.json` are not in the
-data yet. `sustainability-and-carbon/index.html` is their reference
-page, "Information coming soon.", `noindex` and linked from nowhere
-until then; its slug is reserved. Fish `buy` lines already carry the
-Good Fish Guide's advice.
+The bundle's `emissions.json` is not in the data yet.
+`sustainability-and-carbon/index.html` is its reference page,
+"Information coming soon.", `noindex` and linked from nowhere until
+then; its slug is reserved.
 
-The shape they will take, decided before they land so that they are
-not merged into `foods.yml` (which would weigh down `foods.json` for
-every visitor and tangle two kinds of data): each in its own file under
-`_data/`, keyed by slug, checked by `tools/check-foods.py` against the
-foods and the source register.
+The shape it will take, decided before it lands so that it is not merged
+into `foods.yml` (which would weigh down `foods.json` for every visitor
+and tangle two kinds of data): its own file under `_data/`, keyed by
+slug, checked by `tools/check-foods.py` against the foods and the source
+register, as sustainability is.
 
 ```yaml
-# _data/sustainability.yml: a rating per stock and gear, dated, since
-# the Good Fish Guide changes twice a year.
-- slug: cod
-  body: mcs                      # a key in sources.yml
-  as_of: 2026-10
-  ratings:
-    - ring: South West           # optional: a ring's name
-      stock: "Celtic Sea"
-      method: "Hook & line"
-      rating: 2                  # 1 to 5, as the guide scores
-      label: "Best Choice"
-      url: https://…
-  best: "MSC line-caught Icelandic cod"
-  labels: [msc]                  # marks worth asking for
-
 # _data/emissions.yml: per food, not per ring.
 - slug: beef
   kg_co2e_per_kg: 60
   source: owid                   # a key in sources.yml
   scope: "farm to retail, global mean"
 ```
-
-With the ratings structured, a `buy` line keeps only the advice and the
-template writes the rating line; the ring list can show a rating beside
-a coast; the reference page is a table from the data.

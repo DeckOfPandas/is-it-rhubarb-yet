@@ -208,13 +208,14 @@
   // (word_em.yml, --word-em), so this measure, after the fonts are in,
   // normally confirms that size; in a browser without container units
   // it is what fits YES and NEARLY to the right edge. The word is then
-  // made smaller, if it must be, until the date line under it is wholly
-  // on the first screen, 16px clear of its foot.
+  // made smaller, if it must be, until the date line under it, or a
+  // fish's second verdict under that, is wholly on the first screen, 16px
+  // clear of its foot.
   var MIN_VERDICT = 64;
   function fitVerdict(word) {
     if (!word) return;
     var box = word.parentElement;
-    var dateLine = box.parentElement.querySelector(".date-line");
+    var last = box.parentElement.querySelector(".second-word") || box.parentElement.querySelector(".date-line");
     function fit() {
       word.style.fontSize = "";
       var avail = box.clientWidth;
@@ -223,12 +224,12 @@
       var size = parseFloat(getComputedStyle(word).fontSize) * (avail / width);
       size = Math.min(size, avail * 0.9);
       word.style.fontSize = size + "px";
-      if (!dateLine) return;
+      if (!last) return;
       // Fitting the width always wins: MIN_VERDICT only stops the shrink
-      // for the date line, so LITERALLY NO IDEA. still fits a phone.
+      // for what is under it, so LITERALLY NO IDEA. still fits a phone.
       var floor = Math.min(MIN_VERDICT, size);
       for (var i = 0; i < 3; i++) {
-        var over = dateLine.getBoundingClientRect().bottom + window.scrollY - (window.innerHeight - 16);
+        var over = last.getBoundingClientRect().bottom + window.scrollY - (window.innerHeight - 16);
         if (over <= 1 || size <= floor) break;
         var tall = word.getBoundingClientRect().height;
         size = Math.max(floor, size * (1 - over / tall));
@@ -532,6 +533,8 @@
     var wordEm = JSON.parse(article.dataset.wordEm || "{}")[fv.verdict];
     if (wordEm) word.style.setProperty("--word-em", wordEm);
     document.getElementById("date-line").textContent = V.dateLine(fv.whole, YEAR, TODAY);
+    var second = document.getElementById("second-ask");
+    if (second) second.textContent = V.fishQuestion(food, fv.verdict);
     // Each ring's own phrase, for the visitor's day.
     document.querySelectorAll("#ring-list li[data-ring]").forEach(function (li) {
       li.querySelector(".ring-words").textContent = V.phrase(fv.varieties[+li.dataset.ring], YEAR, TODAY);

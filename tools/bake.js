@@ -86,6 +86,14 @@ function main() {
       quote: q ? { text: q.text, by: q.by } : null
     };
   });
+  // A fish's second verdict: its `group` (yes-if, depends, ok, avoid or
+  // none) and its question (`ask`), which turns on the day's verdict. Its
+  // word and lines are read from sustainability.yml itself.
+  const bySlug = Object.fromEntries(foods.map((f) => [f.slug, f]));
+  loadYaml(path.join(DATA, "sustainability.yml")).forEach((s) => {
+    const b = baked.foods[s.slug];
+    b.sustainability = { group: V.fishGroup(s), ask: V.fishQuestion(bySlug[s.slug], b.verdict) };
+  });
   // Each variety's name as a list shows it in brackets, by index, for the
   // calendar and the calendar feed; "" for an unnamed variety.
   foods.forEach((f) => { baked.labels[f.slug] = f.varieties.map(V.varietyLabel); });

@@ -2,7 +2,7 @@
 """Build a proposed foods.yml + sources.yml in Helen's schema from the clean-room data.
 
 Keeps every field of Helen's file (colours, said, aliases, lead, buy, her notes). Replaces each ring's
-weeks and sources with the clean-room line it matches, adds confidence/research/mcs/buy at ring level,
+weeks and sources with the clean-room line it matches, adds confidence/research at ring level,
 and appends clean-room lines Helen doesn't have as new rings marked proposed: true, lead: false.
 Writes out/proposed/foods.yml, out/proposed/sources.yml, out/proposed/CHANGES.md.
 
@@ -29,14 +29,14 @@ REGION_NAME = {v: k for k, v in REGION.items()}
 RANK = {"store": 1, "avail": 2, "in": 3}
 CONF = {"low": 0, "moderate": 1, "medium": 1, "high": 2}
 MEDIUM = {"moderate": "medium"}
-LABEL_SCORE = {"Best Choice": 1.5, "OK": 3.5, "OK - Needs Improvement": 3.5, "Avoid": 5}
 KIND = {"roots": "veg", "alliums": "veg", "brassicas": "veg", "leaves": "veg", "shoots": "veg", "squash": "veg",
         "orchard": "veg", "soft-fruit": "veg", "nuts": "veg", "foraged": "foraging", "fungi": "foraging",
         "herbs": "herbs", "fish": "fish", "meat": "meat"}
 METHODS = {"glasshouse", "outdoor", "cultivated", "wild", "fresh", "market", "farmed"}
 # The keys this script writes, cleared from a base before it rebuilds them, so a key the research
 # drops goes too. Everything else on a food or ring is Helen's. A meat food's buy is the research's
-# where Helen's 10 November file had none.
+# where Helen's 10 November file had none. The research's mcs and buy on a fish are cleared and never
+# written: the Good Fish Guide's ratings have one home on the site, _data/sustainability.yml.
 FOOD_OWNED = ("confidence", "mcs", "mcs_note", "never_candidate", "sustainability")
 RING_OWNED = ("confidence", "research", "mcs", "buy", "no_supply", "unsold")
 HEADER_MARK = "# PROPOSED by the clean-room seasonality research"
@@ -99,9 +99,6 @@ def ring_from_line(line, base=None):
     for flag in ("no_supply", "unsold"):
         if line.get(flag):
             r[flag] = True
-    for k in ("mcs", "buy"):
-        if line.get(k):
-            r[k] = line[k]
     if research(line):
         r["research"] = research(line)
     return r
@@ -251,27 +248,6 @@ def main():
                 and not (r.get("no_supply") or r.get("unsold"))] or [r for r in new_rings if not r.get("proposed")]
         f["confidence"] = MEDIUM.get(c := min((r.get("confidence", "low") for r in lead), key=CONF.get), c)
         stats[f"food_conf_{f['confidence']}"] += 1
-        if f["group"] == "fish":
-            seen, allr, read = set(), [], None
-            for r in new_rings:
-                m = r.get("mcs") or {}
-                read = read or m.get("read")
-                for x in m.get("ratings") or []:
-                    k = (x.get("stock"), x.get("method"))
-                    if k not in seen:
-                        seen.add(k)
-                        allr.append(x)
-            def score(x):
-                return x["rating"] if isinstance(x.get("rating"), int) else LABEL_SCORE.get(x.get("label"))
-            scored = [x for x in allr if score(x) is not None]
-            if scored:
-                f["mcs"] = {"read": read, "best": min(scored, key=score), "worst": max(scored, key=score),
-                            "ratings": allr}
-                stats["fish_with_mcs"] += 1
-            else:
-                f["mcs"] = None
-                f["mcs_note"] = "Not rated by the MCS Good Fish Guide." if not allr else "MCS ratings under review."
-                log[f["name"]].append("no MCS rating")
         f["sources"] = list(dict.fromkeys([k for r in new_rings for k in r.get("sources") or []] + food_only))
         if of.get("never"):
             f["never_candidate"] = True
@@ -350,8 +326,7 @@ def main():
         "#\n# PROPOSED by the clean-room seasonality research, 10 November 2026 (rules: rules.md).\n"
         "# Added keys on a ring: confidence (high/medium/low); research (the line's\n"
         "#   notes: season, discrepancy, drift, year_round, sustainability, unsold,\n"
-        "#   no_supply); mcs (Good Fish Guide ratings by stock and method) and buy\n"
-        "#   (what to ask for) on fish; no_supply (no regular UK supply of this ring);\n"
+        "#   no_supply); no_supply (no regular UK supply of this ring);\n"
         "#   proposed: true on a ring the research added (lead: false until promoted).\n"
         "# A ring kept as Helen had it (no clean-room data) cites the food's sources if it\n"
         "#   had none, and carries the research notes' sources in research.sources (and\n"
@@ -360,9 +335,7 @@ def main():
         "#   leads instead (logged in CHANGES.md).\n"
         "# On a food: confidence (low/medium/high: the weakest of its lead rings, the\n"
         "#   ones that drive the verdict); never_candidate (not grown here; belongs in\n"
-        "#   never.yml); on fish, mcs: {read, best, worst, ratings} summarising every\n"
-        "#   Good Fish Guide rating across the food's rings (best and worst by score,\n"
-        "#   or by label where the MCS shows no number), or mcs: null with mcs_note.\n"
+        "#   never.yml). A fish's Good Fish Guide ratings are in sustainability.yml.\n"
         "# On meat: sustainability: {confidence, impact (Poore & Nemecek via OWID, and UK\n"
         "#   figures where published), frameworks (what Eating Better, Pasture for Life,\n"
         "#   RSPCA Assured and others say), notes (attributed, incl. contested points)};\n"
@@ -386,7 +359,6 @@ def main():
         fh.write(f"- Helen's sources dropped because nothing cites them: {stats['sources_dropped']}\n")
         fh.write(f"- Food-level confidence: {stats['food_conf_high']} high, {stats['food_conf_medium']} medium, "
                  f"{stats['food_conf_low']} low (the weakest of each food's lead rings)\n")
-        fh.write(f"- Fish with a food-level MCS summary: {stats['fish_with_mcs']} (sea trout isn't rated by the MCS)\n")
         fh.write(f"- Meat and game with a sustainability block and a buy line: {stats['meat_sustainability']}\n\n")
         fh.write("Every change in weeks is set out in `comparison.md`, with week strips and both sets of sources.\n\n")
         fh.write("## Structural changes by food\n\n")

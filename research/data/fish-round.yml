@@ -204,6 +204,9 @@
     - helen-ffs-chart
     weeks:
     - - 1
+      - 5
+      - avail
+    - - 13
       - 22
       - avail
     - - 23

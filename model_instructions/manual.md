@@ -10,9 +10,9 @@ when a change argues with one of those, read the decision first.
 "Is it rhubarb yet?" A visitor types a food and gets one word, very
 large, in the food's colour: YES, JUST, YES-ISH, NEARLY, NO or NEVER,
 with a date line in plain words, a quotation and a dial of the food's
-year. Then Now (this week's digest), the calendar (every food, week by
-week) and the wheel (where each season begins). 173 foods and 31
-never-foods, every one with named sources. Live at
+year. A fish's page also answers "Should it be?", from the Good Fish Guide. Then Now (this week's digest), the calendar (every food, week by
+week) and the wheel (where each season begins). Every food and
+never-food has named sources. Live at
 https://deckofpandas.github.io/is-it-rhubarb-yet/.
 
 ## How it is built
@@ -22,7 +22,9 @@ https://deckofpandas.github.io/is-it-rhubarb-yet/.
   gems beyond the Gemfile, no raster image in the repository.
 - **One verdict function.** `assets/verdict.js` holds every rule: the
   week grid, the verdict for a ring and for the whole food, the phrase
-  under it, the ring order, the weekly digest and the quotation pick.
+  under it, the ring order, the weekly digest, the quotation pick, and
+  a fish's sustainability group and the question its second verdict
+  answers.
   Every page loads it, and `tools/bake.js` requires it under Node to
   write `_data/baked.json` (gitignored) with today's verdicts, which the
   Liquid templates read. So the baked HTML is right for link previews,
@@ -54,11 +56,11 @@ node --test tests/verdict/verdict.test.js           # the verdict rules
 node --test tests/site/search.test.js               # the search ranking, over the data
 node --test tests/site/magnifier.test.js            # the calendar's magnifier maths
 node --test tests/cards/cards.test.js               # card and icon sizes, after a build
-node --test tests/build/endpoints.test.js           # search.json, foods.json, the per-food JSON and the feeds, after a build
+node --test tests/build/endpoints.test.js           # search.json, foods.json, the per-food JSON, the fish pages and the feeds, after a build
 node --test tests/build/charts.test.js              # the charts draw with no console error, after a build (Playwright)
 node --test tests/build/shots.test.js               # the pages still look as tests/build/shot-hashes.json says (Playwright)
 node tools/dev/shot-hash.js --write                 # after a change meant to move things: rewrite that baseline
-python3 -m pytest                                   # the dev-container kit, not the site
+python3 -m pytest                                   # the dev-container kit, and the data checker's own rules (tests/data/)
 ```
 
 `bundle exec jekyll build` alone leaves the verdicts empty: bake first.
@@ -92,11 +94,12 @@ footer is the last line of defence.
 | What | Where |
 |---|---|
 | The seasons, one entry per food (the schema is its header comment) | `_data/foods.yml` |
+| The Good Fish Guide's ratings, one entry per fish | `_data/sustainability.yml` |
 | Families and kinds; never-foods; quotations; the source register | `_data/groups.yml`, `never.yml`, `quotes.yml`, `sources.yml` |
 | One stub per food (the page, its calendar feed) and per never-food | `_foods/`, `_remind/`, `_never/` |
 | Home, Now, the calendar, the wheel, About, Source data, the 404 | `index.html`, `now/`, `calendar/`, `wheel/`, `about.html`, `sources/`, `404.html` |
 | A food page, a never-food page, the chrome | `_layouts/food.html`, `never.html`, `default.html` |
-| Rows, groups, bands, the charts, the time controls | `_includes/` |
+| Rows, groups, bands, a fish's second verdict, the charts, the time controls | `_includes/` |
 | Endpoints: the data, the search index, the baked day, the feeds | `foods.json`, `search.json`, `built.json`, `season-starts.ics`, `/remind/<slug>.ics` |
 | A renamed food's old address | `grey-squirrel/`, `button-mushrooms/`, `cobnuts/` (a page that forwards) |
 | Provenance scripts, never rerun | `tools/make-foods.py`, `tools/merge-bundle.py` |

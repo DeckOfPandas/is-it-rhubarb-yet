@@ -1,6 +1,6 @@
 # Seasonality dataset: build report
 
-Generated 2026-11-11 by `build/merge.py`. Rules: `rules.md`.
+Generated 2027-01-02 by `build/merge.py`. Rules: `rules.md`.
 
 178 foods, 323 lines, 701 cited sources (published 406 from 2021, 108 2016-20, 106 before 2016, 81 undated).
 

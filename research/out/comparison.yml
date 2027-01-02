@@ -107,12 +107,12 @@ rows:
   ours: SW
   band: large
   in_mis: 43
-  fresh_mis: 17
+  fresh_mis: 24
   any_mis: 43
   helen: in October–May
   mine: in June–November; avail December–May
   hstrip: IIIIIIIIIIIIIIIIIIIIII·················IIIIIIIIIIIII
-  ostrip: aaaaaaaaaaaaaaaaaaaaaaIIIIIIIIIIIIIIIIIIIIIIIIIIaaaa
+  ostrip: aaaaa·······aaaaaaaaaaIIIIIIIIIIIIIIIIIIIIIIIIIIaaaa
   helen_sources: Flying Fish Seafoods
   helen_general: false
   our_conf: moderate
@@ -121,7 +121,7 @@ rows:
   note: ffs-seasonality marks no best-quality months for it (meaning consistent quality all year) (line-caught wild bass), against cgsg-bass's Jun-Nov; CGSG kept. seafish-seafood-guide (2009, background
     only) gives a wild season of Aug-Mar, which predates the closure. cgsg-bass quotes a 2-fish recreational bag limit; current guidance is 3 per day (gov-bass-guidance-2026). The best-to-eat source marks
     17 w
-  cat: ours-longer
+  cat: shifted
 - food: Lemon sole
   ring: South West
   ours: SW

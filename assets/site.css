@@ -69,7 +69,8 @@
   /* The type scale. Every font size on the site is one of these.
      Atkinson: caps (12px, 700, capitals, +0.07em), small (14px), body
      (17px), lead (23px). Anton: label (20px, section labels), title (page
-     titles and a food page's question), display (the hero, and the
+     titles and a food page's question), second (a fish's second verdict,
+     DEPENDS WHERE. on one line at 320px), display (the hero, and the
      verdict before site.js fits it to its line). */
   --fs-caps: 0.75rem;
   --fs-small: 0.875rem;
@@ -77,6 +78,7 @@
   --fs-lead: 1.4375rem;
   --fs-label: 1.25rem;
   --fs-title: clamp(2rem, 6vw, 3.25rem);
+  --fs-second: clamp(2.875rem, 14.3vw, 3.5rem);
   --fs-display: clamp(2.6rem, 11vw, 6.5rem);
   --track-caps: 0.07em;
   /* The spacing scale. Every margin and gap is one of these: 8, 16, 24,
@@ -391,6 +393,16 @@ main:has(#kind-meat:checked) .ordered > .by-meat { display: block; }
 .ring-lead { color: var(--muted); font-size: var(--fs-small); margin: var(--sp-1) 0 0; }
 .ring-lead { margin-top: var(--sp-2); }
 .ring-lead + .ring-list { margin-top: var(--sp-1); }
+/* A fish's ring list: each coast's ratings at the right, on the dial's
+   own edge, a symbol over its words, one under another. The block
+   otherwise shrinks to its words, and a short phrase would shrink the
+   dial with it. */
+.breakdown:has(.has-ratings) { width: min(22rem, 100%); }
+.has-ratings .ring-row { width: 100%; align-items: center; }
+.has-ratings .ring-text { flex: 1; }
+.ring-ratings { flex: none; width: 5.25rem; display: flex; flex-direction: column; gap: var(--sp-1); }
+.ring-rating { display: flex; flex-direction: column; align-items: center; font-size: var(--fs-small); line-height: 1.2; }
+.ring-rating .fish-mark { width: 3rem; margin-bottom: 0.15em; }
 /* A lit ring and its row: the rest fade to a quarter, as on the charts. */
 .breakdown.is-lit .ring:not(.is-hot), .breakdown.is-lit .ring-list li:not(.is-hot) { opacity: 0.25; }
 .breakdown .ring, .ring-list li { transition: opacity 0.15s; }
@@ -590,6 +602,22 @@ article.never { --food: var(--never); }
 .food-body > * { margin: 0; max-width: 65ch; }
 .breakdown .wheel { width: min(22rem, 100%); margin: 0; }
 .date-line { text-wrap: pretty; }
+/* A fish's second verdict, under the date line and closer to it than a
+   block is, since the two answer together. Its word is ink, never the
+   food's colour: two answers in one colour read as one, and AVOID in a
+   fish's own green looks like good news. */
+.second { margin-top: calc(var(--sp-3) - var(--sp-4)); }
+.second-ask { font: 400 var(--fs-label)/1.15 var(--display); letter-spacing: var(--track-small); text-transform: uppercase; color: var(--muted); margin: 0; }
+.second-word { font: 400 var(--fs-second)/1.1 var(--display); letter-spacing: var(--track-large); text-transform: uppercase; white-space: nowrap; }
+.second-lines { list-style: none; margin: var(--sp-1) 0 0; padding: 0; }
+.second-lines li { display: flex; align-items: flex-start; gap: var(--sp-2); }
+.second-lines li + li { margin-top: var(--sp-1); }
+.second-lines span { text-wrap: pretty; }
+.second-credit { font-size: var(--fs-small); margin: var(--sp-1) 0 0; }
+/* The fish symbols say a rating by shape alone, never by colour. The
+   outline, for a fish the guide does not rate, is muted. */
+.fish-mark { display: block; flex: none; width: 3.5rem; height: auto; }
+.fish-none { color: var(--muted); }
 /* A quotation and every note stand behind a bar in the food's colour. */
 .quote { margin: 0; max-width: 34rem; padding-left: var(--sp-2); border-left: 3px solid var(--food); font: italic 400 var(--fs-lead)/1.3 var(--quote); }
 .quote p { margin: 0; max-width: none; }

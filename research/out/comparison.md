@@ -8,9 +8,9 @@ You have 267 rings. Each one is matched to my line of the same name, or to the l
 |---|---|
 | Agree | 81 |
 | Same supply, different peak | 58 |
-| Mine is longer | 69 |
+| Mine is longer | 68 |
 | Mine is shorter | 26 |
-| Shifted (the seasons overlap but start or end at different times) | 25 |
+| Shifted (the seasons overlap but start or end at different times) | 26 |
 | I found no data; yours stands | 4 |
 | NEVER on one side only | 3 |
 | NEVER on both sides | 1 |
@@ -66,7 +66,7 @@ Mine     ···································�
 - **Yours:** in April–September; avail March and October. Sources: New Covent Garden Market.
 - **Mine (low):** NEVER / unsold / no supply. Sources: Produced in Kent (secondary), Royal Horticultural Society (secondary), Hortnews (The Commercial Greenhouse Grower) (trade).
 
-## 2. Mine is longer (69)
+## 2. Mine is longer (68)
 
 My line is on sale in every week yours is, and in more weeks besides.
 
@@ -107,19 +107,6 @@ Mine     IIIIaaaaaaaaaaaaaIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
 - **Yours:** in January–April; avail September–October. Sources: Flying Fish Seafoods.
 - **Mine (moderate):** in May–January; avail February–April. Sources: Cornwall Good Seafood Guide (primary), Flying Fish Seafoods (secondary), Marine Conservation Society (primary), UK Government (GOV.UK assets) (primary).
 - **My discrepancy note:** Flying Fish Seafoods marks November-February as best quality (flyingfish-seasonality), leaving out May-October, which cgsg-cuttlefish ticks; the primary regional guide is used.
-
-#### Sea bass, South West
-
-```
-         J   F   M    A   M   J    J   A   S    O   N   D    
-Yours    IIIIIIIIIIIIIIIIIIIIII·················IIIIIIIIIIIII
-Mine     aaaaaaaaaaaaaaaaaaaaaaIIIIIIIIIIIIIIIIIIIIIIIIIIaaaa
-```
-*Key: I = in season · a = avail · s = store · · = none*
-
-- **Yours:** in October–May. Sources: Flying Fish Seafoods.
-- **Mine (moderate):** in June–November; avail December–May. Sources: Cornwall Good Seafood Guide (Cornwall Wildlife Trust) (primary), GOV.UK (Defra / Marine Management Organisation) (primary), Flying Fish Seafoods (secondary), Marine Conservation Society, Good Fish Guide (primary).
-- **My discrepancy note:** ffs-seasonality marks no best-quality months for it (meaning consistent quality all year) (line-caught wild bass), against cgsg-bass's Jun-Nov; CGSG kept. seafish-seafood-guide (2009, background only) gives a wild season of Aug-Mar, which predates the closure. cgsg-bass quotes a 2-fish recreational bag limit; current guidance is 3 per day (gov-bass-guidance-2026). The best-to-eat source marks 17 w
 
 #### Lemon sole, South West
 
@@ -1280,7 +1267,7 @@ Mine     ···························IIIIIIIIIIIIIIII�
 - **Yours:** in July–November. Sources: New Covent Garden Market.
 - **Mine (low):** in July–October. Sources: The Staff Canteen (trade), The Staff Canteen (secondary).
 
-## 4. Shifted (25)
+## 4. Shifted (26)
 
 The seasons overlap, but they start or end at different times.
 
@@ -1295,6 +1282,19 @@ Mine     ················aIIIIIIIIIIIIIaaa···········
 
 - **Yours:** in June–September; avail May. Sources: New Covent Garden Market.
 - **Mine (high):** in May–July; avail April and August. Sources: Defra (UK GI scheme) (primary), Scottish Government (primary), AHDB Horticulture (primary).
+
+#### Sea bass, South West
+
+```
+         J   F   M    A   M   J    J   A   S    O   N   D    
+Yours    IIIIIIIIIIIIIIIIIIIIII·················IIIIIIIIIIIII
+Mine     aaaaa·······aaaaaaaaaaIIIIIIIIIIIIIIIIIIIIIIIIIIaaaa
+```
+*Key: I = in season · a = avail · s = store · · = none*
+
+- **Yours:** in October–May. Sources: Flying Fish Seafoods.
+- **Mine (moderate):** in June–November; avail December–May. Sources: Cornwall Good Seafood Guide (Cornwall Wildlife Trust) (primary), GOV.UK (Defra / Marine Management Organisation) (primary), Flying Fish Seafoods (secondary), Marine Conservation Society, Good Fish Guide (primary).
+- **My discrepancy note:** ffs-seasonality marks no best-quality months for it (meaning consistent quality all year) (line-caught wild bass), against cgsg-bass's Jun-Nov; CGSG kept. seafish-seafood-guide (2009, background only) gives a wild season of Aug-Mar, which predates the closure. cgsg-bass quotes a 2-fish recreational bag limit; current guidance is 3 per day (gov-bass-guidance-2026). The best-to-eat source marks 17 w
 
 #### Cockles, (whole)
 

@@ -1,0 +1,987 @@
+# Fish sustainability: the Marine Conservation Society's Good Fish Guide,
+# restated per fish. One entry for every food in the group `fish`.
+#
+# slug      a food in foods.yml
+# body      a key in sources.yml
+# as_of     the guide's edition, shown in the credit line
+# checked   the day the ratings were last read from the guide
+# pages     the guide's own page or pages for it; the first is the credit's link
+# word      the second verdict, without its full stop
+# lines     what follows a fish symbol, in order. state: best, ok, avoid, none.
+#           Printed as <b>strong</b> text. with a space between unless text
+#           starts with a comma. No full stop here: the template adds it.
+# ratings   one per entry in the guide: 1 and 2 are Best Choice, 3 and 4 OK,
+#           5 Avoid. `label` where the guide shows no number. `uk: false` is a
+#           source outside the UK: it may have a line, but never counts towards
+#           the group, the sea or the dots.
+# coasts    for a food of two rings or more: ring name to the states shown
+#           beside it. An empty list shows no fish.
+
+- slug: mackerel
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/mackerel/"
+  word: "Avoid"
+  lines:
+    - { state: avoid, strong: "Avoid", text: "every mackerel, wherever and however it’s caught" }
+  ratings:
+    - { rating: 5, stock: "Northeast Atlantic and adjacent waters", method: "pelagic trawl or purse seine, all areas" }
+    - { rating: 5, stock: "Northeast Atlantic and adjacent waters", method: "hook and line (handline), South West UK" }
+    - { rating: 5, stock: "Northeast Atlantic and adjacent waters", method: "gill or fixed net, Cornwall IFCA district (0-6 nm)" }
+    - { rating: 5, stock: "Northeast Atlantic and adjacent waters", method: "purse seine or ring net, Cornwall IFCA district (0-6 nm)" }
+  coasts:
+    "North East": [avoid]
+    "South East": [avoid]
+    "South West": [avoid]
+
+- slug: sea-bass
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/seabass/"
+  word: "Depends where"
+  lines:
+    - { state: best, strong: "Best Choice", text: "from most UK waters, if it’s caught by handline, otter trawl or seine" }
+    - { state: ok, strong: "OK", text: "if it’s gill-netted" }
+    - { state: avoid, strong: "Avoid", text: "from the west of Scotland" }
+  ratings:
+    - { rating: 1, stock: "North Sea, Irish Sea, Channel, Bristol Channel, Celtic Sea", method: "handline" }
+    - { rating: 2, stock: "North Sea, Irish Sea, Channel, Bristol Channel, Celtic Sea", method: "otter trawl" }
+    - { rating: 2, stock: "North Sea, Irish Sea, Channel, Bristol Channel, Celtic Sea", method: "demersal seine" }
+    - { rating: 3, stock: "North Sea, Irish Sea, Channel, Bristol Channel, Celtic Sea", method: "gill or fixed net" }
+    - { rating: 5, stock: "West of Scotland", method: "any" }
+  coasts:
+    "South East": [best, ok]
+    "South West": [best, ok]
+
+- slug: sardines
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/sardine/"
+  word: "Yes if"
+  lines:
+    - { state: best, strong: "Cornish", text: "and MSC-certified" }
+    - { state: ok, strong: "OK", text: "otherwise" }
+  ratings:
+    - { rating: 2, stock: "Southern Celtic Seas and English Channel, Cornish MSC-certified fleets", method: "purse seine or ring net" }
+    - { rating: 3, stock: "Southern Celtic Seas and English Channel", method: "pelagic trawl, purse seine" }
+  coasts:
+    "South East": [ok]
+    "South West": [best, ok]
+    "Cornish fishery (MSC)": [best]
+
+- slug: herring
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages:
+    - "https://www.mcsuk.org/goodfishguide/species/herring/"
+  word: "Depends where"
+  lines:
+    - { state: best, strong: "Best Choice", text: "from the North Sea, if it’s drift-netted or MSC-certified" }
+    - { state: avoid, strong: "Avoid", text: "from Cornwall or the Celtic Sea" }
+  ratings:
+    - { rating: 2, stock: "North Sea Autumn Spawners: North Sea, Skagerrak and Kattegat, English Channel (East)", method: "drift net, North Sea and eastern English Channel" }
+    - { rating: 2, stock: "North Sea Autumn Spawners: North Sea, Skagerrak and Kattegat, English Channel (East)", method: "pelagic trawl, MSC-certified fleets" }
+    - { rating: 3, stock: "North Sea Autumn Spawners: North Sea, Skagerrak and Kattegat, English Channel (East)", method: "pelagic trawl, North Sea and eastern English Channel" }
+    - { rating: 3, stock: "North Sea Autumn Spawners: North Sea, Skagerrak and Kattegat, English Channel (East)", method: "purse seine or ring net, North Sea and eastern English Channel" }
+    - { rating: 5, stock: "Irish Sea (South), Celtic Sea and southwest of Ireland", method: "purse seine or ring net, Cornwall" }
+    - { rating: 5, stock: "Irish Sea (South), Celtic Sea and southwest of Ireland", method: "drift net, Cornwall" }
+    - { rating: 5, stock: "Irish Sea (South), Celtic Sea and southwest of Ireland", method: "hook and line (handline), Cornwall" }
+    - { rating: 5, stock: "Irish Sea (South), Celtic Sea and southwest of Ireland", method: "pelagic trawl, all areas" }
+    - { rating: 4, stock: "Irish Sea (North)", method: "pelagic trawl" }
+  coasts:
+    "North East": [best, ok]
+    "South West": [avoid]
+
+- slug: sprats
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages:
+    - "https://www.mcsuk.org/goodfishguide/species/sprat/"
+  word: "OK at best"
+  lines:
+    - { state: ok, strong: "OK", text: "from anywhere. The Channel rates highest" }
+  ratings:
+    - { rating: 3, stock: "English Channel", method: "pelagic trawl" }
+    - { rating: 4, stock: "North Sea, Skagerrak and Kattegat", method: "pelagic trawl" }
+    - { rating: 4, stock: "West of Scotland, Celtic Seas (South)", method: "pelagic trawl" }
+
+- slug: cod
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/atlantic-cod/"
+  word: "Avoid from UK"
+  lines:
+    - { state: avoid, strong: "Avoid", text: "every cod from UK waters" }
+    - { state: best, strong: "Best Choice", text: "if it’s Icelandic, line- or net-caught and MSC-certified" }
+  ratings:
+    - { rating: 5, stock: "Rockall", method: "otter trawl" }
+    - { rating: 5, stock: "Northern Shelf, Viking", method: "otter trawl" }
+    - { rating: 5, stock: "Northern Shelf, Southern", method: "otter trawl" }
+    - { rating: 5, stock: "Northern Shelf, Northwestern", method: "otter trawl" }
+    - { rating: 5, stock: "Irish Sea", method: "otter trawl" }
+    - { rating: 5, stock: "Celtic Seas (south), English Channel (west)", method: "all methods" }
+    - { rating: 2, stock: "Iceland, MSC-certified", method: "gill or fixed net", uk: false }
+    - { rating: 2, stock: "Iceland, MSC-certified", method: "longline", uk: false }
+  coasts:
+    "North East": [avoid]
+    "South East": [avoid]
+    "South West": [avoid]
+
+- slug: haddock
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/haddock/"
+  word: "Depends where"
+  lines:
+    - { state: best, strong: "Best Choice", text: "from the North Sea or the west of Scotland" }
+    - { state: avoid, strong: "Avoid", text: "from the Celtic Sea or the western Channel" }
+  ratings:
+    - { rating: 1, stock: "North Sea, West of Scotland, Skagerrak, MSC-certified", method: "demersal seine" }
+    - { rating: 2, stock: "North Sea, West of Scotland, Skagerrak", method: "demersal seine" }
+    - { rating: 2, stock: "North Sea, West of Scotland, Skagerrak, MSC-certified", method: "otter trawl" }
+    - { rating: 2, stock: "North Sea, West of Scotland, Skagerrak", method: "otter trawl" }
+    - { rating: 2, stock: "North Sea, West of Scotland, Skagerrak", method: "longline" }
+    - { rating: 3, stock: "Rockall", method: "otter trawl" }
+    - { rating: 3, stock: "Irish Sea", method: "otter trawl" }
+    - { rating: 5, stock: "Celtic Seas (south), English Channel (west)", method: "otter trawl" }
+    - { rating: 5, stock: "Celtic Seas (south), English Channel (west), Cornwall", method: "gill or fixed net" }
+    - { rating: 5, stock: "Celtic Seas (south), English Channel (west)", method: "beam trawl" }
+  coasts:
+    "North East": [best]
+    "South East": [best]
+    "South West": [avoid]
+
+- slug: hake
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/european-hake/"
+  word: "Yes if"
+  lines:
+    - { state: best, strong: "Cornish", text: ", net-caught and MSC-certified" }
+    - { state: ok, strong: "OK", text: "otherwise" }
+  ratings:
+    - { rating: 2, stock: "Northern stock, Cornish MSC-certified fleets", method: "gill or fixed net" }
+    - { rating: 3, stock: "Northern stock, Cornwall", method: "otter trawl" }
+    - { rating: 3, stock: "Northern stock, North Sea and Celtic Seas", method: "otter trawl" }
+    - { rating: 3, stock: "Northern stock, North Sea and Celtic Seas", method: "longline" }
+    - { rating: 3, stock: "Northern stock, North Sea and Celtic Seas", method: "gill or fixed net" }
+  coasts:
+    "North East": [ok]
+    "South East": [ok]
+    "South West": [best, ok]
+
+- slug: plaice
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages:
+    - "https://www.mcsuk.org/goodfishguide/species/plaice/"
+  word: "Depends where"
+  lines:
+    - { state: best, strong: "Best Choice", text: "from the North Sea" }
+    - { state: ok, strong: "OK", text: "from the western Channel" }
+    - { state: avoid, strong: "Avoid", text: "from the eastern Channel, the Celtic Sea or the Bristol Channel" }
+  ratings:
+    - { rating: 2, stock: "North Sea, Skagerrak", method: "Bottom trawl (otter)" }
+    - { rating: 2, stock: "North Sea, Skagerrak", method: "Bottom trawl (beam)" }
+    - { rating: 5, stock: "English Channel (East)", method: "Bottom trawl (otter)" }
+    - { rating: 5, stock: "English Channel (East)", method: "Bottom trawl (beam)" }
+    - { rating: 3, stock: "English Channel (West)", method: "Bottom trawl (otter)" }
+    - { rating: 4, stock: "English Channel (West)", method: "Bottom trawl (beam)" }
+    - { rating: 4, stock: "English Channel (West)", method: "Net (gill or fixed)" }
+    - { rating: 5, stock: "Celtic Sea, Bristol Channel (Cornwall)", method: "Net (gill or fixed)" }
+    - { rating: 5, stock: "Celtic Sea, Bristol Channel", method: "Bottom trawl (otter)" }
+    - { rating: 5, stock: "Celtic Sea, Bristol Channel", method: "Bottom trawl (beam)" }
+    - { rating: 4, stock: "Irish Sea", method: "Bottom trawl (beam)" }
+    - { rating: 4, stock: "Irish Sea", method: "Bottom trawl (otter)" }
+  coasts:
+    "North East": [best]
+    "South East": [best, avoid]
+    "South West": [ok, avoid]
+
+- slug: dover-sole
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages:
+    - "https://www.mcsuk.org/goodfishguide/species/dover-sole/"
+  word: "Depends where"
+  lines:
+    - { state: best, strong: "Best Choice", text: "from the western Channel, if it’s otter-trawled" }
+    - { state: ok, strong: "OK", text: "from the North Sea, the Celtic Sea or the Irish Sea" }
+    - { state: avoid, strong: "Avoid", text: "from the eastern Channel" }
+  ratings:
+    - { rating: 2, stock: "English Channel (West)", method: "Bottom trawl (otter)" }
+    - { rating: 3, stock: "English Channel (West)", method: "Bottom trawl (beam)" }
+    - { rating: 3, stock: "English Channel (West)", method: "Net (gill or fixed)" }
+    - { rating: 3, stock: "Celtic Sea, Bristol Channel", method: "Bottom trawl (otter)" }
+    - { rating: 4, stock: "Celtic Sea, Bristol Channel", method: "Bottom trawl (beam)" }
+    - { rating: 3, stock: "North Sea", method: "Bottom trawl (beam)" }
+    - { rating: 4, stock: "Irish Sea", method: "Bottom trawl (beam)" }
+    - { rating: 4, stock: "Irish Sea", method: "Bottom trawl (otter)" }
+    - { rating: 5, stock: "English Channel (East)", method: "Bottom trawl (beam)" }
+    - { rating: 5, stock: "English Channel (East)", method: "Net (gill or fixed)" }
+    - { rating: 5, stock: "English Channel (East)", method: "Bottom trawl (otter)" }
+  coasts:
+    "North East": [ok]
+    "South East": [ok, avoid]
+    "South West": [best, ok]
+
+- slug: pollock
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/pollack/"
+  word: "OK at best"
+  lines:
+    - { state: ok, strong: "OK", text: "from anywhere. Handline-caught rates highest" }
+  ratings:
+    - { rating: 3, stock: "English Channel, Celtic Seas", method: "handline" }
+    - { rating: 4, stock: "English Channel, Celtic Seas", method: "otter trawl" }
+    - { rating: 4, stock: "English Channel, Celtic Seas", method: "gill or fixed net" }
+    - { rating: 4, stock: "North Sea", method: "otter trawl" }
+    - { rating: 4, stock: "North Sea", method: "gill or fixed net" }
+  coasts:
+    "North East": [ok]
+    "South West": [ok]
+
+- slug: whiting
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/whiting/"
+  word: "Depends where"
+  lines:
+    - { state: best, strong: "Best Choice", text: "from the North Sea, if it’s MSC-certified" }
+    - { state: avoid, strong: "Avoid", text: "from the Celtic Sea, the western Channel or the Irish Sea" }
+  ratings:
+    - { rating: 2, stock: "North Sea, English Channel (east), MSC-certified", method: "otter trawl" }
+    - { rating: 3, stock: "North Sea, English Channel (east)", method: "otter trawl" }
+    - { rating: 3, stock: "West of Scotland", method: "otter trawl" }
+    - { rating: 5, stock: "Celtic Seas (south), English Channel (west)", method: "otter trawl" }
+    - { rating: 5, stock: "Celtic Seas (south), English Channel (west)", method: "demersal seine" }
+    - { rating: 5, stock: "Celtic Seas (south), English Channel (west), Cornwall", method: "beam trawl" }
+    - { rating: 5, stock: "Irish Sea", method: "otter trawl" }
+    - { rating: 5, stock: "Rockall", method: "otter trawl" }
+  coasts:
+    "North East": [best, ok]
+    "South West": [avoid]
+
+- slug: monkfish
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/white-monkfish/"
+    - "https://www.mcsuk.org/goodfishguide/species/black-bellied-monkfish/"
+  word: "Yes if"
+  lines:
+    - { state: best, strong: "otter-trawled", text: ", or netted in the North Sea or the west of Scotland" }
+    - { state: ok, strong: "OK", text: "otherwise" }
+  ratings:
+    - { rating: 2, stock: "North Sea, Rockall, West of Scotland", method: "gill or fixed net" }
+    - { rating: 2, stock: "North Sea, Rockall, West of Scotland", method: "otter trawl" }
+    - { rating: 2, stock: "Celtic Seas (south)", method: "otter trawl" }
+    - { rating: 3, stock: "Celtic Seas (south)", method: "beam trawl" }
+    - { rating: 3, stock: "Celtic Seas (south)", method: "gill or fixed net" }
+    - { rating: 3, stock: "Celtic Seas (south), Cornwall", method: "gill or fixed net" }
+  coasts:
+    "North East": [best]
+    "South East": [best, ok]
+    "South West": [best, ok]
+
+- slug: lemon-sole
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages:
+    - "https://www.mcsuk.org/goodfishguide/species/lemon-sole/"
+  word: "OK at best"
+  lines:
+    - { state: ok, strong: "OK", text: "if it’s otter-trawled" }
+    - { state: avoid, strong: "Avoid", text: "if it’s beam-trawled" }
+  ratings:
+    - { rating: 4, stock: "North Sea, Skagerrak and Kattegat, English Channel (East)", method: "Bottom trawl (otter)" }
+    - { rating: 5, stock: "North Sea, Skagerrak and Kattegat, English Channel (East)", method: "Bottom trawl (beam)" }
+    - { rating: 4, stock: "Cornwall", method: "Bottom trawl (otter)" }
+    - { rating: 5, stock: "Cornwall", method: "Bottom trawl (beam)" }
+  coasts:
+    "North East": [ok, avoid]
+    "South East": [ok, avoid]
+    "South West": [ok, avoid]
+
+- slug: gurnard
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages:
+    - "https://www.mcsuk.org/goodfishguide/species/red-gurnard/"
+    - "https://www.mcsuk.org/goodfishguide/species/grey-gurnard/"
+    - "https://www.mcsuk.org/goodfishguide/species/yellow-gurnard/"
+  word: "OK at best"
+  lines:
+    - { state: ok, strong: "OK", text: "if it’s red or grey gurnard. Otter-trawled red rates highest" }
+    - { state: avoid, strong: "Avoid", text: "tub gurnard" }
+  ratings:
+    - { rating: 3, stock: "Red gurnard: Northeast Atlantic", method: "bottom trawl (otter), all areas" }
+    - { rating: 4, stock: "Red gurnard: Northeast Atlantic", method: "gill or fixed net, Cornwall" }
+    - { rating: 4, stock: "Red gurnard: Northeast Atlantic", method: "bottom trawl (beam), Cornwall" }
+    - { rating: 4, stock: "Grey gurnard: Celtic Sea and West of Scotland", method: "Bottom trawl (otter)" }
+    - { rating: 4, stock: "Grey gurnard: North Sea, Eastern English Channel", method: "Bottom trawl (otter)" }
+    - { rating: 5, stock: "Tub gurnard: Northeast Atlantic", method: "Bottom trawl (otter)" }
+    - { rating: 5, stock: "Tub gurnard: Northeast Atlantic", method: "Net (gill or fixed)" }
+  coasts:
+    "North East": [ok, avoid]
+    "South East": [ok, avoid]
+    "South West": [ok, avoid]
+
+- slug: brill
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/brill/"
+  word: "Yes if"
+  lines:
+    - { state: best, strong: "otter-trawled", text: "in the North Sea or the Channel" }
+    - { state: ok, strong: "OK", text: "otherwise" }
+  ratings:
+    - { rating: 2, stock: "North Sea, English Channel", method: "otter trawl" }
+    - { rating: 2, stock: "English Channel, Cornwall inshore", method: "otter trawl" }
+    - { rating: 3, stock: "Celtic Sea and Bristol Channel, Cornwall", method: "otter trawl" }
+    - { rating: 3, stock: "North Sea, English Channel", method: "beam trawl" }
+    - { rating: 3, stock: "North Sea, English Channel", method: "gill or fixed net" }
+    - { rating: 3, stock: "English Channel, Cornwall inshore", method: "beam trawl" }
+    - { rating: 3, stock: "English Channel, Cornwall inshore", method: "gill or fixed net" }
+    - { rating: 4, stock: "Celtic Sea and Bristol Channel, Cornwall", method: "beam trawl" }
+    - { rating: 4, stock: "Celtic Sea and Bristol Channel, Cornwall", method: "gill or fixed net" }
+  coasts:
+    "North East": [best, ok]
+    "South East": [best, ok]
+    "South West": [best, ok]
+
+- slug: cuttlefish
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/common-cuttlefish/"
+  word: "OK at best"
+  lines:
+    - { state: ok, strong: "OK", text: "if it’s pot-caught" }
+    - { state: avoid, strong: "Avoid", text: "if it’s trawled" }
+  ratings:
+    - { rating: 4, stock: "English Channel and Celtic Seas (inshore, 0-6nm)", method: "Pot, trap or creel" }
+    - { rating: 5, stock: "English Channel and Celtic Seas (offshore, beyond 6nm, including France)", method: "Bottom trawl (otter)" }
+    - { rating: 5, stock: "English Channel and Celtic Seas (offshore, beyond 6nm, including France)", method: "Bottom trawl (beam)" }
+    - { rating: 5, stock: "English Channel and Celtic Seas (Cornwall IFCA District, 0-6nm)", method: "Bottom trawl (otter)" }
+  coasts:
+    "South East": [ok, avoid]
+    "South West": [ok, avoid]
+
+- slug: wild-salmon
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/atlantic-salmon/"
+  word: "Avoid"
+  lines:
+    - { state: avoid, strong: "Avoid", text: "every wild Atlantic salmon" }
+  ratings:
+    - { rating: 5, stock: "Rivers not achieving conservation limits", method: "net" }
+    - { rating: 5, stock: "England and Wales, at-risk rivers", method: "net" }
+    - { rating: 5, stock: "Scotland, grade 2 and 3 rivers", method: "net" }
+
+- slug: sea-trout
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: []
+  word: "Not rated"
+  lines:
+    - { state: none, text: "The guide doesn’t cover sea trout" }
+  ratings: []
+
+- slug: squid
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages:
+    - "https://www.mcsuk.org/goodfishguide/species/european-squid/"
+    - "https://www.mcsuk.org/goodfishguide/species/veined-squid/"
+  word: "OK at best"
+  lines:
+    - { state: ok, strong: "OK", text: "if it’s Cornish and jig-caught" }
+    - { state: avoid, strong: "Avoid", text: "nearly all trawled squid" }
+  ratings:
+    - { rating: 4, stock: "European squid: Celtic Seas (Cornwall)", method: "Hook & line (jig)" }
+    - { rating: 4, stock: "European squid: Celtic Seas (all areas except Cornwall)", method: "Bottom trawl (otter)" }
+    - { rating: 5, stock: "European squid: Celtic Seas (Cornwall)", method: "Bottom trawl (otter)" }
+    - { rating: 5, stock: "European squid: English Channel", method: "Bottom trawl (otter)" }
+    - { rating: 5, stock: "European squid: North Sea", method: "Bottom trawl (otter)" }
+    - { rating: 5, stock: "Veined squid: Celtic Seas (all areas except Cornwall)", method: "Bottom trawl (otter)" }
+    - { rating: 5, stock: "Veined squid: English Channel", method: "Bottom trawl (otter)" }
+    - { rating: 5, stock: "Veined squid: North Sea", method: "Bottom trawl (otter)" }
+  coasts:
+    "North East": [avoid]
+    "South East": [avoid]
+    "South West": [ok, avoid]
+
+- slug: brown-crab
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/brown-crab/"
+  word: "Depends where"
+  lines:
+    - { state: best, strong: "Best Choice", text: "from Shetland" }
+    - { state: ok, strong: "OK", text: "from nearly everywhere else, if it’s pot-caught" }
+    - { state: avoid, strong: "Avoid", text: "from the west of Scotland, or netted off Cornwall" }
+  ratings:
+    - { rating: 2, stock: "Shetland, MSC-certified", method: "pot" }
+    - { rating: 3, stock: "Wales, Irish Sea", method: "pot" }
+    - { rating: 3, stock: "England, Irish Sea offshore", method: "pot" }
+    - { rating: 3, stock: "North Western IFCA", method: "pot" }
+    - { rating: 3, stock: "Sussex IFCA", method: "pot" }
+    - { rating: 4, stock: "Kent and Essex IFCA, North Sea", method: "pot" }
+    - { rating: 4, stock: "Wales, Celtic Sea", method: "pot" }
+    - { rating: 4, stock: "Orkney", method: "pot" }
+    - { rating: 4, stock: "East Scotland", method: "pot" }
+    - { rating: 4, stock: "Northern Ireland", method: "pot" }
+    - { rating: 4, stock: "Devon and Severn IFCA, Channel", method: "pot" }
+    - { rating: 4, stock: "Southern IFCA", method: "pot" }
+    - { rating: 4, stock: "Western Channel offshore", method: "pot" }
+    - { rating: 4, stock: "Isles of Scilly IFCA", method: "pot" }
+    - { rating: 4, stock: "Cornwall IFCA, Channel", method: "pot" }
+    - { rating: 4, stock: "Southern North Sea offshore", method: "pot" }
+    - { rating: 4, stock: "North Eastern IFCA, southern North Sea", method: "pot" }
+    - { rating: 4, stock: "Kent and Essex IFCA, Channel", method: "pot" }
+    - { rating: 4, stock: "Eastern Channel offshore", method: "pot" }
+    - { rating: 4, stock: "Central North Sea offshore", method: "pot" }
+    - { rating: 4, stock: "Northumberland IFCA", method: "pot" }
+    - { rating: 4, stock: "North Eastern IFCA, central North Sea", method: "pot" }
+    - { rating: 4, stock: "Devon and Severn IFCA, Celtic Sea", method: "pot" }
+    - { rating: 4, stock: "Celtic Sea offshore", method: "pot" }
+    - { rating: 4, stock: "Cornwall IFCA, Celtic Sea", method: "pot" }
+    - { rating: 5, stock: "West of Scotland", method: "pot" }
+    - { rating: 5, stock: "Cornwall IFCA, Channel", method: "gill or fixed net" }
+    - { rating: 5, stock: "Cornwall IFCA, Celtic Sea", method: "gill or fixed net" }
+  coasts:
+    "North East": [ok]
+    "South East": [ok]
+    "South West": [ok, avoid]
+
+- slug: lobster
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages:
+    - "https://www.mcsuk.org/goodfishguide/species/european-lobster/"
+  word: "OK at best"
+  lines:
+    - { state: ok, strong: "OK", text: "if it’s pot-caught. Cornwall and the north-west rate highest" }
+    - { state: avoid, strong: "Avoid", text: "from the east or west coast of Scotland" }
+  ratings:
+    - { rating: 4, stock: "England (Northumberland and Durham): Northumberland IFCA District (0-6nm)", method: "Pot, trap or creel" }
+    - { rating: 4, stock: "England (Northumberland and Durham): North Eastern IFCA District (0-6nm)", method: "Pot, trap or creel" }
+    - { rating: 4, stock: "England (Yorkshire Humber): North Eastern IFCA District (0-6nm)", method: "Pot, trap or creel" }
+    - { rating: 4, stock: "England (Northumberland and Durham): Offshore (beyond 6nm)", method: "Pot, trap or creel" }
+    - { rating: 4, stock: "England (Yorkshire Humber): Offshore (beyond 6nm)", method: "Pot, trap or creel" }
+    - { rating: 4, stock: "Scotland (Shetland): All areas", method: "Pot, trap or creel" }
+    - { rating: 4, stock: "Scotland (Orkney): All areas", method: "Pot, trap or creel" }
+    - { rating: 5, stock: "Scotland (East): All areas", method: "Pot, trap or creel" }
+    - { rating: 4, stock: "England (Southeast South Coast): Sussex IFCA District (0-6nm)", method: "Pot, trap or creel" }
+    - { rating: 4, stock: "England (Southeast South Coast): Kent and Essex IFCA District (0-6nm)", method: "Pot, trap or creel" }
+    - { rating: 4, stock: "England (Southeast South Coast): Southern IFCA District (0-6nm)", method: "Pot, trap or creel" }
+    - { rating: 4, stock: "England (Southeast South Coast): Offshore (beyond 6nm)", method: "Pot, trap or creel" }
+    - { rating: 4, stock: "England (East Anglia): Kent and Essex IFCA District (0-6nm)", method: "Pot, trap or creel" }
+    - { rating: 4, stock: "England (East Anglia): Offshore (beyond 6nm)", method: "Pot, trap or creel" }
+    - { rating: 3, stock: "England (Southwest): Cornwall IFCA District (0-6nm)", method: "Pot, trap or creel" }
+    - { rating: 3, stock: "England (Southwest): Devon and Severn IFCA District (0-6nm)", method: "Pot, trap or creel" }
+    - { rating: 3, stock: "England (Southwest): Isles of Scilly IFCA District (0-6nm)", method: "Pot, trap or creel" }
+    - { rating: 3, stock: "England (Southwest): Offshore (beyond 6nm)", method: "Pot, trap or creel" }
+    - { rating: 4, stock: "England (Southwest): Cornwall IFCA District (0-6nm)", method: "Net (gill or fixed)" }
+    - { rating: 3, stock: "England (Northwest): North Western IFCA District", method: "Pot, trap or creel" }
+    - { rating: 3, stock: "England (Northwest): Offshore", method: "Pot, trap or creel" }
+    - { rating: 3, stock: "Wales (Irish Sea)", method: "Pot, trap or creel" }
+    - { rating: 3, stock: "Wales (Celtic Sea)", method: "Pot, trap or creel" }
+    - { rating: 4, stock: "Northern Ireland", method: "Pot, trap or creel" }
+    - { rating: 5, stock: "Scotland (West)", method: "Pot, trap or creel" }
+  coasts:
+    "North East": [ok]
+    "South East": [ok]
+    "South West": [ok]
+
+- slug: langoustines
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/scampi/"
+  word: "Depends where"
+  lines:
+    - { state: best, strong: "Best Choice", text: "from the North or South Minch, if they’re creel-caught" }
+    - { state: ok, strong: "OK", text: "from most other places" }
+    - { state: avoid, strong: "Avoid", text: "from the Farn Deeps, off Northumberland" }
+  ratings:
+    - { rating: 2, stock: "South Minch", method: "creel" }
+    - { rating: 2, stock: "North Minch", method: "creel" }
+    - { rating: 3, stock: "South Minch", method: "trawl" }
+    - { rating: 3, stock: "North Minch", method: "trawl" }
+    - { rating: 3, stock: "Moray Firth", method: "trawl" }
+    - { rating: 3, stock: "Fladen Ground", method: "trawl" }
+    - { rating: 3, stock: "Firth of Forth", method: "trawl" }
+    - { rating: 3, stock: "Clyde and Sound of Jura", method: "trawl" }
+    - { rating: 3, stock: "Clyde and Sound of Jura", method: "creel" }
+    - { rating: 4, stock: "Irish Sea West", method: "trawl" }
+    - { rating: 4, stock: "Irish Sea East", method: "trawl" }
+    - { rating: 4, stock: "Noup", method: "trawl" }
+    - { rating: 4, stock: "Devil’s Hole", method: "trawl" }
+    - { rating: 4, stock: "Botney Cut to Silver Pit", method: "trawl" }
+    - { rating: 5, stock: "Farn Deeps", method: "trawl" }
+
+- slug: mussels
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/blue-mussel/"
+  word: "Yes if"
+  lines:
+    - { state: best, strong: "rope-grown", text: "" }
+    - { state: ok, strong: "OK", text: "if they’re dredged" }
+  ratings:
+    - { rating: 1, stock: "UK and Ireland, ASC-certified", method: "rope-grown" }
+    - { rating: 1, stock: "UK and Ireland", method: "rope-grown" }
+    - { rating: 3, stock: "Poole Harbour", method: "dredge" }
+    - { rating: 3, stock: "Northern Ireland, MSC-certified", method: "dredge" }
+  coasts:
+    "South East": []
+    "South West": [best, ok]
+
+- slug: oysters
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/pacific-oyster/"
+    - "https://www.mcsuk.org/goodfishguide/species/native-oyster/"
+  word: "Yes if"
+  lines:
+    - { state: best, strong: "farmed", text: ", rocks or natives" }
+    - { state: ok, strong: "OK", text: "for most wild natives" }
+  ratings:
+    - { rating: 1, stock: "UK, rock oysters", method: "farmed" }
+    - { rating: 1, stock: "UK, native oysters", method: "farmed" }
+    - { rating: 2, stock: "Fal Estuary, native oysters", method: "dredge (sail and oar)" }
+    - { rating: 4, stock: "England and Scotland, native oysters", method: "dredge" }
+  coasts:
+    "Native": [best, ok]
+    "Rock": [best]
+    "Porthilly rock": [best]
+
+- slug: scallops
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/king-scallop/"
+  word: "Depends where"
+  lines:
+    - { state: best, strong: "Best Choice", text: "if they’re farmed" }
+    - { state: ok, strong: "OK", text: "if they’re hand-dived" }
+    - { state: avoid, strong: "Avoid", text: "if they’re dredged in the Irish Sea or close to the Scottish shore" }
+  ratings:
+    - { rating: 1, stock: "Scotland", method: "farmed" }
+    - { rating: 1, stock: "England", method: "farmed" }
+    - { rating: 3, stock: "West of Scotland", method: "diving" }
+    - { rating: 3, stock: "North-east Scotland and Orkney", method: "diving" }
+    - { rating: 3, stock: "Yorkshire inshore", method: "dredge" }
+    - { rating: 3, stock: "Channel north-east, inshore", method: "dredge" }
+    - { rating: 3, stock: "Lyme Bay", method: "diving" }
+    - { rating: 3, stock: "Lyme Bay, inshore", method: "dredge" }
+    - { rating: 3, stock: "Cornwall inshore", method: "diving" }
+    - { rating: 3, stock: "Cornwall inshore", method: "disco pots" }
+    - { rating: 3, stock: "Shetland inshore, MSC-certified", method: "dredge" }
+    - { rating: 3, stock: "Lyme Bay", method: "disco pots" }
+    - { rating: 4, stock: "Wales", method: "dredge" }
+    - { rating: 4, stock: "West of Scotland, 3 to 12 miles", method: "dredge" }
+    - { rating: 4, stock: "North-east Scotland and Orkney, 3 to 12 miles", method: "dredge" }
+    - { rating: 4, stock: "East Scotland, 3 to 12 miles", method: "dredge" }
+    - { rating: 4, stock: "Bristol Channel, offshore", method: "dredge" }
+    - { rating: 4, stock: "Yorkshire, offshore", method: "dredge" }
+    - { rating: 4, stock: "Channel west, offshore", method: "dredge" }
+    - { rating: 4, stock: "Channel north-east, offshore", method: "dredge" }
+    - { rating: 4, stock: "Cornwall inshore", method: "dredge" }
+    - { rating: 4, stock: "Cornwall, offshore", method: "dredge" }
+    - { rating: 4, stock: "Shetland, 6 to 12 miles", method: "dredge" }
+    - { rating: 5, stock: "West of Scotland, within 3 miles", method: "dredge" }
+    - { rating: 5, stock: "North-east Scotland and Orkney, within 3 miles", method: "dredge" }
+    - { rating: 5, stock: "East Scotland, within 3 miles", method: "dredge" }
+    - { rating: 5, stock: "Irish Sea, offshore", method: "dredge" }
+    - { rating: 5, stock: "Northern Ireland", method: "dredge" }
+  coasts:
+    "North East": [ok]
+    "South East": [ok]
+    "South West": [ok]
+    "Orkney, hand-dived": [ok]
+
+- slug: cockles
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/cockle/"
+  word: "Yes if"
+  lines:
+    - { state: best, strong: "MSC-certified", text: ", from Poole, the Thames or the Dee" }
+    - { state: ok, strong: "OK", text: "from the Wash" }
+  ratings:
+    - { label: "Best Choice", stock: "Poole Harbour, MSC-certified", method: "suction dredge" }
+    - { label: "Best Choice", stock: "Thames Estuary, MSC-certified", method: "suction dredge" }
+    - { label: "Best Choice", stock: "Dee Estuary, MSC-certified", method: "hand-gathered" }
+    - { label: "OK", stock: "The Wash", method: "hand-gathered" }
+
+- slug: brown-shrimp
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/brown-shrimp/"
+  word: "Yes if"
+  lines:
+    - { state: best, strong: "from the Wash", text: "" }
+    - { state: ok, strong: "OK", text: "from the rest of the North Sea" }
+  ratings:
+    - { rating: 2, stock: "The Wash, MSC-certified", method: "beam trawl" }
+    - { rating: 3, stock: "North Sea, MSC-certified", method: "beam trawl" }
+
+- slug: turbot
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/turbot/"
+  word: "Yes if"
+  lines:
+    - { state: best, strong: "otter-trawled", text: "in the North Sea" }
+    - { state: ok, strong: "OK", text: "otherwise" }
+  ratings:
+    - { rating: 2, stock: "North Sea", method: "otter trawl" }
+    - { rating: 3, stock: "North Sea", method: "beam trawl" }
+    - { rating: 4, stock: "Cornwall", method: "gill or fixed net" }
+    - { rating: 4, stock: "Cornwall", method: "beam trawl" }
+    - { rating: 4, stock: "Cornwall", method: "otter trawl" }
+  coasts:
+    "North East": [best, ok]
+    "South East": [best, ok]
+    "South West": [ok]
+
+- slug: red-mullet
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/red-mullet/"
+  word: "Depends where"
+  lines:
+    - { state: best, strong: "Best Choice", text: "from the North Sea or the eastern Channel, if it’s seine-netted" }
+    - { state: avoid, strong: "Avoid", text: "from Cornwall or the Celtic Sea" }
+  ratings:
+    - { rating: 2, stock: "North Sea, Eastern English Channel and Skagerrak and Kattegat (Northern Area)", method: "demersal seine" }
+    - { rating: 3, stock: "North Sea, Eastern English Channel and Skagerrak and Kattegat (Northern Area)", method: "bottom trawl (otter)" }
+    - { rating: 3, stock: "North Sea, Eastern English Channel and Skagerrak and Kattegat (Northern Area)", method: "gill or fixed net" }
+    - { rating: 5, stock: "West of Scotland, Bay of Biscay, southern Celtic Seas, Atlantic Iberian Waters (Western Area)", method: "bottom trawl (otter), all areas" }
+    - { rating: 5, stock: "West of Scotland, Bay of Biscay, southern Celtic Seas, Atlantic Iberian Waters (Western Area)", method: "gill or fixed net, Cornwall" }
+    - { rating: 5, stock: "West of Scotland, Bay of Biscay, southern Celtic Seas, Atlantic Iberian Waters (Western Area)", method: "bottom trawl (beam), Cornwall" }
+    - { rating: 5, stock: "West of Scotland, Bay of Biscay, southern Celtic Seas, Atlantic Iberian Waters (Western Area)", method: "bottom trawl (otter), Cornwall" }
+  coasts:
+    "North East": [best, ok]
+    "South West": [avoid]
+
+- slug: skates-rays
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages:
+    - "https://www.mcsuk.org/goodfishguide/species/undulate-ray/"
+    - "https://www.mcsuk.org/goodfishguide/species/thornback-ray/"
+    - "https://www.mcsuk.org/goodfishguide/species/blonde-ray/"
+  word: "Depends which"
+  lines:
+    - { state: best, strong: "Best Choice", text: "if otter-trawled: undulate from the Channel, or thornback from the Bristol Channel" }
+    - { state: ok, strong: "OK", text: "if it’s thornback from the North Sea or the Irish Sea" }
+    - { state: avoid, strong: "Avoid", text: "most blonde ray, and thornback from the western Channel" }
+  ratings:
+    - { rating: 3, stock: "Thornback ray: North Sea, Skagerrak, Kattegat and Eastern English Channel", method: "Bottom trawl (otter)" }
+    - { rating: 3, stock: "Thornback ray: North Sea, Skagerrak, Kattegat and Eastern English Channel", method: "Bottom trawl (beam)" }
+    - { rating: 3, stock: "Thornback ray: North Sea, Skagerrak, Kattegat and Eastern English Channel", method: "Net (gill or fixed)" }
+    - { rating: 5, stock: "Blonde ray: Northern North Sea and West of Scotland", method: "Bottom trawl (beam)" }
+    - { rating: 5, stock: "Blonde ray: Northern North Sea and West of Scotland", method: "Bottom trawl (otter)" }
+    - { rating: 3, stock: "Blonde ray: Central and Southern North Sea and Eastern English Channel", method: "Bottom trawl (beam)" }
+    - { rating: 2, stock: "Thornback ray: Irish Sea, Bristol Channel, Celtic Sea North (Bristol Channel, NDFA)", method: "Bottom trawl (otter)" }
+    - { rating: 3, stock: "Thornback ray: Irish Sea, Bristol Channel, Celtic Sea North (Bristol Channel, NDFA)", method: "Bottom trawl (beam)" }
+    - { rating: 3, stock: "Thornback ray: Irish Sea, Bristol Channel, Celtic Sea North", method: "Bottom trawl (beam)" }
+    - { rating: 3, stock: "Thornback ray: Irish Sea, Bristol Channel, Celtic Sea North", method: "Bottom trawl (otter)" }
+    - { rating: 3, stock: "Thornback ray: Irish Sea, Bristol Channel, Celtic Sea North (Cornwall)", method: "Bottom trawl (otter)" }
+    - { rating: 3, stock: "Thornback ray: Irish Sea, Bristol Channel, Celtic Sea North (Cornwall)", method: "Net (gill or fixed)" }
+    - { rating: 5, stock: "Thornback ray: Western English Channel", method: "Bottom trawl (otter)" }
+    - { rating: 5, stock: "Thornback ray: Western English Channel", method: "Bottom trawl (beam)" }
+    - { rating: 5, stock: "Thornback ray: Western English Channel (Cornwall)", method: "Bottom trawl (otter)" }
+    - { rating: 5, stock: "Thornback ray: Western English Channel (Cornwall)", method: "Net (gill or fixed)" }
+    - { rating: 5, stock: "Blonde ray: Irish Sea, Bristol Channel, Celtic Sea North (Bristol Channel, NDFA)", method: "Bottom trawl (otter)" }
+    - { rating: 5, stock: "Blonde ray: Irish Sea, Bristol Channel, Celtic Sea North (Bristol Channel, NDFA)", method: "Bottom trawl (beam)" }
+    - { rating: 5, stock: "Blonde ray: Irish Sea, Bristol Channel, Celtic Sea North", method: "Bottom trawl (otter)" }
+    - { rating: 5, stock: "Blonde ray: Irish Sea, Bristol Channel, Celtic Sea North", method: "Bottom trawl (beam)" }
+    - { rating: 5, stock: "Blonde ray: Irish Sea, Bristol Channel, Celtic Sea North (Cornwall)", method: "Net (gill or fixed)" }
+    - { rating: 5, stock: "Blonde ray: Western English Channel", method: "Bottom trawl (otter)" }
+    - { rating: 5, stock: "Blonde ray: Western English Channel (Cornwall)", method: "Net (gill or fixed)" }
+    - { rating: 5, stock: "Blonde ray: Western English Channel (Cornwall)", method: "Bottom trawl (beam)" }
+    - { rating: 2, stock: "Undulate ray: English Channel", method: "Bottom trawl (otter)" }
+    - { rating: 2, stock: "Undulate ray: English Channel", method: "Net (gill or fixed)" }
+    - { rating: 3, stock: "Undulate ray: English Channel", method: "Bottom trawl (beam)" }
+    - { rating: 3, stock: "Undulate ray: English Channel (Cornwall)", method: "Net (gill or fixed)" }
+    - { rating: 5, stock: "Thornback ray: West of Scotland", method: "Bottom trawl (otter)" }
+  coasts:
+    "North East": [ok, avoid]
+    "South East": [best, ok]
+    "South West": [best, ok, avoid]
+
+- slug: grey-mullet
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/grey-mullet/"
+  word: "OK at best"
+  lines:
+    - { state: ok, strong: "OK", text: "if it’s Cornish" }
+    - { state: avoid, strong: "Avoid", text: "if it’s gill-netted in the North Sea or the Channel" }
+  ratings:
+    - { rating: 5, stock: "Grey mullet (thick-lipped): North Sea and English Channel", method: "gill or fixed net" }
+    - { rating: 4, stock: "Grey mullet (thick-lipped): Cornwall", method: "beach seine" }
+    - { rating: 4, stock: "Grey mullet (thick-lipped): Cornwall", method: "gill or fixed net" }
+  coasts:
+    "South East": [avoid]
+    "South West": [ok]
+
+- slug: john-dory
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/john-dory/"
+  word: "OK at best"
+  lines:
+    - { state: ok, strong: "OK", text: "from anywhere" }
+  ratings:
+    - { rating: 4, stock: "North East Atlantic", method: "gill or fixed net, Cornwall IFCA district (0-6 nm)" }
+    - { rating: 4, stock: "North East Atlantic", method: "bottom trawl (otter)" }
+    - { rating: 4, stock: "North East Atlantic", method: "bottom trawl (beam)" }
+
+- slug: octopus
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages:
+    - "https://www.mcsuk.org/goodfishguide/species/common-octopus/"
+    - "https://www.mcsuk.org/goodfishguide/species/horned-octopus/"
+  word: "OK at best"
+  lines:
+    - { state: ok, strong: "OK", text: "if it’s common octopus, or horned octopus from Cornwall" }
+    - { state: avoid, strong: "Avoid", text: "horned octopus from anywhere else" }
+  ratings:
+    - { rating: 4, stock: "Common octopus: Cornwall", method: "Bottom trawl (beam)" }
+    - { rating: 4, stock: "Common octopus: Cornwall", method: "Bottom trawl (otter)" }
+    - { rating: 4, stock: "Common octopus: Cornwall", method: "Pot, trap or creel" }
+    - { rating: 4, stock: "Common octopus: UK EEZ (except Cornwall)", method: "Bottom trawl (beam)" }
+    - { rating: 4, stock: "Common octopus: UK EEZ (except Cornwall)", method: "Bottom trawl (otter)" }
+    - { rating: 4, stock: "Horned octopus: Cornwall", method: "Bottom trawl (beam)" }
+    - { rating: 4, stock: "Horned octopus: Cornwall", method: "Bottom trawl (otter)" }
+    - { rating: 4, stock: "Horned octopus: Cornwall", method: "Pot, trap or creel" }
+    - { rating: 5, stock: "Horned octopus: UK EEZ (except Cornwall)", method: "Bottom trawl (otter)" }
+    - { rating: 5, stock: "Horned octopus: UK EEZ (except Cornwall)", method: "Bottom trawl (beam)" }
+
+- slug: dab
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/dab/"
+  word: "Yes if"
+  lines:
+    - { state: best, strong: "otter-trawled or seine-netted", text: "in the North Sea" }
+    - { state: ok, strong: "OK", text: "otherwise" }
+  ratings:
+    - { rating: 2, stock: "North Sea", method: "otter trawl" }
+    - { rating: 2, stock: "North Sea", method: "demersal seine" }
+    - { rating: 3, stock: "Cornwall", method: "otter trawl" }
+    - { rating: 3, stock: "North Sea", method: "beam trawl" }
+    - { rating: 4, stock: "Cornwall", method: "beam trawl" }
+  coasts:
+    "North East": [best, ok]
+    "South West": [ok]
+
+- slug: witch-sole
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/witch/"
+  word: "OK at best"
+  lines:
+    - { state: ok, strong: "OK", text: "from anywhere. The North Sea rates highest" }
+  ratings:
+    - { rating: 3, stock: "North Sea, English Channel (east)", method: "otter trawl" }
+    - { rating: 4, stock: "Cornwall", method: "otter trawl" }
+
+- slug: megrim
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/megrim/"
+  word: "Yes if"
+  lines:
+    - { state: best, strong: "from the northern North Sea", text: "or the west of Scotland" }
+    - { state: ok, strong: "OK", text: "otherwise" }
+  ratings:
+    - { rating: 2, stock: "North Sea (north), West of Scotland", method: "otter trawl" }
+    - { rating: 3, stock: "Celtic Sea", method: "otter trawl" }
+    - { rating: 3, stock: "Celtic Sea", method: "beam trawl" }
+    - { rating: 3, stock: "Rockall", method: "otter trawl" }
+
+- slug: ling
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/ling/"
+  word: "Avoid"
+  lines:
+    - { state: avoid, strong: "Avoid", text: "every ling, wherever and however it’s caught" }
+  ratings:
+    - { rating: 5, stock: "Northeast Atlantic and Arctic Ocean", method: "hook and line (longline)" }
+    - { rating: 5, stock: "Northeast Atlantic and Arctic Ocean", method: "bottom trawl (otter)" }
+    - { rating: 5, stock: "Ling: Cornwall", method: "bottom trawl (beam)" }
+    - { rating: 5, stock: "Ling: Cornwall", method: "bottom trawl (otter)" }
+    - { rating: 5, stock: "Ling: Cornwall", method: "gill or fixed net" }
+    - { rating: 5, stock: "Ling: Cornwall", method: "hook and line (longline)" }
+
+- slug: halibut
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/atlantic-halibut/"
+  word: "Avoid if wild"
+  lines:
+    - { state: avoid, strong: "Avoid", text: "any wild halibut" }
+    - { state: best, strong: "Best Choice", text: "if it’s farmed in Norway and GLOBALG.A.P.-certified" }
+  ratings:
+    - { rating: 5, stock: "Northeast Atlantic, wild", method: "otter trawl" }
+    - { rating: 5, stock: "Northeast Atlantic, wild", method: "gill or fixed net" }
+    - { rating: 2, stock: "Norway, GLOBALG.A.P.", method: "farmed", uk: false }
+
+- slug: salmon-farmed
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/atlantic-salmon/"
+  word: "Yes if"
+  lines:
+    - { state: best, strong: "organic or ASC-certified", text: "" }
+    - { state: ok, strong: "OK", text: "otherwise" }
+  ratings:
+    - { rating: 2, stock: "Scotland, organic", method: "sea pen" }
+    - { rating: 2, stock: "Scotland, ASC-certified", method: "sea pen" }
+    - { rating: 3, stock: "Scotland, no certification", method: "sea pen" }
+    - { rating: 3, stock: "Scotland, GLOBALG.A.P.", method: "sea pen" }
+    - { rating: 3, stock: "Scotland, GAA BAP", method: "sea pen" }
+  coasts:
+    "Glenarm, Northern Ireland": [best]
+    "Loch Duart, Scotland": [ok]
+
+- slug: spider-crab
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/spider-crab/"
+  word: "OK at best"
+  lines:
+    - { state: ok, strong: "OK", text: "from anywhere. Pot-caught rates highest" }
+  ratings:
+    - { rating: 3, stock: "UK: All areas except Devon & Severn, Southern and Cornwall IFCA districts", method: "Pot, trap or creel" }
+    - { rating: 4, stock: "UK: All areas", method: "Net (gill or fixed)" }
+    - { rating: 3, stock: "Cornwall: Cornwall IFCA District (0-6nm)", method: "Pot, trap or creel" }
+    - { rating: 3, stock: "UK: Devon and Severn IFCA District (0-6nm)", method: "Pot, trap or creel" }
+    - { rating: 3, stock: "UK: Southern IFCA District (0-6nm)", method: "Pot, trap or creel" }
+    - { rating: 4, stock: "Cornwall: Cornwall IFCA District (0-6nm)", method: "Net (gill or fixed)" }
+
+- slug: clams
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages: 
+    - "https://www.mcsuk.org/goodfishguide/species/razor-clam/"
+  word: "OK at best"
+  lines:
+    - { state: ok, strong: "OK", text: "if they’re razor clams, hand-gathered in Scotland or Wales" }
+    - { state: avoid, strong: "Avoid", text: "every other razor clam" }
+  ratings:
+    - { rating: 4, stock: "Wales, razor clams", method: "hand-gathered" }
+    - { rating: 4, stock: "Scotland, razor clams", method: "hand-gathered" }
+    - { rating: 5, stock: "England, Northern Ireland and Wales, razor clams", method: "diving" }
+    - { rating: 5, stock: "England, Northern Ireland and Wales, razor clams", method: "dredge" }
+    - { rating: 5, stock: "England, Northern Ireland and Wales, razor clams", method: "electro-fishing" }
+    - { rating: 5, stock: "England and Northern Ireland, razor clams", method: "hand-gathered" }
+    - { rating: 5, stock: "Scotland, razor clams", method: "dredge" }
+    - { rating: 5, stock: "Scotland, razor clams", method: "electro-fishing" }
+  coasts:
+    "South East": []
+    "South West": [avoid]
+
+- slug: whelks
+  body: mcs
+  as_of: "2026-10"
+  checked: "2027-01-01"
+  pages:
+    - "https://www.mcsuk.org/goodfishguide/species/common-whelk/"
+  word: "OK at best"
+  lines:
+    - { state: ok, strong: "OK", text: "from Wales, Shetland and most of the English coast" }
+    - { state: avoid, strong: "Avoid", text: "from offshore, Northern Ireland, Dorset and Hampshire, or the rest of Scotland" }
+  ratings:
+    - { rating: 4, stock: "England (Cheshire, Lancashire and Cumbria coast)", method: "Pot, trap or creel" }
+    - { rating: 4, stock: "England (Devon, north and south coasts)", method: "Pot, trap or creel" }
+    - { rating: 4, stock: "England (Kent and Essex coast)", method: "Pot, trap or creel" }
+    - { rating: 4, stock: "England (Lincolnshire, Norfolk and Suffolk coast)", method: "Pot, trap or creel" }
+    - { rating: 4, stock: "England (Lincolnshire, Yorkshire and Durham coast)", method: "Pot, trap or creel" }
+    - { rating: 4, stock: "England (Northumberland coast)", method: "Pot, trap or creel" }
+    - { rating: 4, stock: "England (Sussex coast)", method: "Pot, trap or creel" }
+    - { rating: 4, stock: "Scotland (Shetland)", method: "Pot, trap or creel" }
+    - { rating: 4, stock: "Wales", method: "Pot, trap or creel" }
+    - { rating: 5, stock: "England (Dorset and Hampshire coast)", method: "Pot, trap or creel" }
+    - { rating: 5, stock: "England (offshore)", method: "Pot, trap or creel" }
+    - { rating: 5, stock: "Northern Ireland", method: "Pot, trap or creel" }
+    - { rating: 5, stock: "Scotland (excluding Shetland)", method: "Pot, trap or creel" }

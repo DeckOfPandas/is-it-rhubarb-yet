@@ -6,9 +6,11 @@ report_compare, propose), then propose.py again from the site's own
 _data/ files, which keeps every editorial field (names, colours, said,
 aliases, lead, notes, Helen's buy lines, a ring's proposed flag) and
 rebuilds what the research owns (weeks, ring sources, confidence,
-research notes, MCS, sustainability, meat's buy lines). The result
-replaces _data/foods.yml and sources.yml. tools/check-foods.py fails
-when the two differ, so a season edited by hand never ships.
+research notes, meat's sustainability and buy lines). The Good Fish
+Guide's ratings in research/data/ are not pulled: the site's are in
+_data/sustainability.yml. The result replaces _data/foods.yml and
+sources.yml. tools/check-foods.py fails when the two differ, so a season
+edited by hand never ships.
 
 usage: python3 tools/pull-research.py
 """

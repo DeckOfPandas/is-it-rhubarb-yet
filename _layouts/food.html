@@ -3,8 +3,8 @@ layout: default
 ---
 {%- comment -%}
 One food, one column at every width, top to bottom: the question, the
-verdict word and the date line, which answer for the whole food; the
-quotation; the breakdown, the dial and, for a food of two rings or more,
+verdict word and the date line, which answer for the whole food; a
+fish's second verdict, should it be; the quotation; the breakdown, the dial and, for a food of two rings or more,
 its ring list; the counter note; three foods from the same family that
 are great this week; one hairline, the only rule on the page; the
 sources, behind a disclosure; the calendar line; and the way on.
@@ -16,6 +16,7 @@ to this food). The whole page keys off --food, the food's colour.
 {%- assign baked = site.data.baked -%}
 {%- assign food = site.data.shown | where: "slug", page.slug | first -%}
 {%- assign b = baked.foods[page.slug] -%}
+{%- assign rated = site.data.sustainability | where: "slug", page.slug | first -%}
 {%- capture quotes_json -%}{ {%- for pool in site.data.quotes -%}
   {%- assign general = pool[1] | where_exp: "q", "q.foods == nil" -%}
   {%- assign pinned = pool[1] | where_exp: "q", "q.foods contains page.slug" -%}
@@ -33,6 +34,9 @@ to this food). The whole page keys off --food, the food's colour.
 
   <div class="food-body">
   <p class="date-line" id="date-line">{{ b.line }}</p>
+  {%- if rated %}
+  {% include second-verdict.html s=rated ask=b.sustainability.ask %}
+  {%- endif %}
 
   <blockquote class="quote" id="quote"{% unless b.quote %} hidden{% endunless %}>
     {%- if b.quote -%}
@@ -48,8 +52,10 @@ to this food). The whole page keys off --food, the food's colour.
      or more, the dial's legend, "From the outside in". One row per ring
      in the dial's order, outer ring first: a swatch, the ring's name as
      the data gives it (every ring of a food with two or more is named
-     there) and its own phrase. No source is named here: the sources are
-     behind the disclosure below. A row and its ring light each other,
+     there) and its own phrase, then, on a fish, what the guide says of
+     that coast: a symbol over its words for each rating, or nothing where
+     it says nothing. No source is named here: the sources are behind the
+     disclosure below. A row and its ring light each other,
      the rest fading to a quarter (site.js); a tap pins the light.
      {%- endcomment -%}
   <div class="breakdown" id="breakdown">
@@ -58,11 +64,11 @@ to this food). The whole page keys off --food, the food's colour.
   <p class="season-line">In season {{ b.season }}.</p>
   {%- endif -%}
   {%- if food.varieties.size > 1 -%}
-  <p class="ring-lead">From the outside in:</p>
-  <ol class="ring-list" id="ring-list">
+  <p class="ring-lead">From the outside in{% if rated %}, with the guide’s rating for each{% endif %}:</p>
+  <ol class="ring-list{% if rated %} has-ratings{% endif %}" id="ring-list">
   {%- for vi in b.rings -%}
     {%- assign v = food.varieties[vi] -%}
-    <li data-ring="{{ vi }}" style="{% include variety-style.html food=food v=v %}"><button type="button" class="ring-row" aria-pressed="false"><span class="swatch" aria-hidden="true"></span><span class="ring-text"><span class="line-name">{{ v.name | default: food.name }}</span> <span class="sep" aria-hidden="true">·</span> <span class="ring-words">{{ b.ringLines[vi] }}</span></span></button></li>
+    <li data-ring="{{ vi }}" style="{% include variety-style.html food=food v=v %}">{% assign words = b.ringLines[vi] %}{% include ring-row.html v=v words=words coasts=rated.coasts %}</li>
   {%- endfor -%}
   </ol>
   {%- endif -%}
