@@ -9,7 +9,7 @@
    the Liquid templates draw on the same grid.
 
    A run is one [from, to, state] entry of a variety. A presence span is a
-   maximal stretch of covered weeks, "in" or "avail", wrap included. */
+   maximal stretch of covered weeks, whatever their state, wrap included. */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
   else root.Verdict = factory();
@@ -24,14 +24,16 @@
   //   of its in-season run.
   // ISOLATED_AVAIL: the verdict for a "just about" run touching no
   //   in-season run (scallops in spring).
+  // NEAR_DAYS: a boundary this close is said in weeks, not as a month.
   var C = {
     NEARLY_WEEKS: 3,
     JUST_WEEKS: 2,
     NEW_WEEKS: 2,
+    NEAR_DAYS: 27,
     ISOLATED_AVAIL: "JUST"
   };
-  // YES-ISH: only storage or a glasshouse this week. Fresh beats it, and
-  // it beats NEARLY.
+  // YES-ISH: this week it is only past its best, from storage or from a
+  // glasshouse. Fresh beats it, and it beats NEARLY.
   var RANK = { YES: 5, JUST: 4, "YES-ISH": 3, NEARLY: 2, NO: 1, NEVER: 0 };
   var MS_PER_DAY = 86400000;
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July",
@@ -75,10 +77,12 @@
 
   // --- Reading a variety ----------------------------------------------------
 
-  // "in", "store", "avail" or "" for one week; "in" wins where runs
-  // overlap, then "store". A store run is sold from store after the
-  // harvest. A whole food's combined timeline (see foodVerdict) is read
-  // from its array.
+  // "in", "store", "landed", "avail" or "" for one week; "in" wins where
+  // runs overlap, then "store" and "landed". A store run is sold from
+  // store after the harvest; a landed run is on sale but not at its best (a
+  // fish landed outside its best weeks, a herb picked out of its season).
+  // A whole food's combined timeline (see foodVerdict) is read from its
+  // array.
   function stateAt(variety, week) {
     if (variety.timeline) return variety.timeline[week];
     var best = "";
@@ -86,7 +90,7 @@
       var r = variety.weeks[i];
       if (week >= r[0] && week <= r[1]) {
         if (r[2] === "in") return "in";
-        if (r[2] === "store") best = "store";
+        if (r[2] === "store" || r[2] === "landed") best = r[2];
         else if (!best) best = "avail";
       }
     }
@@ -109,7 +113,6 @@
   }
   function covered(s) { return s !== ""; }
   function isIn(s) { return s === "in"; }
-  function isStore(s) { return s === "store"; }
   function empty(s) { return s === ""; }
 
   // A week reached by walking forward or back: which week, and how many
@@ -130,17 +133,18 @@
     return null;
   }
 
-  // The storage run straight after a variety's fresh weeks end at
-  // `freshEnd`, as thenHeld gives it for a whole food: {kind, until}, or
-  // {kind, on: true} when it never ends; null when none follows.
-  function storeAfter(variety, freshEnd) {
+  // The storage or landed run straight after a variety's fresh weeks end
+  // at `freshEnd`, as thenHeld gives it for a whole food: {kind, until},
+  // or {kind, on: true} when it never ends; null when none follows.
+  function heldAfter(variety, freshEnd) {
     if (freshEnd.all) return null;
     var n = nextWeek(freshEnd.week);
-    if (stateAt(variety, n) !== "store") return null;
+    var kind = stateAt(variety, n);
+    if (kind !== "store" && kind !== "landed") return null;
     var years = (freshEnd.wrapped || freshEnd.week === 52) ? 1 : 0;
-    var end = walk(variety, n, 1, isStore);
-    if (end.all) return { kind: "store", on: true };
-    return { kind: "store", until: { week: end.week, years: years + (end.wrapped ? 1 : 0) } };
+    var end = walk(variety, n, 1, function (s) { return s === kind; });
+    if (end.all) return { kind: kind, on: true };
+    return { kind: kind, until: { week: end.week, years: years + (end.wrapped ? 1 : 0) } };
   }
 
   // --- The verdict for one variety in week `week` -------------------------
@@ -151,17 +155,19 @@
   //   until    the last week it is in season (YES) or present at all (JUST)
   //   since    weeks since the in-season run began (YES, JUST from "in")
   //   weeksUntil  weeks until `from` (NEARLY, NO)
-  //   store    true when the week is sold from store (YES-ISH, until the
-  //            end of the store run)
+  //   store    true when the week is sold from store, `landed` when it is
+  //            past its best (YES-ISH, until the end of that run)
   function varietyVerdict(variety, week) {
     var s = stateAt(variety, week);
     var r = { state: s };
-    if (s === "store") {
-      var storeEnd = walk(variety, week, 1, isStore);
-      r.verdict = "YES-ISH"; r.store = true; r.since = 52;
-      if (storeEnd.all) { r.allYear = true; return r; }
-      r.until = ahead(storeEnd);
+    if (s === "store" || s === "landed") {
+      var heldEnd = walk(variety, week, 1, function (x) { return x === s; });
+      r.verdict = "YES-ISH"; r[s] = true; r.since = 52;
+      if (s === "landed") r.fresh = nextFresh(variety, week);
+      if (heldEnd.all) { r.allYear = true; return r; }
+      r.until = ahead(heldEnd);
       r.spanUntil = ahead(walk(variety, week, 1, covered));
+      r.heldOn = isFresh(stateAt(variety, nextWeek(heldEnd.week)));
       return r;
     }
     if (s === "in") {
@@ -175,12 +181,12 @@
       r.hardStop = spanEnd.steps === inEnd.steps;
       r.until = ahead(inEnd);
       // A near end follows the fresh weeks, as a whole food's does: one
-      // that goes into storage says so (`stored`, which only softEnd's
+      // that goes into storage says so (`after`, which only softEnd's
       // words read, so a far end stays "Until late December").
       var freshEnd = walk(variety, week, 1, isFresh);
       r.spanUntil = ahead(freshEnd);
       r.freshAll = freshEnd.all;
-      r.stored = storeAfter(variety, freshEnd);
+      r.after = heldAfter(variety, freshEnd);
       r.since = began.steps;
       r.began = behind(began);
       r.verdict = (r.hardStop && inEnd.steps < C.JUST_WEEKS) ? "JUST" : "YES";
@@ -230,16 +236,16 @@
   // --- The verdict for a food -----------------------------------------------
   // A food answers as a whole. Its rings (varieties, coasts, wild and
   // glasshouse) are combined into one timeline, each week taking the best
-  // state any ring has: "in" > "avail" > "glass" > "store" > "". A
-  // ring whose `method` is glasshouse has its weeks count as "glass",
+  // state any ring has: "in" > "avail" > "landed" > "glass" > "store" >
+  // "". A ring whose `method` is glasshouse has its weeks count as "glass",
   // grown under cover, which answers as storage does; the ring's name
   // is only its label. The verdict and the date line are worked out
   // on that timeline, so a food is not JUST while one ring ends and
-  // another carries on. `held` keeps each week's storage or glasshouse
-  // state under any fresh one, for the clause that follows a fresh season
+  // another carries on. `held` keeps each week's landed, glasshouse or
+  // storage state under any fresh one, for the clause that follows a fresh season
   // and for a week that is both coming in and held.
   function isGlasshouse(v) { return v.method === "glasshouse"; }
-  var STATE_RANK = { "in": 3, "avail": 2, "glass": 1, "store": 1, "": 0 };
+  var STATE_RANK = { "in": 5, "avail": 4, "landed": 3, "glass": 2, "store": 1, "": 0 };
   var combined = typeof WeakMap === "function" ? new WeakMap() : null;
   function timelineOf(food) {
     var hit = combined && combined.get(food);
@@ -254,8 +260,8 @@
         // count for nothing, so the whole food's "then under glass
         // until" ends where the ring's own line says it does.
         if (isGlasshouse(v)) { if (s !== "in") continue; s = "glass"; }
-        if (STATE_RANK[s] > STATE_RANK[b] || (s === "glass" && b === "store")) b = s;
-        if ((s === "glass" || s === "store") && h !== "glass") h = s;
+        if (STATE_RANK[s] > STATE_RANK[b]) b = s;
+        if (!isFresh(s) && STATE_RANK[s] > STATE_RANK[h]) h = s;
       }
       best.push(b); held.push(h);
     }
@@ -273,11 +279,12 @@
     if (gap.all) return null;
     return { at: { week: nextWeek(gap.week), years: (gap.wrapped || gap.week === 52) ? 1 : 0 }, weeks: gap.steps + 1 };
   }
-  // A week of storage or glasshouse alone: YES-ISH, until that kind ends.
-  // `fresh` is the next fresh week. `heldOn` is true when the held run
-  // lasts until fresh food is back, so a glasshouse line says "for now".
+  // A week past its best, of storage or of glasshouse alone: YES-ISH,
+  // until that kind ends. `fresh` is the next fresh week. `heldOn` is true
+  // when the held run lasts until fresh food is back, so a glasshouse line
+  // says "for now" and a landed one only when it is best.
   function heldVerdict(t, week, kind) {
-    var r = { verdict: "YES-ISH", state: kind, held: kind, store: kind === "store", glass: kind === "glass", since: 52 };
+    var r = { verdict: "YES-ISH", state: kind, held: kind, store: kind === "store", glass: kind === "glass", landed: kind === "landed", since: 52 };
     var end = walk(t.held, week, 1, function (s) { return s === kind; });
     r.fresh = nextFresh(t, week);
     if (end.all) { r.allYear = true; return r; }
@@ -285,8 +292,8 @@
     r.heldOn = isFresh(stateAt(t, nextWeek(end.week)));
     return r;
   }
-  // What follows a fresh season that ends at `freshEnd`: storage or a
-  // glasshouse, and until when, as {kind, until}, or {kind, on: true}
+  // What follows a fresh season that ends at `freshEnd`: landed weeks,
+  // storage or a glasshouse, and until when, as {kind, until}, or {kind, on: true}
   // when it never ends; null when nothing follows.
   function thenHeld(t, week, freshEnd) {
     var n = nextWeek(freshEnd.week);
@@ -299,7 +306,7 @@
   }
   function wholeVerdict(t, week) {
     var s = stateAt(t, week);
-    if (s === "store" || s === "glass") return heldVerdict(t, week, stateAt(t.held, week));
+    if (s === "store" || s === "glass" || s === "landed") return heldVerdict(t, week, stateAt(t.held, week));
     var r = { state: s };
     if (s === "in") {
       var inEnd = walk(t, week, 1, isIn);
@@ -360,7 +367,8 @@
 
   // Each ring is answered on its own too, for the ring list and for a
   // named variety found by search. A food that cannot be sold (`unsold`)
-  // is NO, its line that sentence. `whole` is the food's own answer.
+  // is NO, its line that sentence. `whole` is the food's own answer. `fish`
+  // on an answer picks its words: a fish is landed, a plant is around.
   function foodVerdict(food, week) {
     if (food.never) return { verdict: "NEVER", whole: null, varieties: [] };
     var results = food.varieties.map(function (v, i) {
@@ -370,9 +378,11 @@
       r.v = v;
       r.index = i;
       r.colour = v.colour || food.colour;
+      r.fish = food.group === "fish";
       return r;
     });
     var whole = food.unsold ? { verdict: "NO", state: "", unsold: food.unsold } : wholeVerdict(timelineOf(food), week);
+    whole.fish = food.group === "fish";
     // A food in season all year from some coasts and not others says
     // which: "All year, from the North East and South East". Only when
     // every all-year ring is a coast or a place (`ring: region`); a
@@ -534,24 +544,40 @@
   // line on a food page, the line under a food in a list. `year` is the
   // year of the week asked about and `today` the day the question is
   // asked on; a digest for another week passes the middle of that week.
-  // A start said after "Outdoor": near, as `arriving` says it ("in a week
+  // A start said after "Outdoor" or "Best": near, as `arriving` says it ("in a week
   // or two"); further off, "from early July", since the glasshouse line
   // is read all winter and a bare month is too loose for it.
   function fromSaid(at, year, today) {
-    if (daysBetween(today, startDate(at, year)) <= 27) return arriving(at, year, today).after;
+    if (daysBetween(today, startDate(at, year)) <= C.NEAR_DAYS) return arriving(at, year, today).after;
     return "from " + monthPart(midOfWeek(at, year));
   }
   // What follows a fresh season, after its end: ", then available from
-  // storage until late July", ", then under glass".
-  function thenSaid(r, year, today) {
-    if (!r.then) return "";
-    var words = r.then.kind === "glass" ? ", then under glass" : ", then available from storage";
-    return r.then.on ? words : words + " " + leaving(r.then.until, year, today).after;
+  // storage until late July", ", then under glass", or, only once the end
+  // is near, ", then landed, but past the best". `then` is the season's own
+  // (thenHeld) unless a ring gives its run (heldAfter).
+  function thenSaid(r, year, today, then) {
+    then = then || r.then;
+    if (!then) return "";
+    if (then.kind === "landed") {
+      var near = daysBetween(today, endDate(r.spanUntil || r.until, year)) <= C.NEAR_DAYS;
+      return near ? ", then " + (r.fish ? "landed" : "around") + ", but past the best" : "";
+    }
+    var words = then.kind === "glass" ? ", then under glass" : ", then available from storage";
+    return then.on ? words : words + " " + leaving(then.until, year, today).after;
   }
-  // A week of storage or glasshouse alone. Storage says when fresh food is
-  // back once that is within NEARLY_WEEKS; a glasshouse that lasts until
-  // the outdoor season says when that comes.
+  // A week past its best, of storage or of glasshouse alone. Landed weeks
+  // always say when the food is best, and their own end only when they
+  // stop before then. Storage says when fresh food is back once that is
+  // within NEARLY_WEEKS; a glasshouse that lasts until the outdoor season
+  // says when that comes.
   function heldSaid(r, year, today) {
+    if (r.landed) {
+      var state = r.fish ? "Landed" : "Around";
+      if (!r.fresh) return r.allYear ? state + " all year" : stateUntil(state, r.until, year, today);
+      var best = "best " + fromSaid(r.fresh.at, year, today);
+      if (r.heldOn || r.allYear) return state + " now, " + best;
+      return stateUntil(state, r.until, year, today) + ". " + cap(best);
+    }
     if (r.glass) {
       if ((r.allYear || r.heldOn) && r.fresh) return "Under glass for now. Outdoor " + fromSaid(r.fresh.at, year, today);
       if (r.allYear) return "Under glass all year";
@@ -573,7 +599,7 @@
   // year has no end to name: "A few about all year", and a tail that runs
   // on until the season is back is "then a few about the rest of the year".
   function softEnd(r, year, today) {
-    return r.hardStop === false && daysBetween(today, endDate(r.until, year)) <= 27;
+    return r.hardStop === false && daysBetween(today, endDate(r.until, year)) <= C.NEAR_DAYS;
   }
   function phrase(r, year, today) {
     if (r.unsold) return r.unsold;
@@ -583,8 +609,7 @@
         if (softEnd(r, year, today)) {
           if (r.freshAll) return cap(leaving(r.until, year, today).left) + ", then a few about the rest of the year";
           var tails = r.spanUntil.week !== r.until.week || r.spanUntil.years !== r.until.years;
-          var then = r.stored ? thenSaid({ then: r.stored }, year, today) : thenSaid(r, year, today);
-          return cap(leaving(r.until, year, today).left) + (tails ? ", then tailing off " + leaving(r.spanUntil, year, today).after : "") + then;
+          return cap(leaving(r.until, year, today).left) + (tails ? ", then tailing off " + leaving(r.spanUntil, year, today).after : "") + thenSaid(r, year, today, r.after);
         }
         return cap(leaving(r.until, year, today).left) + thenSaid(r, year, today);
       case "JUST":
@@ -729,12 +754,13 @@
   // Which of Now's bands a food's verdict puts it in: allyear (YES every
   // week of the year), arrived (YES, its in-season run began within
   // NEW_WEEKS), last (JUST), onway (NEARLY), still (the rest of YES),
-  // store and glass (YES-ISH, from storage or a glasshouse), or later
+  // landed, store and glass (YES-ISH, past its best, from storage or from a
+  // glasshouse), or later
   // (NO), which Now leaves out.
   function bandOf(r) {
     if (r.verdict === "YES") return r.allYear ? "allyear" : r.since < C.NEW_WEEKS ? "arrived" : "still";
     if (r.verdict === "JUST") return "last";
-    if (r.verdict === "YES-ISH") return r.glass ? "glass" : "store";
+    if (r.verdict === "YES-ISH") return r.landed ? "landed" : r.glass ? "glass" : "store";
     if (r.verdict === "NEARLY") return "onway";
     return "later";
   }
@@ -746,11 +772,11 @@
     return a - b;
   }
 
-  // Seven lists for one week, one per band of bandOf but later. Each list
+  // Eight lists for one week, one per band of bandOf but later. Each list
   // is split by kind of food (veg, fruit, wild, herbs, fish, meat, in the
   // order of groups.yml) as [{kind, items}], kinds with nothing in them
-  // left out. Within a kind, just arrived, great now, all year, storage
-  // and glasshouse run A to Z, and last chance and on the way by time left,
+  // left out. Within a kind, just arrived, great now, all year, landed,
+  // storage and glasshouse run A to Z, and last chance and on the way by time left,
   // soonest first, names breaking ties. Each item is a whole food, with
   // its phrase and its timing. `today` defaults to the middle of the week
   // asked about.
@@ -761,7 +787,7 @@
       kindOf[g.key] = g.kind;
       if (kinds.indexOf(g.kind) < 0) kinds.push(g.kind);
     });
-    var buckets = { arrived: {}, last: {}, onway: {}, still: {}, allyear: {}, store: {}, glass: {} };
+    var buckets = { arrived: {}, last: {}, onway: {}, still: {}, allyear: {}, store: {}, glass: {}, landed: {} };
     foods.forEach(function (f) {
       var fv = foodVerdict(f, week);
       var v = fv.whole;

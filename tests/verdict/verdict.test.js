@@ -292,7 +292,7 @@ test("verdict order: YES > JUST > YES-ISH > NEARLY > NO", () => {
   assert.equal(V.foodVerdict(coming, 11).verdict, "YES-ISH");
 });
 
-test("every food, every week: the order holds and the storage words are right", () => {
+test("every food, every week: the order holds and the words for a held week are right", () => {
   const wrong = [];
   for (const [set, f] of DATASETS.flatMap(([set, fs]) => fs.map((f) => [set, f]))) {
     if (f.unsold) continue;
@@ -302,11 +302,12 @@ test("every food, every week: the order holds and the storage words are right", 
       const fv = V.foodVerdict(f, w), line = V.dateLine(fv.whole, YEAR, today);
       const s = t.timeline[w], at = `${set} ${f.slug} week ${w}`;
       if (s === "in" && !["YES", "JUST"].includes(fv.verdict)) wrong.push(`${at}: in season but ${fv.verdict}`);
-      if ((s === "store" || s === "glass") && fv.verdict !== "YES-ISH") wrong.push(`${at}: held alone but ${fv.verdict}`);
+      if (["store", "glass", "landed"].includes(s) && fv.verdict !== "YES-ISH") wrong.push(`${at}: held alone but ${fv.verdict}`);
       if (s === "" && !["NEARLY", "NO"].includes(fv.verdict)) wrong.push(`${at}: nothing but ${fv.verdict}`);
-      if (fv.verdict === "YES-ISH" && !/^(Available from storage|Under glass)/.test(line)) wrong.push(`${at}: ${line}`);
+      if (fv.verdict === "YES-ISH" && !(s === "landed" ? (f.group === "fish" ? /^Landed\b.*\b[Bb]est / : /^Around now, best /) : /^(Available from storage|Under glass)/).test(line)) wrong.push(`${at}: ${line}`);
+      if ((f.group === "fish" ? /\baround\b/i : /\blanded\b/i).test(line)) wrong.push(`${at}: the other kind's word: ${line}`);
       if (/from store\b/.test(line)) wrong.push(`${at}: says "from store": ${line}`);
-      if (/, then /.test(line) && !/, then (available from storage|under glass|tailing off|a few about the rest of the year)/.test(line)) wrong.push(`${at}: ${line}`);
+      if (/, then /.test(line) && !/, then (available from storage|under glass|tailing off|a few about the rest of the year|(landed|around), but past the best\.$)/.test(line)) wrong.push(`${at}: ${line}`);
       if (/\d/.test(line)) wrong.push(`${at}: a number in ${line}`);
       // A tail names the end of its run, never one a year off.
       const r = fv.whole;
@@ -360,6 +361,82 @@ test("glasshouse: YES-ISH alone, for now when outdoor follows", () => {
   const food = { name: "T", slug: "t", colour: "#000000", varieties: [
     { name: "Glasshouse", ring: "method", method: "glasshouse", weeks: [[1, 47, "in"]] }, { name: "Outdoor", weeks: [[20, 40, "in"]] }] };
   assert.equal(V.dateLine(V.foodVerdict(food, WEEK).whole, YEAR, TODAY), "Under glass until late November.");
+});
+
+// A food's line in week `w`, asked in the middle of it: a fish's words or a
+// plant's, by its group.
+function lineIn(group, weeks, w) {
+  const fv = V.foodVerdict({ name: "T", slug: "t", group, colour: "#000000", varieties: [{ name: "", weeks }] }, w);
+  return fv.verdict + " " + V.dateLine(fv.whole, 2027, V.midOfToday(w, 2027));
+}
+
+test("on sale but not at its best: YES-ISH, a fish landed and a plant around", () => {
+  const winter = [[1, 13, "in"], [14, 39, "landed"], [40, 52, "in"]];
+  assert.equal(lineIn("fish", winter, 20), "YES-ISH Landed now, best from early October.");
+  assert.equal(lineIn("herbs", winter, 20), "YES-ISH Around now, best from early October.");
+  assert.equal(lineIn("fish", winter, 38), "YES-ISH Landed now, best in a week or two.", "near, the distance is said");
+  // Landings that stop before the best weeks say so.
+  const gap = [[1, 8, "in"], [9, 13, "landed"], [23, 30, "landed"], [31, 52, "in"]];
+  assert.equal(lineIn("fish", gap, 9), "YES-ISH Landed until late March. Best from early August.");
+  assert.equal(lineIn("fish", gap, 13), "YES-ISH Landed, a few days left. Best from early August.");
+  assert.equal(lineIn("fish", gap, 25), "YES-ISH Landed now, best from early August.");
+  assert.equal(lineIn("fish", gap, 16), "NO First ones from early June, in earnest in August.");
+  assert.equal(lineIn("fish", [[1, 52, "landed"]], 20), "YES-ISH Landed all year.", "no best weeks to name");
+});
+
+test("a good season ending says what follows only in its last four weeks", () => {
+  const winter = [[1, 13, "in"], [14, 39, "landed"], [40, 52, "in"]];
+  assert.equal(lineIn("fish", winter, 9), "YES Until late March.");
+  assert.equal(lineIn("fish", winter, 10), "YES Two or three weeks left, then landed, but past the best.");
+  assert.equal(lineIn("fish", winter, 13), "JUST A few days left, then landed, but past the best.");
+  assert.equal(lineIn("herbs", winter, 13), "JUST A few days left, then around, but past the best.");
+  const coast = V.foodVerdict({ name: "T", slug: "t", group: "fish", varieties: [{ name: "", weeks: winter }] }, 13).varieties[0];
+  assert.equal(V.phrase(coast, 2027, V.midOfToday(13, 2027)), "A few days left, then landed, but past the best", "a coast says it as the fish does");
+});
+
+test("landed weeks rank below fresh ones and above a glasshouse and storage", () => {
+  const ring = (weeks, more) => ({ name: "", weeks, ...more });
+  const food = { name: "T", slug: "t", group: "herbs", varieties: [
+    ring([[1, 52, "landed"]]), ring([[10, 12, "avail"], [13, 20, "in"]]), ring([[1, 30, "in"]], { ring: "method", method: "glasshouse" }), ring([[25, 52, "store"]])] };
+  const t = V.timelineOf(food).timeline;
+  assert.deepEqual([t[5], t[11], t[15], t[28], t[40]], ["landed", "avail", "in", "landed", "landed"]);
+  assert.equal(V.foodVerdict(food, 11).verdict, "YES-ISH", "it beats NEARLY while the season comes in");
+});
+
+// The longest run of one verdict, round the year end.
+function longestRun(f, verdict) {
+  let best = 0, n = 0;
+  for (let w = 1; w <= 104; w++) { n = V.foodVerdict(f, (w - 1) % 52 + 1).verdict === verdict ? n + 1 : 0; best = Math.max(best, Math.min(n, 52)); }
+  return best;
+}
+const weeksOf = (f, verdict) => Array.from({ length: 52 }, (_, i) => i + 1).filter((w) => V.foodVerdict(f, w).verdict === verdict);
+
+test("twenty fish are YES-ISH for some of the year, and none is NEARLY for more than three weeks running", () => {
+  const fish = live.filter((f) => f.group === "fish");
+  assert.equal(fish.filter((f) => weeksOf(f, "YES-ISH").length).length, 20);
+  assert.deepEqual(fish.filter((f) => longestRun(f, "NEARLY") > V.C.NEARLY_WEEKS).map((f) => f.slug), []);
+  assert.deepEqual(weeksOf(live.find((f) => f.slug === "langoustines"), "YES-ISH"), Array.from({ length: 31 }, (_, i) => i + 9));
+  fish.forEach((f) => f.varieties.forEach((v) => assert.ok(!v.weeks.some((r) => r[2] === "avail"), f.slug + " " + v.name + " is landed, never just about")));
+});
+
+test("ten plants are YES-ISH when they are past their best; nettles, parsnips and the three coming in are not", () => {
+  const plants = live.filter((f) => f.group !== "fish" && f.varieties.some((v) => v.weeks.some((r) => r[2] === "landed")));
+  assert.deepEqual(plants.map((f) => f.slug).sort(), ["chicory-radicchio", "dandelion", "kale", "rosemary", "sage", "sea-beet", "spring-greens", "tea", "thyme", "wood-sorrel"]);
+  plants.forEach((f) => {
+    assert.ok(weeksOf(f, "YES-ISH").length, f.slug);
+    assert.deepEqual(weeksOf(f, "NEARLY").concat(weeksOf(f, "NO")), [], f.slug + " is on sale all year");
+  });
+  for (const slug of ["nettles", "parsnips", "blackberries", "field-mushrooms", "coriander", "marjoram-oregano"]) {
+    const f = live.find((x) => x.slug === slug);
+    assert.ok(f, slug);
+    assert.ok(longestRun(f, "NEARLY") >= 9 && !weeksOf(f, "YES-ISH").length, slug + " still says NEARLY");
+  }
+});
+
+test("mussels in May and langoustines in July, as the page says them", () => {
+  const say = (slug, m, d) => { const today = on(2027, m, d), fv = V.foodVerdict(live.find((f) => f.slug === slug), V.weekOf(today)); return fv.verdict + " " + V.dateLine(fv.whole, 2027, today); };
+  assert.equal(say("mussels", 5, 15), "YES-ISH Landed now, best from early October.");
+  assert.equal(say("langoustines", 7, 15), "YES-ISH Landed now, best from early October.");
 });
 
 test("a fish answers for all its coasts together", () => {
@@ -548,7 +625,7 @@ test("the weekly digest for week 42: its lists, by kind, by time left", () => {
   V.flatten(now.allyear).forEach((i) => assert.equal(i.verdict, "YES", i.slug));
   // Kinds come in the order of groups.yml, and each kind appears once.
   const order = ["veg", "fruit", "wild", "herbs", "fish", "meat"];
-  ["arrived", "last", "onway", "still", "allyear", "store", "glass"].forEach((name) => {
+  ["arrived", "last", "onway", "still", "allyear", "store", "glass", "landed"].forEach((name) => {
     const kinds = now[name].map((k) => k.kind);
     assert.deepEqual(kinds, order.filter((k) => kinds.includes(k)), name + " is in kind order");
     assert.equal(new Set(kinds).size, kinds.length);
@@ -578,6 +655,15 @@ test("the weekly digest for week 42: its lists, by kind, by time left", () => {
   const plain = V.nowLists(foods, [], WEEK, YEAR, TODAY);
   assert.equal(plain.last.length, 1);
   assert.equal(plain.last[0].kind, "");
+});
+
+test("one band on Now for fish and plants past their best, and nothing twice", () => {
+  const day = on(2027, 5, 15), now = V.nowLists(live, groups, V.weekOf(day), 2027, day);
+  const slugs = V.flatten(now.landed).map((i) => i.slug);
+  for (const slug of ["mussels", "langoustines", "kale"]) assert.ok(slugs.includes(slug), slug);
+  V.flatten(now.landed).forEach((i) => assert.equal(i.verdict, "YES-ISH", i.slug));
+  const all = Object.keys(now).flatMap((list) => V.flatten(now[list]).map((i) => i.slug));
+  assert.equal(new Set(all).size, all.length);
 });
 
 test("last chance and on the way group by one timing, soonest first, A to Z within", () => {

@@ -122,12 +122,15 @@ A ring of the food itself, as a fish's coasts or a glasshouse crop has:
   template, `tools/make-foods.py` and `tools/merge-bundle.py`; they must
   agree.
 - **States.** `in` is in season; `avail` is just about, coming in or
-  going out, a shoulder of a few weeks; `store` is sold from storage
-  after the harvest. A fishmonger's "fair" months are `in` (the fish is
-  on the slab), never a months-long `avail`, which would read as coming
-  in or going out all that time. Within one ring `in` wins where runs
-  overlap, then `store`. The checker refuses overlapping runs and a ring
-  with no `in` week.
+  going out, a shoulder of a few weeks; `landed` is on sale but not at
+  its best; `store` is sold from storage after the harvest. `landed` is
+  for a fish outside its best weeks, which is never `avail`, and for the
+  ten plants the research marks `off_peak` (kale in summer, rosemary in
+  winter), which are on sale all year. In `research/data/` both are
+  written `avail`, and the pull writes them here as `landed`. Within one
+  ring `in` wins where runs overlap, then `store` and `landed`. The
+  checker refuses overlapping runs, a fish's `avail` and a plant's
+  `landed` with a gap in its year, and warns on a ring with no `in` week.
 - **Rings.** A food's `varieties` are its rings. A named variety or type
   (Bramley, forced, maincrop) has its own colour; a ring of the food
   itself (`ring: region`, `method`, `zone` or `part`) shares the food's
@@ -215,7 +218,7 @@ statement):
 
 - **A verdict for the whole food.** A food's rings are combined into one
   timeline, each week taking the best state any ring has: `in` > `avail`
-  > `glass` > `store` > nothing. The verdict and date line are worked out
+  > `landed` > `glass` > `store` > nothing. The verdict and date line are worked out
   on that timeline, so apples are not JUST while Cox ends and Braeburn
   carries on, and cod answers for all its coasts. Each ring is answered
   on its own too, for the ring list and for a variety found by search.
@@ -230,8 +233,8 @@ statement):
   already is; without Intl's time zones it is the clock's own day. The
   site, the bake and the cards all take today from it.
 - **Verdicts**, in rank order: YES > JUST > YES-ISH > NEARLY > NO. YES-ISH
-  is a week of storage or glasshouse alone; fresh beats it and it beats
-  NEARLY. The thresholds are constants at the top of the file: NEARLY
+  is a week on sale but past its best, or of storage or glasshouse
+  alone; fresh beats it and it beats NEARLY. The thresholds are constants at the top of the file: NEARLY
   within 3 weeks of a start, JUST within 2 weeks of a hard stop, "just
   arrived" for the first 2 weeks of a run, and an isolated just-about run
   (touching no in-season run) reads JUST.
@@ -253,15 +256,21 @@ statement):
   lines: "Until late November, then available from storage until late
   July."; "Available from storage until late July."; "Under glass for
   now. Outdoor from early July." Always "available from storage", never
-  "from store"; "under glass", never "glasshouse-grown". No semicolons
+  "from store"; "under glass", never "glasshouse-grown". A landed week:
+  "Landed now, best from early October.", or "Landed until late March.
+  Best from early August." where landings stop first. A plant says
+  "Around" for "Landed". A season that landed weeks follow says so only
+  in its last four weeks: "A few days left, then landed, but past the
+  best." No semicolons
   in anything a visitor reads: a note, a counter line or a date line is
   two sentences instead.
 - **Dates** are ordinals, "22nd October 2026", with the letters raised
   wherever they are shown (`datePieces`, `dateHtml`); a week's days are
   "15th–21st October".
-- **The digest** (`nowLists`) gives six lists for a week, one per band:
-  just arrived, on the way out, on the way in, great this week,
-  available from storage, under glass; each split by kind of food.
+- **The digest** (`nowLists`) gives eight lists for a week, one per band:
+  just arrived, on the way out, on the way in, great this week, here all
+  year, available from storage, under glass, and around but not at its
+  best, where fish and plants share one band; each split by kind of food.
   `byPhrase` regroups a list by one timing per food (`timing`: the
   distance to the one boundary as `when`, the rest of the phrase as
   `aside`).

@@ -1877,40 +1877,12 @@
   type: trade
   published: 2024
   accessed: 2026-11-10
-- key: fishfocus-mackerel-2025
-  name: "High quality Scottish mackerel in strong demand from markets (22 January 2025)"
-  short: "Fish Focus"
-  url: "https://fishfocus.co.uk/high-quality-scottish-mackerel-in-strong-demand-from-markets/"
-  kind: fish
-  rank: 86
-  type: trade
-  published: 2025
-  accessed: 2026-11-10
-- key: fishfocus-mackerel-autumn-2025
-  name: "Good abundance of mackerel for Scottish fishery this autumn (12 November 2025)"
-  short: "Fish Focus"
-  url: "https://fishfocus.co.uk/good-abundance-of-mackerel-for-scottish-fishery-this-autumn/"
-  kind: fish
-  rank: 87
-  type: trade
-  published: 2025
-  accessed: 2026-11-10
-- key: fishingdaily-mackerel-autumn
-  name: "End of the year mackerel fishery successfully completed for Scottish fleet (undated)"
-  short: "The Fishing Daily"
-  url: "https://thefishingdaily.com/featured-news/end-of-the-year-mackerel-fishery-successfully-completed-for-scottish-fleet/"
-  kind: fish
-  rank: 88
-  type: trade
-  published: undated
-  accessed: 2026-11-10
-  note: "No date on the page or in the URL; its image paths are from 2020, which suggests late 2020 but does not fix it."
 - key: fishingdaily-scot-squid-2025
   name: "MSP Inquiry Reveals Gaps In Inshore Fishery Information"
   short: "The Fishing Daily"
   url: "https://thefishingdaily.com/?p=87104"
   kind: fish
-  rank: 89
+  rank: 86
   type: trade
   published: 2025
   accessed: '2026-11-10'
@@ -1920,7 +1892,7 @@
   short: "Fishing News"
   url: "https://fishingnews.co.uk/?p=65725"
   kind: fish
-  rank: 90
+  rank: 87
   type: trade
   published: 2019
   accessed: 2026-11-10
@@ -1930,7 +1902,7 @@
   short: "Fish is the Dish (Seafish)"
   url: "https://www.fishisthedish.co.uk/learn/fish-guide/species-of-fish/clams"
   kind: fish
-  rank: 91
+  rank: 88
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -1940,7 +1912,7 @@
   short: "Fish is the Dish (Seafish)"
   url: "https://www.fishisthedish.co.uk/learn/fish-guide/species-of-fish/crab"
   kind: fish
-  rank: 92
+  rank: 89
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -1950,7 +1922,7 @@
   short: "Fish is the Dish (Seafish)"
   url: "https://www.fishisthedish.co.uk/learn/fish-guide/species-of-fish/langoustines"
   kind: fish
-  rank: 93
+  rank: 90
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -1960,7 +1932,7 @@
   short: "Fish is the Dish (Seafish)"
   url: "https://www.fishisthedish.co.uk/learn/fish-guide/species-of-fish/lobster"
   kind: fish
-  rank: 94
+  rank: 91
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -1970,7 +1942,7 @@
   short: "Fish is the Dish (Seafish)"
   url: "https://www.fishisthedish.co.uk/learn/fish-guide/species-of-fish/mussels"
   kind: fish
-  rank: 95
+  rank: 92
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -1980,7 +1952,7 @@
   short: "Fish is the Dish (Seafish)"
   url: "https://www.fishisthedish.co.uk/learn/fish-guide/species-of-fish/oysters"
   kind: fish
-  rank: 96
+  rank: 93
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -1990,7 +1962,7 @@
   short: "Fish is the Dish (Seafish)"
   url: "https://www.fishisthedish.co.uk/learn/fish-guide/species-of-fish/scallops"
   kind: fish
-  rank: 97
+  rank: 94
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -2000,7 +1972,7 @@
   short: "Flying Fish Seafoods"
   url: "https://flyingfishseafoods.co.uk/seasonality/"
   kind: fish
-  rank: 98
+  rank: 95
   type: secondary
   published: 2026
   accessed: '2026-11-10'
@@ -3354,7 +3326,7 @@
   short: "GOV.UK (Defra / Marine Management Organisation)"
   url: "https://www.gov.uk/government/publications/bass-industry-guidance-2026/bass-fishing-guidance-2025"
   kind: fish
-  rank: 99
+  rank: 96
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -3383,7 +3355,7 @@
   short: "Defra (GOV.UK)"
   url: "https://www.gov.uk/government/publications/southern-north-sea-and-channel-skate-and-ray-fisheries-management-plan-fmp/southern-north-sea-and-channel-skate-and-ray-fisheries-management-plan"
   kind: fish
-  rank: 100
+  rank: 97
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -3393,7 +3365,7 @@
   short: "Environment Agency (GOV.UK)"
   url: "https://gov.uk/government/news/decision-on-sea-trout-netting-season-extension-announced"
   kind: fish
-  rank: 101
+  rank: 98
   type: primary
   published: 2020
   accessed: 2026-11-10
@@ -3402,7 +3374,7 @@
   short: "UK Government (GOV.UK assets), Offshore Energy SEA"
   url: "https://assets.publishing.service.gov.uk/media/5a7b43d4ed915d429748deeb/TR_SEA2_Cephalopods.pdf"
   kind: fish
-  rank: 102
+  rank: 99
   type: primary
   published: 2001
   accessed: 2026-11-10
@@ -3411,7 +3383,7 @@
   short: "UK Government (GOV.UK assets)"
   url: "https://assets.publishing.service.gov.uk/media/623253808fa8f56c1e91ab5d/Appendix_1a_3_-_Cephalopods.pdf"
   kind: fish
-  rank: 103
+  rank: 100
   type: primary
   published: 2022
   accessed: 2026-11-10
@@ -3421,7 +3393,7 @@
   short: "UK Government (Offshore Energy Strategic Environmental Assessment)"
   url: "https://assets.publishing.service.gov.uk/media/623253a78fa8f56c20996990/Appendix_1a_4_-_Fish___Shellfish.pdf"
   kind: fish
-  rank: 104
+  rank: 101
   type: primary
   published: 2022
   accessed: 2026-11-10
@@ -3431,25 +3403,16 @@
   short: "Scottish Government"
   url: "https://www.gov.scot/publications/proposed-northern-shelf-hake-fisheries-management-plan/pages/9/"
   kind: fish
-  rank: 105
+  rank: 102
   type: primary
   published: 2025
-  accessed: 2026-11-10
-- key: govscot-inshore-mackerel-review
-  name: "Trial mackerel inshore fishery 2014-2017: review (1 November 2017)"
-  short: "Scottish Government"
-  url: "https://www.gov.scot/publications/review-trial-mackerel-inshore-fishery-2014-2017/pages/3/"
-  kind: fish
-  rank: 106
-  type: primary
-  published: 2017
   accessed: 2026-11-10
 - key: govscot-ling-fmp-2025
   name: "Proposed Northern Shelf Ling Fisheries Management Plan: background (20 November 2025)"
   short: "Scottish Government"
   url: "https://www.gov.scot/publications/proposed-northern-shelf-ling-fisheries-management-plan/pages/9/"
   kind: fish
-  rank: 107
+  rank: 103
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -3458,7 +3421,7 @@
   short: "Scottish Government"
   url: "https://www.gov.scot/policies/salmon-and-recreational-fisheries/conservation/"
   kind: fish
-  rank: 108
+  rank: 104
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -3468,7 +3431,7 @@
   short: "Scottish Government"
   url: "https://www.gov.scot/publications/salmon-sea-trout-fishery-statistics-2025/pages/6/"
   kind: fish
-  rank: 109
+  rank: 105
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -3598,7 +3561,7 @@
   short: "The Grocer"
   url: "https://thegrocer.co.uk/in-season-mussels/197526.article"
   kind: fish
-  rank: 110
+  rank: 106
   type: trade
   published: undated
   accessed: 2026-11-10
@@ -3678,7 +3641,7 @@
   short: "The Guardian"
   url: "https://inkl.com/news/they-called-it-black-gold-but-should-cuttlefish-be-on-our-menus"
   kind: fish
-  rank: 111
+  rank: 107
   type: secondary
   published: 2025
   accessed: 2026-11-10
@@ -3921,7 +3884,7 @@
   short: ICES
   url: "https://www.ices.dk/about-ICES/projects/EU-RFP/EU Repository/ICES FIshMap/ICES FishMap species factsheet-thornback.pdf"
   kind: fish
-  rank: 112
+  rank: 108
   type: primary
   published: undated
   accessed: 2026-11-10
@@ -3931,7 +3894,7 @@
   short: IntraFish
   url: "https://www.intrafish.com/salmon/scottish-salmon-producer-launches-bespoke-farming-standard/2-1-1816653"
   kind: fish
-  rank: 113
+  rank: 109
   type: trade
   published: 2025
   accessed: 2026-11-10
@@ -3940,7 +3903,7 @@
   short: "The Irish News"
   url: "https://www.irishnews.com/business/2015/05/05/news/glenarm-firm-takes-further-leap-into-export-markets-129371/"
   kind: fish
-  rank: 114
+  rank: 110
   type: secondary
   published: 2015
   accessed: 2026-11-10
@@ -3949,7 +3912,7 @@
   short: "ITV News"
   url: "https://www.itv.com/news/2026-10-13/some-hake-and-coley-stocks-suffering-from-population-decline-consumers-warned"
   kind: fish
-  rank: 115
+  rank: 111
   type: secondary
   published: 2026
   accessed: 2026-11-10
@@ -3997,7 +3960,7 @@
   short: "Kent and Essex Inshore Fisheries and Conservation Authority"
   url: "https://www.kentandessex-ifca.gov.uk/website-content/annual-plan-2026-27-1768909917.pdf"
   kind: fish
-  rank: 116
+  rank: 112
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4007,7 +3970,7 @@
   short: "Kent and Essex Inshore Fisheries and Conservation Authority"
   url: "https://www.kentandessex-ifca.gov.uk/website-content/agenda-item-c2-essex-shore-report-1749671592.pdf"
   kind: fish
-  rank: 117
+  rank: 113
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -4017,7 +3980,7 @@
   short: "Kent and Essex Inshore Fisheries and Conservation Authority"
   url: "https://www.kentandessex-ifca.gov.uk/website-content/agenda-item-c2-essex-shore-report-1763458637.pdf"
   kind: fish
-  rank: 118
+  rank: 114
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -4027,7 +3990,7 @@
   short: "Kent and Essex Inshore Fisheries and Conservation Authority"
   url: "https://www.kentandessex-ifca.gov.uk/website-content/agenda-item-c2-essex-shore-report-1768901355.pdf"
   kind: fish
-  rank: 119
+  rank: 115
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4037,7 +4000,7 @@
   short: "Kent and Essex Inshore Fisheries and Conservation Authority"
   url: "https://www.kentandessex-ifca.gov.uk/website-content/agenda-item-c1-kent-shore-1749671582.pdf"
   kind: fish
-  rank: 120
+  rank: 116
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -4047,7 +4010,7 @@
   short: "Kent and Essex Inshore Fisheries and Conservation Authority"
   url: "https://www.kentandessex-ifca.gov.uk/website-content/agenda-item-c1-kent-shore-report-1768901346.pdf"
   kind: fish
-  rank: 121
+  rank: 117
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4057,7 +4020,7 @@
   short: "Kent and Essex Inshore Fisheries and Conservation Authority"
   url: "https://www.kentandessex-ifca.gov.uk/website-content/agenda-item-c1-kent-shore-report-1778576740.pdf"
   kind: fish
-  rank: 122
+  rank: 118
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4067,7 +4030,7 @@
   short: "Kent and Essex Inshore Fisheries and Conservation Authority"
   url: "https://kentandessex-ifca.gov.uk/im-interested-in/research/manila-clam-trial"
   kind: fish
-  rank: 123
+  rank: 119
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -4077,7 +4040,7 @@
   short: "Kent and Essex Inshore Fisheries and Conservation Authority"
   url: "https://www.kentandessex-ifca.gov.uk/website-content/agenda-item-b6-mc-trial-report-1778576658.pdf"
   kind: fish
-  rank: 124
+  rank: 120
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4087,7 +4050,7 @@
   short: "Kent and Essex Inshore Fisheries and Conservation Authority"
   url: "https://www.kentandessex-ifca.gov.uk/website-content/agenda-item-b3-manila-clam-update-1764588358.pdf"
   kind: fish
-  rank: 125
+  rank: 121
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -4097,7 +4060,7 @@
   short: "Kent and Essex IFCA"
   url: "https://kentandessex-ifca.gov.uk/im-interested-in/research/smps/thornback-ray3"
   kind: fish
-  rank: 126
+  rank: 122
   type: primary
   published: 2014
   accessed: 2026-11-10
@@ -4106,7 +4069,7 @@
   short: "Kent and Essex Inshore Fisheries and Conservation Authority"
   url: "https://www.kentandessex-ifca.gov.uk/website-content/keifca-whelk-fishery-flexible-permit-byelaw-signed-1646653098.pdf"
   kind: fish
-  rank: 127
+  rank: 123
   type: primary
   published: 2022
   accessed: 2026-11-10
@@ -4116,7 +4079,7 @@
   short: "Kent and Essex Inshore Fisheries and Conservation Authority"
   url: "https://www.kentandessex-ifca.gov.uk/website-content/agenda-item-b3-whelk-report-1737461902.pdf"
   kind: fish
-  rank: 128
+  rank: 124
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -4126,7 +4089,7 @@
   short: "Kent and Essex Inshore Fisheries and Conservation Authority"
   url: "https://www.kentandessex-ifca.gov.uk/website-content/agenda-item-b5-whelk-report-2025-2026-1768901273.pdf"
   kind: fish
-  rank: 129
+  rank: 125
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4136,7 +4099,7 @@
   short: "Kent and Essex IFCA"
   url: "https://kentandessex-ifca.gov.uk/i-want-to-find-out-about/local-species/thornback-ray"
   kind: fish
-  rank: 130
+  rank: 126
   type: primary
   published: undated
   accessed: 2026-11-10
@@ -4226,7 +4189,7 @@
   short: legislation.gov.uk
   url: "https://www.legislation.gov.uk/ssi/2007/19/data.xht"
   kind: fish
-  rank: 131
+  rank: 127
   type: primary
   published: 2007
   accessed: 2026-11-10
@@ -4256,7 +4219,7 @@
   short: legislation.gov.uk
   url: "https://www.legislation.gov.uk/eur/2016/72/article/13/adopted"
   kind: fish
-  rank: 132
+  rank: 128
   type: primary
   published: 2016
   accessed: 2026-11-10
@@ -4266,7 +4229,7 @@
   short: legislation.gov.uk
   url: "https://www.legislation.gov.uk/uksi/2016/716"
   kind: fish
-  rank: 133
+  rank: 129
   type: primary
   published: 2016
   accessed: 2026-11-10
@@ -4276,7 +4239,7 @@
   short: "London Farmers' Markets"
   url: "https://www.lfm.org.uk/producers/black-water-oysters/"
   kind: fish
-  rank: 134
+  rank: 130
   type: secondary
   published: undated
   accessed: 2026-11-10
@@ -4315,7 +4278,7 @@
   short: "Loch Duart"
   url: "https://lochduart.com/?p=5412"
   kind: fish
-  rank: 135
+  rank: 131
   type: secondary
   published: 2021
   accessed: 2026-11-10
@@ -4374,7 +4337,7 @@
   short: "Ministry of Agriculture, Fisheries and Food, Fisheries Laboratory Burnham-on-Crouch (hosted by Cefas)"
   url: "https://www.cefas.co.uk/Publications/lableaflets/lableaflet12.pdf"
   kind: fish
-  rank: 136
+  rank: 132
   type: primary
   published: 1966
   accessed: 2026-11-10
@@ -4394,7 +4357,7 @@
   short: "Marine Directorate, Scottish Government"
   url: "https://marine.gov.scot/sma/node/17412"
   kind: fish
-  rank: 137
+  rank: 133
   type: primary
   published: 2020
   accessed: 2026-11-10
@@ -4404,7 +4367,7 @@
   short: "Marine Conservation Society"
   url: "https://www.mcsuk.org/goodfishguide/species/atlantic-halibut/"
   kind: fish
-  rank: 138
+  rank: 134
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4414,7 +4377,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/atlantic-salmon/"
   kind: fish
-  rank: 139
+  rank: 135
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4424,7 +4387,7 @@
   short: "Marine Conservation Society"
   url: "https://www.mcsuk.org/goodfishguide/species/blonde-ray/"
   kind: fish
-  rank: 140
+  rank: 136
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4434,7 +4397,7 @@
   short: "Marine Conservation Society Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/blue-mussel/"
   kind: fish
-  rank: 141
+  rank: 137
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4444,7 +4407,7 @@
   short: "Marine Conservation Society"
   url: "https://www.mcsuk.org/goodfishguide/species/brill/"
   kind: fish
-  rank: 142
+  rank: 138
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4454,7 +4417,7 @@
   short: "Marine Conservation Society Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/brown-crab/"
   kind: fish
-  rank: 143
+  rank: 139
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4464,7 +4427,7 @@
   short: "Marine Conservation Society Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/brown-crab/wild/522/"
   kind: fish
-  rank: 144
+  rank: 140
   type: primary
   published: 2024
   accessed: 2026-11-10
@@ -4474,7 +4437,7 @@
   short: "Marine Conservation Society Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/brown-crab/wild/206/"
   kind: fish
-  rank: 145
+  rank: 141
   type: primary
   published: 2023
   accessed: 2026-11-10
@@ -4484,7 +4447,7 @@
   short: "Marine Conservation Society Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/brown-shrimp/"
   kind: fish
-  rank: 146
+  rank: 142
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4494,7 +4457,7 @@
   short: "Marine Conservation Society Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/brown-shrimp/wild/511/"
   kind: fish
-  rank: 147
+  rank: 143
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -4504,7 +4467,7 @@
   short: "Marine Conservation Society Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/brown-shrimp/wild/727/"
   kind: fish
-  rank: 148
+  rank: 144
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -4514,7 +4477,7 @@
   short: "Marine Conservation Society Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/cockle/"
   kind: fish
-  rank: 149
+  rank: 145
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4524,7 +4487,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/atlantic-cod/"
   kind: fish
-  rank: 150
+  rank: 146
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4534,7 +4497,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/atlantic-cod/wild/34/"
   kind: fish
-  rank: 151
+  rank: 147
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4544,7 +4507,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/atlantic-cod/wild/1321/"
   kind: fish
-  rank: 152
+  rank: 148
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -4554,7 +4517,7 @@
   short: "Marine Conservation Society"
   url: "https://www.mcsuk.org/goodfishguide/species/common-octopus/"
   kind: fish
-  rank: 153
+  rank: 149
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4564,7 +4527,7 @@
   short: "Marine Conservation Society"
   url: "https://www.mcsuk.org/goodfishguide/species/cuckoo-ray/"
   kind: fish
-  rank: 154
+  rank: 150
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4574,7 +4537,7 @@
   short: "Marine Conservation Society"
   url: "https://www.mcsuk.org/goodfishguide/species/common-cuttlefish/"
   kind: fish
-  rank: 155
+  rank: 151
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4584,7 +4547,7 @@
   short: "Marine Conservation Society"
   url: "https://www.mcsuk.org/goodfishguide/species/dab/"
   kind: fish
-  rank: 156
+  rank: 152
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4594,7 +4557,7 @@
   short: "Marine Conservation Society"
   url: "https://www.mcsuk.org/goodfishguide/species/dover-sole/"
   kind: fish
-  rank: 157
+  rank: 153
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4604,7 +4567,7 @@
   short: "Marine Conservation Society"
   url: "https://www.mcsuk.org/goodfishguide/species/european-squid/"
   kind: fish
-  rank: 158
+  rank: 154
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4614,7 +4577,7 @@
   short: "Marine Conservation Society"
   url: "https://www.mcsuk.org/goodfishguide/species/flapper-skate/"
   kind: fish
-  rank: 159
+  rank: 155
   type: primary
   published: undated
   accessed: 2026-11-10
@@ -4624,7 +4587,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/grey-mullet/"
   kind: fish
-  rank: 160
+  rank: 156
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4634,7 +4597,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/grey-mullet/wild/152/"
   kind: fish
-  rank: 161
+  rank: 157
   type: primary
   published: 2023
   accessed: 2026-11-10
@@ -4644,7 +4607,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/haddock/"
   kind: fish
-  rank: 162
+  rank: 158
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4654,7 +4617,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/european-hake/"
   kind: fish
-  rank: 163
+  rank: 159
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4664,7 +4627,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/herring/"
   kind: fish
-  rank: 164
+  rank: 160
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4674,7 +4637,7 @@
   short: "Marine Conservation Society"
   url: "https://www.mcsuk.org/goodfishguide/species/horned-octopus/"
   kind: fish
-  rank: 165
+  rank: 161
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4684,7 +4647,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/john-dory/"
   kind: fish
-  rank: 166
+  rank: 162
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4694,7 +4657,7 @@
   short: "Marine Conservation Society Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/king-scallop/"
   kind: fish
-  rank: 167
+  rank: 163
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4704,7 +4667,7 @@
   short: "Marine Conservation Society"
   url: "https://www.mcsuk.org/goodfishguide/species/lemon-sole/"
   kind: fish
-  rank: 168
+  rank: 164
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4714,7 +4677,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/ling/"
   kind: fish
-  rank: 169
+  rank: 165
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4724,7 +4687,7 @@
   short: "Marine Conservation Society Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/european-lobster/"
   kind: fish
-  rank: 170
+  rank: 166
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4734,7 +4697,7 @@
   short: "Marine Conservation Society Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/european-lobster/wild/464/"
   kind: fish
-  rank: 171
+  rank: 167
   type: primary
   published: 2023
   accessed: 2026-11-10
@@ -4744,7 +4707,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/mackerel/"
   kind: fish
-  rank: 172
+  rank: 168
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4754,7 +4717,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/mackerel/wild/193/"
   kind: fish
-  rank: 173
+  rank: 169
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -4764,7 +4727,7 @@
   short: "Marine Conservation Society"
   url: "https://www.mcsuk.org/goodfishguide/species/megrim/"
   kind: fish
-  rank: 174
+  rank: 170
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4774,7 +4737,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/monkfish/"
   kind: fish
-  rank: 175
+  rank: 171
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4784,7 +4747,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/black-bellied-monkfish"
   kind: fish
-  rank: 176
+  rank: 172
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4794,7 +4757,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/white-monkfish"
   kind: fish
-  rank: 177
+  rank: 173
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4804,7 +4767,7 @@
   short: "Marine Conservation Society Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/native-oyster/"
   kind: fish
-  rank: 178
+  rank: 174
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4814,7 +4777,7 @@
   short: "Marine Conservation Society Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/pacific-oyster/"
   kind: fish
-  rank: 179
+  rank: 175
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4824,7 +4787,7 @@
   short: "Marine Conservation Society"
   url: "https://www.mcsuk.org/goodfishguide/species/plaice/"
   kind: fish
-  rank: 180
+  rank: 176
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4834,7 +4797,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/pollack/"
   kind: fish
-  rank: 181
+  rank: 177
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4844,7 +4807,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/pollack/wild/783/"
   kind: fish
-  rank: 182
+  rank: 178
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -4854,7 +4817,7 @@
   short: "Marine Conservation Society Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/razor-clam/"
   kind: fish
-  rank: 183
+  rank: 179
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4864,7 +4827,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/red-gurnard/"
   kind: fish
-  rank: 184
+  rank: 180
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4874,7 +4837,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/red-mullet/"
   kind: fish
-  rank: 185
+  rank: 181
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4884,7 +4847,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/sardine/"
   kind: fish
-  rank: 186
+  rank: 182
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4894,7 +4857,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/sardine/wild/954/"
   kind: fish
-  rank: 187
+  rank: 183
   type: primary
   published: undated
   accessed: 2026-11-10
@@ -4904,7 +4867,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/sardine/wild/475/"
   kind: fish
-  rank: 188
+  rank: 184
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -4914,7 +4877,7 @@
   short: "Marine Conservation Society Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/scampi/"
   kind: fish
-  rank: 189
+  rank: 185
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4924,7 +4887,7 @@
   short: "Marine Conservation Society Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/scampi/wild/582/"
   kind: fish
-  rank: 190
+  rank: 186
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -4934,7 +4897,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/seabass/"
   kind: fish
-  rank: 191
+  rank: 187
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4944,7 +4907,7 @@
   short: "Marine Conservation Society Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/spider-crab/wild/509/"
   kind: fish
-  rank: 192
+  rank: 188
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -4954,7 +4917,7 @@
   short: "Marine Conservation Society Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/spider-crab/"
   kind: fish
-  rank: 193
+  rank: 189
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4964,7 +4927,7 @@
   short: "Marine Conservation Society"
   url: "https://www.mcsuk.org/goodfishguide/species/spotted-ray/"
   kind: fish
-  rank: 194
+  rank: 190
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4974,7 +4937,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/sprat/"
   kind: fish
-  rank: 195
+  rank: 191
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -4984,7 +4947,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/sprat/wild/202/"
   kind: fish
-  rank: 196
+  rank: 192
   type: primary
   published: 2024
   accessed: 2026-11-10
@@ -4994,7 +4957,7 @@
   short: "Marine Conservation Society"
   url: "https://www.mcsuk.org/goodfishguide/species/thornback-ray/"
   kind: fish
-  rank: 197
+  rank: 193
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -5004,7 +4967,7 @@
   short: "Marine Conservation Society"
   url: "https://www.mcsuk.org/goodfishguide/species/turbot/"
   kind: fish
-  rank: 198
+  rank: 194
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -5014,7 +4977,7 @@
   short: "Marine Conservation Society"
   url: "https://www.mcsuk.org/goodfishguide/species/undulate-ray/"
   kind: fish
-  rank: 199
+  rank: 195
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -5024,7 +4987,7 @@
   short: "Marine Conservation Society Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/common-whelk/"
   kind: fish
-  rank: 200
+  rank: 196
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -5034,7 +4997,7 @@
   short: "Marine Conservation Society Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/common-whelk/wild/1039/"
   kind: fish
-  rank: 201
+  rank: 197
   type: primary
   published: 2023
   accessed: 2026-11-10
@@ -5044,7 +5007,7 @@
   short: "Marine Conservation Society Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/common-whelk/wild/1033/"
   kind: fish
-  rank: 202
+  rank: 198
   type: primary
   published: 2023
   accessed: 2026-11-10
@@ -5054,7 +5017,7 @@
   short: "Marine Conservation Society, Good Fish Guide"
   url: "https://www.mcsuk.org/goodfishguide/species/whiting/"
   kind: fish
-  rank: 203
+  rank: 199
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -5064,7 +5027,7 @@
   short: "Marine Conservation Society"
   url: "https://www.mcsuk.org/goodfishguide/species/witch/"
   kind: fish
-  rank: 204
+  rank: 200
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -5074,7 +5037,7 @@
   short: "Marine Management Organisation"
   url: "https://assets.publishing.service.gov.uk/media/67f78d456812c7adcf513e94/MMO_Cuttlefish_Action_Plan.pdf"
   kind: fish
-  rank: 205
+  rank: 201
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -5083,7 +5046,7 @@
   short: "Marine Management Organisation"
   url: "https://assets.publishing.service.gov.uk/media/696f4fb87e827090d02d41f0/Cuttlefish_Roadshow_Outputs_Final_v3.0.pdf"
   kind: fish
-  rank: 206
+  rank: 202
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -5092,7 +5055,7 @@
   short: "Marine Management Organisation"
   url: "https://assets.publishing.service.gov.uk/media/69454170888ddc41b48a53f4/Cuttlefish_Market_Sampling_Report_2025.pdf"
   kind: fish
-  rank: 207
+  rank: 203
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -5101,7 +5064,7 @@
   short: "Marine Management Organisation (hosted by Northumberland IFCA)"
   url: "https://nifca.gov.uk/wp-content/uploads/2022/02/MMO_nephrops-Farne-Deeps-sustainable-fishing-plan_May-2012.pdf"
   kind: fish
-  rank: 208
+  rank: 204
   type: primary
   published: 2012
   accessed: 2026-11-10
@@ -5111,7 +5074,7 @@
   short: "Marine Management Organisation (GOV.UK)"
   url: "https://assets.publishing.service.gov.uk/media/67c87107ae2aa47d2f5ae321/1_Page_Poster_King_Scallop_Closure_decision_2025.pdf"
   kind: fish
-  rank: 209
+  rank: 205
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -5120,7 +5083,7 @@
   short: "Marine Management Organisation (GOV.UK)"
   url: "https://assets.publishing.service.gov.uk/media/69c1422c7e02b81c0d1c7663/King_scallop_closure__decision_2026.pdf"
   kind: fish
-  rank: 210
+  rank: 206
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -5148,7 +5111,7 @@
   short: "Marine Stewardship Council"
   url: "https://fisheries.msc.org/en/fisheries/cornwall-sardine-uk/"
   kind: fish
-  rank: 211
+  rank: 207
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -5158,7 +5121,7 @@
   short: "Marine Stewardship Council"
   url: "https://www.msc.org/uk/what-you-can-do/sustainable-fish-to-eat-in-the-uk/herring"
   kind: fish
-  rank: 212
+  rank: 208
   type: primary
   published: undated
   accessed: 2026-11-10
@@ -5168,7 +5131,7 @@
   short: "Marine Stewardship Council"
   url: "https://www.msc.org/uk/what-you-can-do/sustainable-fish-to-eat-in-the-uk/sardines"
   kind: fish
-  rank: 213
+  rank: 209
   type: primary
   published: undated
   accessed: 2026-11-10
@@ -5178,7 +5141,7 @@
   short: "Marine Stewardship Council UK"
   url: "https://www.msc.org/uk/what-we-are-doing/uk-irish-fisheries/wash-brown-shrimp"
   kind: fish
-  rank: 214
+  rank: 210
   type: primary
   published: undated
   accessed: 2026-11-10
@@ -5208,7 +5171,7 @@
   short: "North Atlantic Salmon Conservation Organization (UK submission)"
   url: "https://nasco.int/wp-content/uploads/2025/05/NEA2505_Mixed-Stock-Fisheries-Tabled-by-the-United-Kingdom.pdf"
   kind: fish
-  rank: 215
+  rank: 211
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -5383,7 +5346,7 @@
   short: "North Eastern Inshore Fisheries and Conservation Authority"
   url: "https://www.ne-ifca.gov.uk/Press-Releases/20262027-neifca-permitted-scallop-dredge-fishery"
   kind: fish
-  rank: 216
+  rank: 212
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -5393,7 +5356,7 @@
   short: "North Eastern Inshore Fisheries and Conservation Authority"
   url: "https://www.ne-ifca.gov.uk/Press-Releases/scallop-dredging-permits-20231"
   kind: fish
-  rank: 217
+  rank: 213
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -5423,7 +5386,7 @@
   short: "Northumberland Inshore Fisheries and Conservation Authority"
   url: "https://nifca.gov.uk/wp-content/uploads/2023/08/NIFCA-report-Crab-2023-Status-Report.pdf"
   kind: fish
-  rank: 218
+  rank: 214
   type: primary
   published: 2023
   accessed: 2026-11-10
@@ -5432,7 +5395,7 @@
   short: "North Norfolk News"
   url: "https://www.northnorfolknews.co.uk/news/north-norfolk-fishermen-catching-spiny-spider-crabs-9168568"
   kind: fish
-  rank: 219
+  rank: 215
   type: secondary
   published: undated
   accessed: 2026-11-10
@@ -5442,7 +5405,7 @@
   short: "Northern Times"
   url: "https://www.northern-times.co.uk/news/salmon-firms-french-connection-is-a-source-of-pride-233885/"
   kind: fish
-  rank: 220
+  rank: 216
   type: secondary
   published: 2021
   accessed: 2026-11-10
@@ -5451,7 +5414,7 @@
   short: "Northumberland Seafood (Amble Development Trust)"
   url: "https://northumberlandseafood.co.uk/portfolio-item/brill/"
   kind: fish
-  rank: 221
+  rank: 217
   type: secondary
   published: 2016
   accessed: '2026-11-10'
@@ -5461,7 +5424,7 @@
   short: "Northumberland Seafood (Amble Development Trust)"
   url: "https://northumberlandseafood.co.uk/portfolio-item/dab/"
   kind: fish
-  rank: 222
+  rank: 218
   type: secondary
   published: 2016
   accessed: '2026-11-10'
@@ -5471,7 +5434,7 @@
   short: "Northumberland Seafood (Amble Development Trust)"
   url: "https://northumberlandseafood.co.uk/portfolio-item/dover-sole/"
   kind: fish
-  rank: 223
+  rank: 219
   type: secondary
   published: 2016
   accessed: '2026-11-10'
@@ -5481,7 +5444,7 @@
   short: "Northumberland Seafood (Amble Development Trust)"
   url: "https://northumberlandseafood.co.uk/portfolio-item/gurnard/"
   kind: fish
-  rank: 224
+  rank: 220
   type: secondary
   published: 2016
   accessed: 2026-11-10
@@ -5491,7 +5454,7 @@
   short: "Northumberland Seafood (Amble Development Trust)"
   url: "https://northumberlandseafood.co.uk/portfolio-item/halibut/"
   kind: fish
-  rank: 225
+  rank: 221
   type: secondary
   published: 2016
   accessed: '2026-11-10'
@@ -5501,7 +5464,7 @@
   short: "Northumberland Seafood (Amble Development Trust)"
   url: "https://northumberlandseafood.co.uk/portfolio-item/herring/"
   kind: fish
-  rank: 226
+  rank: 222
   type: secondary
   published: 2016
   accessed: 2026-11-10
@@ -5511,7 +5474,7 @@
   short: "Northumberland Seafood (Amble Development Trust)"
   url: "https://northumberlandseafood.co.uk/portfolio-item/lemon-sole/"
   kind: fish
-  rank: 227
+  rank: 223
   type: secondary
   published: 2016
   accessed: '2026-11-10'
@@ -5521,7 +5484,7 @@
   short: "Northumberland Seafood (Amble Development Trust)"
   url: "https://northumberlandseafood.co.uk/portfolio-item/ling/"
   kind: fish
-  rank: 228
+  rank: 224
   type: secondary
   published: 2016
   accessed: 2026-11-10
@@ -5531,7 +5494,7 @@
   short: "Northumberland Seafood (Amble Development Trust)"
   url: "https://northumberlandseafood.co.uk/portfolio-item/mackerel/"
   kind: fish
-  rank: 229
+  rank: 225
   type: secondary
   published: 2016
   accessed: 2026-11-10
@@ -5541,7 +5504,7 @@
   short: "Northumberland Seafood (Amble Development Trust)"
   url: "https://northumberlandseafood.co.uk/portfolio-item/plaice/"
   kind: fish
-  rank: 230
+  rank: 226
   type: secondary
   published: 2016
   accessed: '2026-11-10'
@@ -5551,7 +5514,7 @@
   short: "Northumberland Seafood (Amble Development Trust)"
   url: "https://northumberlandseafood.co.uk/portfolio-item/brown-crab/"
   kind: fish
-  rank: 231
+  rank: 227
   type: secondary
   published: 2016
   accessed: 2026-11-10
@@ -5561,7 +5524,7 @@
   short: "Northumberland Seafood (Amble Development Trust)"
   url: "https://northumberlandseafood.co.uk/portfolio-item/lobster/"
   kind: fish
-  rank: 232
+  rank: 228
   type: secondary
   published: 2016
   accessed: 2026-11-10
@@ -5571,7 +5534,7 @@
   short: "Northumberland Seafood (Amble Development Trust)"
   url: "https://northumberlandseafood.co.uk/north-east-fish-shellfish-species/seasonality/"
   kind: fish
-  rank: 233
+  rank: 229
   type: secondary
   published: 2015
   accessed: '2026-11-10'
@@ -5581,7 +5544,7 @@
   short: "Northumberland Seafood (Amble Development Trust)"
   url: "https://northumberlandseafood.co.uk/north-east-fish-shellfish-species/"
   kind: fish
-  rank: 234
+  rank: 230
   type: secondary
   published: 2016
   accessed: '2026-11-10'
@@ -5591,7 +5554,7 @@
   short: "Northumberland Seafood (Amble Development Trust)"
   url: "https://northumberlandseafood.co.uk/north-east-fish-shellfish-species/seasonality/"
   kind: fish
-  rank: 235
+  rank: 231
   type: secondary
   published: 2015
   accessed: 2026-11-10
@@ -5601,7 +5564,7 @@
   short: "Northumberland Seafood (Amble Development Trust)"
   url: "https://northumberlandseafood.co.uk/portfolio-item/turbot/"
   kind: fish
-  rank: 236
+  rank: 232
   type: secondary
   published: 2016
   accessed: '2026-11-10'
@@ -5611,7 +5574,7 @@
   short: "Northumberland Seafood (Amble Development Trust)"
   url: "https://northumberlandseafood.co.uk/portfolio-item/whiting/"
   kind: fish
-  rank: 237
+  rank: 233
   type: secondary
   published: 2016
   accessed: 2026-11-10
@@ -5621,7 +5584,7 @@
   short: "Northumberland Seafood (Amble Development Trust)"
   url: "https://northumberlandseafood.co.uk/portfolio-item/witch/"
   kind: fish
-  rank: 238
+  rank: 234
   type: secondary
   published: 2016
   accessed: '2026-11-10'
@@ -5661,7 +5624,7 @@
   short: "North Western Inshore Fisheries and Conservation Authority"
   url: "https://www.nw-ifca.gov.uk/shrimps_northwest"
   kind: fish
-  rank: 239
+  rank: 235
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -5710,7 +5673,7 @@
   short: "The Orkney News"
   url: "https://theorkneynews.scot/2025/10/22/they-have-trashed-the-summer-grounds-and-are-into-our-winter-grounds-now-the-destruction-of-orkneys-dived-scallops-sector/comment-page-1/amp/"
   kind: fish
-  rank: 240
+  rank: 236
   type: secondary
   published: 2025
   accessed: 2026-11-10
@@ -6243,7 +6206,7 @@
   short: "Rockfish (Skipper's Log blog)"
   url: "https://therockfish.co.uk/blogs/skippers-log/the-return-of-salmon-at-rockfish"
   kind: fish
-  rank: 241
+  rank: 237
   type: secondary
   published: undated
   accessed: 2026-11-10
@@ -6323,7 +6286,7 @@
   short: "Salmon Business"
   url: "https://www.salmonbusiness.com/loch-duart-introduces-bespoke-welfare-standard-for-small-scale-salmon-farming/"
   kind: fish
-  rank: 242
+  rank: 238
   type: trade
   published: 2025
   accessed: 2026-11-10
@@ -6332,7 +6295,7 @@
   short: Saveur
   url: "https://www.saveur.com/norfolk-england-mussels/"
   kind: fish
-  rank: 243
+  rank: 239
   type: secondary
   published: 2016
   accessed: 2026-11-10
@@ -6341,7 +6304,7 @@
   short: "Scottish Government"
   url: "https://www.gov.scot/publications/proposed-fisheries-management-plan-north-sea-nephrops/pages/9/"
   kind: fish
-  rank: 244
+  rank: 240
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -6351,7 +6314,7 @@
   short: "Scottish Government"
   url: "https://www.gov.scot/publications/fish-shellfish-stocks-2015-edition/pages/19/"
   kind: fish
-  rank: 245
+  rank: 241
   type: primary
   published: 2015
   accessed: 2026-11-10
@@ -6370,7 +6333,7 @@
   short: "Scottish Government"
   url: "https://www.gov.scot/publications/scottish-scallop-stocks-results-2025-stock-assessments/pages/3/"
   kind: fish
-  rank: 246
+  rank: 242
   type: primary
   published: 2025
   accessed: 2026-11-10
@@ -6409,7 +6372,7 @@
   short: Seafish
   url: "https://www.seafish.org/responsible-sourcing/fishing-gear-database/gear/pots-and-traps-cuttlefish/"
   kind: fish
-  rank: 247
+  rank: 243
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -6419,7 +6382,7 @@
   short: Seafish
   url: "https://www.seafish.org/media/l3cf2g5e/seafishspeciesguide_lemon_sole_201401.pdf"
   kind: fish
-  rank: 248
+  rank: 244
   type: primary
   published: 2014
   accessed: 2026-11-10
@@ -6428,7 +6391,7 @@
   short: Seafish
   url: "https://seafoodacademy.org/pdfs/seafood-guide.pdf"
   kind: fish
-  rank: 249
+  rank: 245
   type: primary
   published: 2009
   accessed: 2026-11-10
@@ -6437,7 +6400,7 @@
   short: Seafish
   url: "https://issuu.com/capnh/docs/seafishspeciesguide_gurnard_201012"
   kind: fish
-  rank: 250
+  rank: 246
   type: primary
   published: 2010
   accessed: 2026-11-10
@@ -6446,7 +6409,7 @@
   short: Seafish
   url: "https://www.seafish.org/document/?id=33832"
   kind: fish
-  rank: 251
+  rank: 247
   type: primary
   published: 2009
   accessed: 2026-11-10
@@ -6455,7 +6418,7 @@
   short: SeafoodSource
   url: "https://www.seafoodsource.com/features/bring-on-the-natives"
   kind: fish
-  rank: 252
+  rank: 248
   type: trade
   published: undated
   accessed: 2026-11-10
@@ -6692,7 +6655,7 @@
   short: "Sussex IFCA"
   url: "https://www.sussex-ifca.gov.uk/commercial-fishing"
   kind: fish
-  rank: 253
+  rank: 249
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -6702,7 +6665,7 @@
   short: "Sussex Inshore Fisheries and Conservation Authority"
   url: "https://www.sussex-ifca.gov.uk/regulations"
   kind: fish
-  rank: 254
+  rank: 250
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -6712,7 +6675,7 @@
   short: "Sussex Inshore Fisheries and Conservation Authority"
   url: "https://www.sussex-ifca.gov.uk/species"
   kind: fish
-  rank: 255
+  rank: 251
   type: primary
   published: 2026
   accessed: 2026-11-10
@@ -6722,7 +6685,7 @@
   short: "Sussex Inshore Fisheries and Conservation Authority"
   url: "https://www.sussex-ifca.gov.uk/species"
   kind: fish
-  rank: 256
+  rank: 252
   type: primary
   published: undated
   accessed: 2026-11-10
@@ -6831,7 +6794,7 @@
   short: "Through the Gaps (blog)"
   url: "https://blog.through-the-gaps.co.uk/2026/02/cornwall-good-seafood-guide-winter-2026.html"
   kind: fish
-  rank: 257
+  rank: 253
   type: secondary
   published: 2026
   accessed: 2026-11-10
@@ -6850,7 +6813,7 @@
   short: "Undercurrent News"
   url: "https://www.undercurrentnews.com/2024/08/29/loch-duart-exits-unfit-rspca-certification-scheme/"
   kind: fish
-  rank: 258
+  rank: 254
   type: trade
   published: 2024
   accessed: 2026-11-10
@@ -6859,7 +6822,7 @@
   short: "Undercurrent News"
   url: "https://www.undercurrentnews.com/2026/04/09/latest-mcs-good-fish-guide-has-no-recommended-choices-for-uk-caught-cod/"
   kind: fish
-  rank: 259
+  rank: 255
   type: trade
   published: 2026
   accessed: 2026-11-10
@@ -6957,7 +6920,7 @@
   short: "We Are Aquaculture"
   url: "https://weareaquaculture.com/news/33433"
   kind: fish
-  rank: 260
+  rank: 256
   type: trade
   published: 2023
   accessed: 2026-11-10
@@ -7269,15 +7232,6 @@
   published: 2013
   accessed: 2026-11-10
   note: "Dated 12 Jun 2013."
-- key: worldfishing-mackerel-2023
-  name: "Scottish mackerel enjoys bumper year-end (4 December 2023)"
-  short: "World Fishing & Aquaculture"
-  url: "https://www.worldfishing.net/fisheries/scottish-mackerel-enjoys-bumper-year-end/1489492.article"
-  kind: fish
-  rank: 261
-  type: trade
-  published: 2023
-  accessed: 2026-11-10
 - key: wt-foraging-apr
   name: "Foraging in April"
   short: "Woodland Trust"

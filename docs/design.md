@@ -233,7 +233,7 @@ needs a food uses one of these as it is.
   label, optionally with a count, over rows with no tag; a hairline above
   every group but the first. Home's families, Now's timings and kinds.
 - **Band** (`_includes/band.html`, `band` in `site.js`): one band of the
-  digest, its id its class (`arrived`, `last`, `onway`, `still`, `store`,
+  digest, its id its class (`arrived`, `last`, `onway`, `still`, `store`, `landed`,
   `glass`): an Anton heading with the count (caps, muted), then groups in
   one of three shapes: `plain` (one A to Z list), `phrase` (a group per
   timing, soonest first) or `kind` (a group per kind with its count). An
@@ -480,7 +480,9 @@ with `text-wrap: pretty`.
   the ring's colour; a just-about run is drawn a day at a time, rising
   into a season that follows, falling out of one that precedes, flat
   when it touches neither or both; a storage run is one dash, the colour
-  30% into the grey; a ring with `shades` sweeps them across its
+  30% into the grey; weeks on sale but not at their best (`landed`) are a
+  line in the full colour, two fifths of the ring wide, so they never
+  look like storage; a ring with `shades` sweeps them across its
   in-season run. The hand is hidden until JavaScript points it at today,
   then sweeps round from January; the date sits in the hole. The dial has
   no legend of its own.
@@ -517,7 +519,8 @@ the address carries `week=` and, in another year, `year=`. The bands,
 each the full width, 40px apart, each left out when empty unless it has
 an empty line: Just arrived (A to Z), On the way out and On the way in
 (grouped by one timing, soonest first), Great this week (by kind with
-counts), Available from storage and Under glass (by kind). A count
+counts), Available from storage, Under glass and Around now, but not at
+their best (by kind). A count
 beside a section's label is caps, muted, as beside a group's. On the way
 out and On the way in group by the distance to the one boundary alone
 ("A few days left", "A week or two away"); the rest of a food's phrase
@@ -592,7 +595,8 @@ stands on a printed or script-less calendar.
   about" bars fade between `--off` and `--c` in oklab (rising into a
   season that follows, falling out of one that precedes, flat when it
   touches neither or both; year ends count as adjacent); storage bars are
-  flat, the colour 30% into the grey. Variety colours override food
+  flat, the colour 30% into the grey; a `landed` bar is the full colour,
+  two fifths of the row high. Variety colours override food
   colours row by row.
 - Month starts are the fixed list `1,5,9,14,18,23,27,31,36,40,44,49` in
   every template; they must agree with the data tools.
@@ -877,7 +881,8 @@ charts that work without it; it borrows the hand and Now's bands from
   never "Last chance" or "Still great but"; the anchors stay `#last` and
   `#onway`. "Available from storage", never "from store". "Under glass",
   never "glasshouse-grown", though the ring in the data is still
-  "Glasshouse". "Mid-" always hyphenated; "early" and "late" never.
+  "Glasshouse". A fish is "landed" and a plant "around", "best from early
+  October", never "at its best", so the words fit a plural. "Mid-" always hyphenated; "early" and "late" never.
 - The phrases are deadpan, not matey: "A few days left", "Tailing off
   until late November", "in earnest", never "At its best", "Just about",
   "properly" or "any day now". The four distances are the same shape

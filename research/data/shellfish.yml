@@ -260,7 +260,7 @@
         names no best-quality months yet (fitd-lobster). Rule 3 applied. No source was found linking lobster moulting
         to eating quality. Landings are concentrated in May-December, the key UK fishing season (mcs-lobster-scotland-east).
         Northumberland Seafood gives no fishing season; it says females carry eggs from September to April-May (northumberland-seafood-lobster).
-        Areas: ICES IVa-IVb, Northumberland, Durham, Yorkshire and east Scotland.'
+        Areas: ICES IVb, Northumberland, Durham and Yorkshire.'
       discrepancy: 'Pass 3 change: the earlier window (in May-December, avail January-April) came from the MCS key
         fishing season, which is a landings statement (mcs-lobster-scotland-east), not a best-to-eat one.'
     mcs:
@@ -402,6 +402,7 @@
     confidence: moderate
     sources:
     - fitd-langoustines
+    - helen-northumberland-chart
     - scotgov-nephrops-fmp
     - scotgov-nephrops-stocks-2015
     - mcs-scampi
@@ -417,15 +418,16 @@
       - in
     notes:
       season: 'In = best to eat: Seafish''s consumer guide says langoustines can be eaten all year and gives January,
-        February and October-December as best quality, UK-wide (fitd-langoustines). Avail = landings: on the Scottish
-        North Sea grounds, Fladen FU7, Firth of Forth FU8 and Moray Firth FU9 (ICES IVa-IVb), 2020-24 average monthly
-        landings peak in July and are lowest in May, but are landed every month (scotgov-nephrops-fmp, published
-        March 2026). Females spawn in September and carry eggs in their burrows until April-May, so winter catches
-        are mostly males (scotgov-nephrops-stocks-2015).'
+        February and October-December as best quality, UK-wide (fitd-langoustines). Avail = landings: Northumberland
+        Seafood''s chart, as Helen transcribed it, has them landed all year (helen-northumberland-chart). Background,
+        not the basis of these dates: on the Scottish North Sea grounds, Fladen FU7, Firth of Forth FU8 and Moray
+        Firth FU9 (ICES IVa-IVb), 2020-24 average monthly landings peak in July and are lowest in May, but are landed
+        every month (scotgov-nephrops-fmp, published March 2026). Females spawn in September and carry eggs in their
+        burrows until April-May, so winter catches are mostly males (scotgov-nephrops-stocks-2015).'
       discrepancy: 'Pass 3 change: the earlier in window, June-August, was the landings peak (scotgov-nephrops-fmp).
         It now falls in avail, because the best-quality months are winter (fitd-langoustines).'
-      year_round: Landed all year (scotgov-nephrops-fmp); best quality October-February (fitd-langoustines). Avail
-        here means out of its best season, not hard to get.
+      year_round: Landed all year (helen-northumberland-chart); best quality October-February (fitd-langoustines).
+        Avail here means out of its best season, not hard to get.
     mcs:
       read: 2026-11-10
       ratings:
@@ -716,6 +718,7 @@
     confidence: moderate
     sources:
     - neifca-scallop-dredge-2026
+    - helen-northumberland-chart
     - neifca-scallop-permits-2026
     - scotgov-scallop-stocks-2025
     - defra-king-scallop-fmp-annexes-2023
@@ -737,9 +740,10 @@
         2027 (neifca-scallop-dredge-2026). The 30 April end is read from that gear-clearance window; the notice
         gives no separate closing date. Only four permits are issued, for vessels up to 12m, or 18.3m with a track
         record (neifca-scallop-permits-2026). Legal-week rule applied: 1 November falls in week 44 and 30 April
-        in week 18. Outside it, avail: the Scottish king scallop fishery, including the east coast (ICES IVa-IVb),
-        is now a year-round activity (scotgov-scallop-stocks-2025). Defra notes clear seasonality in English scallop
-        landings, and that meat yield is best just before spawning and lowest just after (defra-king-scallop-fmp-annexes-2023).
+        in week 18. Outside it, avail: Northumberland Seafood''s chart, as Helen transcribed it, has scallops landed
+        all year (helen-northumberland-chart). Background, not the basis of these dates: the Scottish king scallop
+        fishery is now a year-round activity (scotgov-scallop-stocks-2025). Defra notes clear seasonality in English
+        scallop landings, and that meat yield is best just before spawning and lowest just after (defra-king-scallop-fmp-annexes-2023).
         Hartlepool, Scarborough and Whitby are significant landing ports.'
       discrepancy: Seafish's consumer guide gives August-September as best quality and April-September as the most
         readily available months, UK-wide (fitd-scallops). That clashes with Defra, which says summer scallops are

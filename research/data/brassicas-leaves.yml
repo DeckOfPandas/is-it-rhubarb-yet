@@ -232,6 +232,7 @@
   - name: Spring greens
     kind: whole
     confidence: moderate
+    off_peak: true
     sources:
     - vegsoc-seasonal
     - oddbox-seasonal
@@ -338,6 +339,7 @@
   - name: Kale
     kind: whole
     confidence: moderate
+    off_peak: true
     sources:
     - freshplaza-kale-reynolds
     - freshplaza-kale-mkc
@@ -482,6 +484,7 @@
   - name: Chicory & Radicchio
     kind: whole
     confidence: low
+    off_peak: true
     sources:
     - vegsoc-seasonal
     - oddbox-seasonal

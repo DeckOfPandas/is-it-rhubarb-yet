@@ -1877,34 +1877,6 @@
   type: trade
   published: 2024
   accessed: 2026-11-10
-- key: fishfocus-mackerel-2025
-  name: "High quality Scottish mackerel in strong demand from markets (22 January 2025)"
-  short: "Fish Focus"
-  url: "https://fishfocus.co.uk/high-quality-scottish-mackerel-in-strong-demand-from-markets/"
-  kind: fish
-  rank: 86
-  type: trade
-  published: 2025
-  accessed: 2026-11-10
-- key: fishfocus-mackerel-autumn-2025
-  name: "Good abundance of mackerel for Scottish fishery this autumn (12 November 2025)"
-  short: "Fish Focus"
-  url: "https://fishfocus.co.uk/good-abundance-of-mackerel-for-scottish-fishery-this-autumn/"
-  kind: fish
-  rank: 87
-  type: trade
-  published: 2025
-  accessed: 2026-11-10
-- key: fishingdaily-mackerel-autumn
-  name: "End of the year mackerel fishery successfully completed for Scottish fleet (undated)"
-  short: "The Fishing Daily"
-  url: "https://thefishingdaily.com/featured-news/end-of-the-year-mackerel-fishery-successfully-completed-for-scottish-fleet/"
-  kind: fish
-  rank: 88
-  type: trade
-  published: undated
-  accessed: 2026-11-10
-  note: "No date on the page or in the URL; its image paths are from 2020, which suggests late 2020 but does not fix it."
 - key: fishingdaily-scot-squid-2025
   name: "MSP Inquiry Reveals Gaps In Inshore Fishery Information"
   short: "The Fishing Daily"
@@ -3434,15 +3406,6 @@
   rank: 105
   type: primary
   published: 2025
-  accessed: 2026-11-10
-- key: govscot-inshore-mackerel-review
-  name: "Trial mackerel inshore fishery 2014-2017: review (1 November 2017)"
-  short: "Scottish Government"
-  url: "https://www.gov.scot/publications/review-trial-mackerel-inshore-fishery-2014-2017/pages/3/"
-  kind: fish
-  rank: 106
-  type: primary
-  published: 2017
   accessed: 2026-11-10
 - key: govscot-ling-fmp-2025
   name: "Proposed Northern Shelf Ling Fisheries Management Plan: background (20 November 2025)"
@@ -7269,15 +7232,6 @@
   published: 2013
   accessed: 2026-11-10
   note: "Dated 12 Jun 2013."
-- key: worldfishing-mackerel-2023
-  name: "Scottish mackerel enjoys bumper year-end (4 December 2023)"
-  short: "World Fishing & Aquaculture"
-  url: "https://www.worldfishing.net/fisheries/scottish-mackerel-enjoys-bumper-year-end/1489492.article"
-  kind: fish
-  rank: 261
-  type: trade
-  published: 2023
-  accessed: 2026-11-10
 - key: wt-foraging-apr
   name: "Foraging in April"
   short: "Woodland Trust"

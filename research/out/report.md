@@ -2,7 +2,7 @@
 
 Generated 2027-01-02 by `build/merge.py`. Rules: `rules.md`.
 
-178 foods, 323 lines, 701 cited sources (published 406 from 2021, 108 2016-20, 106 before 2016, 81 undated).
+178 foods, 323 lines, 696 cited sources (published 403 from 2021, 107 2016-20, 106 before 2016, 80 undated).
 
 ## Confidence by group
 
@@ -20,7 +20,7 @@ Generated 2027-01-02 by `build/merge.py`. Rules: `rules.md`.
 | foraged-wild | 0 | 16 | 7 |
 | fungi | 1 | 4 | 9 |
 | herbs | 0 | 8 | 21 |
-| fish-shellfish | 7 | 45 | 48 |
+| fish-shellfish | 7 | 44 | 49 |
 | meat-game | 20 | 11 | 4 |
 
 ## Lines with no dates (5)

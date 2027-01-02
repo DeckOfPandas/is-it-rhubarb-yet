@@ -132,6 +132,11 @@ def main():
                 notes = line.get("notes") or {}
                 if line.get("verdict"):
                     errors.append(f"{where}: line-level verdict is retired; use unsold or no_supply")
+                if "off_peak" in line:
+                    on_sale = {w for a, b, st in weeks if st in ("in", "avail") for w in range(a, b + 1)}
+                    if line["off_peak"] is not True or len(on_sale) != 52 or food.get("group") == "fish-shellfish":
+                        errors.append(f"{where}: off_peak is true, on a plant line on sale all year")
+                    stats["off_peak"] += 1
                 for flag in ("unsold", "no_supply"):
                     if line.get(flag):
                         if weeks or not notes.get(flag):

@@ -751,6 +751,7 @@
   - name: Outdoor
     kind: method
     confidence: low
+    off_peak: true
     sources:
     - rhs-rosemary
     - fpj-herbfresh-early-start
@@ -800,6 +801,7 @@
   - name: Outdoor
     kind: method
     confidence: low
+    off_peak: true
     sources:
     - rhs-sage
     - fpj-herbs-uk-kitchens
@@ -942,6 +944,7 @@
   - name: Outdoor
     kind: method
     confidence: low
+    off_peak: true
     sources:
     - rhs-thyme
     - fpj-herbfresh-early-start
@@ -995,6 +998,7 @@
   - name: Cornwall
     kind: region
     confidence: moderate
+    off_peak: true
     sources:
     - tregothnan-faq
     - tregothnan-fresh-leaves

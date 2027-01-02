@@ -24,6 +24,8 @@ Every food in the clean-room dataset follows these rules. Where a rule needed a 
 | `store` | Sold from controlled storage after harvest (apples, pears, potatoes, onions and so on). Never counted as `in`. Frozen fish and game are not `store`. |
 | *(no range)* | Not available as fresh UK product. |
 
+**`off_peak: true`** (Helen's decision, 2027-01-02) goes on a plant line that is on sale all year, where its `avail` weeks are food past its best and not a season coming in or going out: dandelion, sea beet, wood sorrel, rosemary, thyme, sage, chicory and radicchio, kale, tea and spring greens. The pull writes those weeks, and every fish's `avail` weeks (rule 5), as the site's state `landed`, which answers YES-ISH. Don't set it where a source advises against the food out of season (nettles in summer) or where the gap is between crops (parsnips).
+
 **NEVER, unsold, and no supply** (Helen's decisions, 2026-11-10). These are three different things:
 
 - **NEVER** is a food-level verdict and means the food doesn't grow here (bananas, coffee, enoki). Such foods belong in Helen's `never.yml`, not in the seasonality data. Mark a food `never: true` with a sourced `notes.never` only to flag it as a candidate for moving there.
@@ -65,7 +67,7 @@ Only add a split where the dates actually differ, or where a source treats it se
 
 Fish regions follow the site's convention: NE (North East), SE (South East), SW (South West). Sources mostly describe stocks by sea area, so this working mapping applies:
 
-- NE = northern and central North Sea (ICES IVa and IVb), including landings into north-east England and east Scotland.
+- NE = north-east England: the central North Sea (ICES IVb) and what is landed into Northumberland, Durham and Yorkshire (Helen's decision, 2027-01-02). A Scottish fleet, ground or port never sets its dates, though a note may mention one as background. Northumberland Seafood's chart is its landings source.
 - SE = southern North Sea and eastern English Channel (ICES IVc and VIId): East Anglia, Kent and Sussex.
 - SW = western English Channel and Celtic Sea (ICES VIIe to VIIh): Cornwall, Devon and Dorset.
 

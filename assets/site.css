@@ -723,7 +723,7 @@ article.never { --food: var(--never); }
 .chart .row-ink { fill: var(--ink); }
 .chart .row-variety { fill: var(--muted); }
 .chart .cell { shape-rendering: crispEdges; }
-.chart .cell.in { fill: var(--c); }
+.chart .cell.in, .chart .cell.landed { fill: var(--c); }
 .chart .cell.avail { fill: color-mix(in oklab, var(--c) 45%, var(--off)); }
 /* Sold from store: the colour faded well into the grey, flat. */
 .chart .cell.store { fill: color-mix(in oklab, var(--c) 30%, var(--off)); }
@@ -750,7 +750,7 @@ article.never { --food: var(--never); }
 .wheel { width: min(22rem, 100%); margin: 0; }
 .wheel svg { display: block; width: 100%; height: auto; overflow: visible; }
 .wheel .off { stroke: var(--off); }
-.wheel .in { stroke: var(--c); }
+.wheel .in, .wheel .landed { stroke: var(--c); }
 .wheel .fade { stroke: color-mix(in oklab, var(--c) calc(var(--t) * 100%), var(--off)); }
 .wheel .store { stroke: color-mix(in oklab, var(--c) 30%, var(--off)); }
 .wheel .blend { stroke: color-mix(in oklab, var(--b) calc(var(--t) * 100%), var(--a)); }

@@ -70,7 +70,7 @@ WHEELS = ROOT / "_wheels"
 NEVER_STUBS = ROOT / "_never"
 # The quotation pools, one per verdict; YES-ISH's is "yesish".
 VERDICTS = {"yes", "yesish", "nearly", "just", "no", "never"}
-STATES = {"in", "avail", "store"}
+STATES = {"in", "avail", "landed", "store"}
 RINGS = {"region", "method", "zone", "part"}
 # What a `ring: method` ring is: `glasshouse` answers as storage does
 # (assets/verdict.js reads the key, never the name).
@@ -533,6 +533,17 @@ def check_weeks(weeks, label, problems):
         covered |= span
 
 
+def check_landed(weeks, group, label, problems):
+    """A fish on sale but past its best is landed, never just about. On a
+    plant the same state is for one on sale all year."""
+    runs = [r for r in weeks if isinstance(r, list) and len(r) == 3]
+    states = {r[2] for r in runs}
+    if group == "fish" and "avail" in states:
+        problems.append(f"{label}: a fish's weeks are in or landed, never avail")
+    if group != "fish" and "landed" in states and sum(r[1] - r[0] + 1 for r in runs) != 52:
+        problems.append(f"{label}: landed is for a fish, or a plant on sale all year")
+
+
 def fish_groups(entries):
     """Each entry's group and its ratings' states, from the rule in
     assets/verdict.js under Node. Raises if Node cannot run it."""
@@ -740,6 +751,7 @@ def main() -> int:
             check_research(v, label, problems, known, used_keys)
             check_phrase(v, "buy", label, problems)
             check_weeks(v["weeks"], label, problems)
+            check_landed(v["weeks"], f.get("group"), label, problems)
             if "colour" in v:
                 check_colour(v["colour"], label, problems, warnings, slug)
                 check_text_colours(v, label, problems)
@@ -775,7 +787,7 @@ def main() -> int:
             if hidden:
                 continue
             if v["weeks"] and not any(r[2] == "in" for r in v["weeks"] if isinstance(r, list) and len(r) == 3):
-                warnings.append(f"{label}: never in season, only just about or from storage, so it never reads YES")
+                warnings.append(f"{label}: never in season, only just about, past its best or from storage, so it never reads YES")
             check_avail_runs(v["weeks"], label, warnings)
             row_colour = v.get("colour", f.get("colour"))
             # A ring shares its food's colour, or its variety's.

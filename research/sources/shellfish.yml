@@ -710,3 +710,12 @@
   published_note: Chart weeks taken from Helen's foods.yml transcription (her source key 'bnfs'); the chart itself
     is an image and was not re-read.
   accessed: '2026-11-10'
+- key: helen-northumberland-chart
+  title: 'Northumberland Seafood: Seasonality chart (weeks as transcribed by Helen)'
+  publisher: Northumberland Seafood
+  url: https://northumberlandseafood.co.uk/north-east-fish-shellfish-species/seasonality/
+  type: primary
+  published: undated
+  published_note: Chart weeks taken from Helen's foods.yml transcription (her source key 'northumberland'); the
+    chart itself is an image and was not re-read.
+  accessed: '2026-11-10'

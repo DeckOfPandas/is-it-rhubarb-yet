@@ -56,6 +56,7 @@
     - name: "Dandelion"
       kind: whole
       confidence: low
+      off_peak: true
       sources: [wt-foraging-feb, wt-foraging-mar, wt-foraging-jun, lovecairngorms-spring, totallywild-dandelion, courier-foraging-may, natgeo-calendar]
       weeks:
         - [1, 8, avail]
@@ -73,6 +74,7 @@
     - name: "Sea beet"
       kind: whole
       confidence: moderate
+      off_peak: true
       sources: [naturescot-foraging-plants, wildlifetrusts-sea-beet, kentwt-sea-beet, galloway-sea-beet, wildfooduk-sea-beet, fcc-sea-beet]
       weeks:
         - [1, 8, avail]
@@ -283,6 +285,7 @@
     - name: "Wood sorrel"
       kind: whole
       confidence: low
+      off_peak: true
       sources: [galloway-wood-sorrel, countryfile-wood-sorrel, wildfooduk-wood-sorrel, fcc-wood-sorrel, wt-wood-sorrel, wildlifewatch-wood-sorrel]
       weeks:
         - [1, 8, avail]

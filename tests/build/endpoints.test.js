@@ -248,3 +248,32 @@ test("each food's own feed is well formed and holds its share of the whole feed"
   const unsold = read(path.join("remind", "wild-salmon.ics"));
   assert.ok(!unsold.includes("BEGIN:VEVENT"), "a food that cannot be sold has an empty feed");
 });
+
+// Every dashed arc of every food's dial: its start and length in weeks, and
+// its stroke's width where it has its own.
+function arcsOf(slug) {
+  const svg = fs.readFileSync(path.join(SITE, "wheel", slug + ".svg"), "utf8");
+  return Array.from(svg.matchAll(/<circle class="arc (\w+)"[^>]*pathLength="(\d+)"[^>]*>/g)).map(([tag, state, units]) => {
+    const week = +units / 52, get = (name) => (tag.match(new RegExp(` ${name}="([^"]*)"`)) || [])[1];
+    return { state, start: -parseFloat(get("stroke-dashoffset")) / week, length: parseFloat(get("stroke-dasharray")) / week, width: get("stroke-width") && +get("stroke-width") };
+  });
+}
+
+test("no dial's arc starts or ends where a circle's quarters meet, which Chromium draws with a tooth", () => {
+  const wrong = [];
+  for (const f of foods) for (const a of arcsOf(f.slug)) for (const at of [a.start, a.start + a.length]) {
+    const off = Math.abs(at / 13 - Math.round(at / 13)) * 13;
+    if (off < 0.005) wrong.push(`${f.slug}: a ${a.state} arc meets week ${at}`);
+  }
+  assert.deepEqual(wrong, []);
+});
+
+test("a dial draws weeks past their best as a line narrower than the ring, and never as storage", () => {
+  for (const slug of ["mussels", "langoustines", "sage"]) {
+    const ring = +fs.readFileSync(path.join(SITE, "wheel", slug + ".svg"), "utf8").match(/class="ring"[^>]*stroke-width="([\d.]+)"/)[1];
+    const arcs = arcsOf(slug), landed = arcs.filter((a) => a.state === "landed");
+    assert.ok(landed.length, slug);
+    landed.forEach((a) => assert.ok(Math.abs(a.width / ring - 0.4) < 0.01, `${slug}: ${a.width} of ${ring}`));
+    assert.equal(arcs.filter((a) => a.state === "store" || a.state === "fade").length, 0, slug);
+  }
+});

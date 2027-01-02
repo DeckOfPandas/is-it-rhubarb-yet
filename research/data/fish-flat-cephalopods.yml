@@ -29,7 +29,7 @@
         is still sold in January-March, dearer and with poor fillet yields (directseafoods-spring-2025), so those
         weeks are avail. Northumberland Seafood gives spawning as mostly January-March but no landing months (northumberland-plaice,
         2016). Northumberland Seafood''s seasonality chart (the NE landings source) is an image that could not be
-        read (northumberland-seafood-seasonality). ICES IVa-b.'
+        read (northumberland-seafood-seasonality). ICES IVb.'
       discrepancy: 'The 2009 national guide, now background only, gave best May-January (seafish-seafood-guide):
         about four weeks later at the start, and January in, against the 2025-26 reports.'
       year_round: Sold all year; best April-December, outside the roe and spawning period (directseafoods-winter-2025,
@@ -188,7 +188,7 @@
         market reports are national, so their dates are applied to every region. So July-March is in. Northumberland
         Seafood says sole is available all year (northumberland-dover-sole, 2016), so April-June is avail. Northumberland
         Seafood's seasonality chart (the NE landings source) is an image that could not be read (northumberland-seafood-seasonality).
-        ICES IVa-b.
+        ICES IVb.
       discrepancy: Northumberland Seafood says sole is at its best April-June (northumberland-dover-sole, 2016),
         the opposite of the 2026 report; the newer source is used. The spring 2025 report put best quality from
         May (directseafoods-spring-2025), against July here.
@@ -355,7 +355,7 @@
         directseafoods-winter-2025), so the other weeks are avail. Northumberland Seafood says it is caught as bycatch
         of turbot and monkfish fishing, without months (northumberland-lemon-sole, 2016). Northumberland Seafood''s
         seasonality chart (the NE landings source) is an image that could not be read (northumberland-seafood-seasonality).
-        ICES IVa-b.'
+        ICES IVb.'
       discrepancy: The winter 2025 report says lemon sole spawns in summer (directseafoods-winter-2025), against
         spring in Seafish's 2014 species guide (seafish-lemon-sole). The 2009 national guide, now background only,
         gave a season of May-March (seafish-seafood-guide), much wider than the summer window here.
@@ -493,7 +493,7 @@
         but can be short and dear (directseafoods-winter-2025), so January-March is avail. Northumberland Seafood
         says most brill off Northumberland are caught in autumn, in modest numbers (northumberland-brill, 2016).
         Northumberland Seafood''s seasonality chart (the NE landings source) is an image that could not be read
-        (northumberland-seafood-seasonality). ICES IVa-b.'
+        (northumberland-seafood-seasonality). ICES IVb.'
       year_round: Sold all year, thinly in winter; best April-December (directseafoods-spring-2026). Avail here
         means out of its best season, not hard to get.
     mcs:
@@ -658,7 +658,7 @@
         Direct Seafoods'' quarterly market reports are national, so their dates are applied to every region. So
         June-February is in. Northumberland Seafood says turbot is available all year and breeds April-August (northumberland-turbot,
         2016), so March-May is avail. Northumberland Seafood''s seasonality chart (the NE landings source) is an
-        image that could not be read (northumberland-seafood-seasonality). ICES IVa-b.'
+        image that could not be read (northumberland-seafood-seasonality). ICES IVb.'
       discrepancy: northumberland-turbot's April-August breeding overlaps June-August, which the market reports
         treat as in season.
       year_round: Available all year (northumberland-turbot); best June-February (directseafoods-spring-2026). Avail
@@ -977,7 +977,7 @@
         widely March-September (northumberland-halibut, 2016); it does not say whether that is local wild fish or
         farmed supply, so these weeks are weak. Northumberland Seafood''s seasonality chart (the NE landings source)
         is an image that could not be read (northumberland-seafood-seasonality). Spawns in winter and early spring
-        (cgsg-halibut). ICES IVa-b. Coordinator, 2026-11-11: still no best-to-eat window. Atlantic halibut spawns
+        (cgsg-halibut). ICES IVb. Coordinator, 2026-11-11: still no best-to-eat window. Atlantic halibut spawns
         from December to April (fishbase-atlantic-halibut), and Norway closes its halibut fishery from 20 December
         to 20 April for spawning (mcs-atlantic-halibut), but no source links spawning to eating quality for UK-landed
         fish, so spawning sets no window. Searched MCS species pages, Seafish, Northumberland Seafood and the scientific
@@ -1507,12 +1507,12 @@
     confidence: low
     sources:
     - directseafoods-winter-2025
+    - helen-northumberland-chart
     - fishingdaily-scot-squid-2025
     - gov-sea2-cephalopods
     - seafish-squid-uk-waters
     - seafish-seafood-guide
     - mcs-european-squid
-    - helen-northumberland-chart
     weeks:
     - - 1
       - 8
@@ -1525,17 +1525,14 @@
       - in
     notes:
       season: 'A national market report says native squid is in season in winter, December-February (directseafoods-winter-2025);
-        applied to every region. Landings: the Scottish Government says most Scottish squid landings are May-October,
-        with the Moray Firth the long-standing fishery and squid increasingly common around Shetland (fishingdaily-scot-squid-2025,
-        June 2025), so May-October is avail. November is avail on older sources only: the Moray Firth (IVa) directed
-        fishery runs about eight weeks between September and November, and Scottish coastal veined squid catches
-        peak October-November (gov-sea2-cephalopods, 2001); Seafish called it a summer-autumn fishery (seafish-squid-uk-waters,
-        2009). No landings source for March-April. Landings (`avail`) include weeks Helen transcribed from Northumberland
-        Seafood''s seasonality chart, which the web tools could not read (an image or colour-only page); not re-checked
-        against the chart (coordinator, 2026-11-10).'
-      discrepancy: The best-to-eat source (December-February) and the landings source (mostly May-October) disagree
-        about when squid is landed; in is kept (rule 5). The 2009 national guide, now background only, gave best
-        October-March (seafish-seafood-guide).
+        applied to every region. Avail = landings: Northumberland Seafood''s chart, as Helen transcribed it, has
+        squid landed all year (helen-northumberland-chart). Background, not the basis of these dates: most Scottish
+        squid is landed May-October, with the Moray Firth the long-standing fishery (fishingdaily-scot-squid-2025,
+        June 2025); its directed fishery runs about eight weeks between September and November (gov-sea2-cephalopods,
+        2001); Seafish called it a summer-autumn fishery (seafish-squid-uk-waters, 2009).'
+      discrepancy: The best-to-eat source (December-February) and the Scottish landings (mostly May-October) point
+        to different months; in is kept (rule 5). The 2009 national guide, now background only, gave best October-March
+        (seafish-seafood-guide).
     mcs:
       read: 2026-11-10
       ratings:

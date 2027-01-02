@@ -26,7 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = f"{ROOT}/out/proposed"
 KEYMAP = {"helen-ffs-chart": "ffs", "helen-northumberland-chart": "northumberland", "helen-bnfs-chart": "bnfs"}
 REGION_NAME = {v: k for k, v in REGION.items()}
-RANK = {"store": 1, "avail": 2, "in": 3}
+RANK = {"store": 1, "landed": 2, "avail": 3, "in": 4}
 CONF = {"low": 0, "moderate": 1, "medium": 1, "high": 2}
 MEDIUM = {"moderate": "medium"}
 KIND = {"roots": "veg", "alliums": "veg", "brassicas": "veg", "leaves": "veg", "shoots": "veg", "squash": "veg",
@@ -86,6 +86,13 @@ def envelope(lines):
     return out
 
 
+def landed(lines):
+    """A fish's avail weeks, and an off_peak plant's, are on sale but past their best (rules.md,
+    Statuses and rule 5): the site's state for that is `landed`, which answers YES-ISH."""
+    for l in lines:
+        l["weeks"] = [[a, b, "landed" if s == "avail" else s] for a, b, s in l.get("weeks") or []]
+
+
 def research(line):
     n = dict(line.get("notes") or {})
     return n or None
@@ -134,6 +141,11 @@ def main():
         elif ln.strip():
             break
     ours = {f["slug"]: f for f in yaml.safe_load(open(f"{ROOT}/out/seasonality.yml"))}
+    for f in ours.values():
+        landed(f["lines"] if f["group"] == "fish-shellfish" else [l for l in f["lines"] if l.get("off_peak")])
+    for f in helen:
+        if f["group"] == "fish":  # a ring kept as Helen had it
+            landed(f["varieties"])
     osrc = {s["key"]: s for s in yaml.safe_load(open(f"{ROOT}/out/sources.yml"))}
     hsrc_list = yaml.safe_load(open(base_sources))
     hsrc = {s["key"]: s for s in hsrc_list}

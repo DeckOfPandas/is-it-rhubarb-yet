@@ -185,3 +185,18 @@ def test_a_fish_has_no_ratings_or_buy_line_in_foods_yml(group, key, where, fails
     assert bool(problems) is fails
     if fails:
         assert f"{key} belongs in sustainability.yml" in problems[0]
+
+
+@pytest.mark.parametrize("group, weeks, problem", [
+    ("fish", [[1, 13, "in"], [14, 30, "landed"]], ""),
+    ("fish", [[1, 13, "in"], [14, 30, "avail"]], "in or landed, never avail"),
+    ("herbs", [[1, 13, "in"], [14, 52, "landed"]], ""),
+    ("herbs", [[1, 13, "in"], [14, 30, "landed"]], "a plant on sale all year"),
+    ("herbs", [[1, 13, "in"], [14, 30, "avail"]], ""),
+])
+def test_landed_is_for_a_fish_or_a_plant_on_sale_all_year(group, weeks, problem):
+    problems: list[str] = []
+    checker.check_landed(weeks, group, "Testfood", problems)
+    assert len(problems) == bool(problem)
+    if problem:
+        assert problem in problems[0]

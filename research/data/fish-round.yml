@@ -55,47 +55,29 @@
       better choice to ask for.
   - name: NE
     kind: region
-    confidence: moderate
+    confidence: low
     sources:
-    - fishfocus-mackerel-2025
-    - fishfocus-mackerel-2024
-    - fishfocus-mackerel-autumn-2025
-    - fishingdaily-mackerel-autumn
-    - worldfishing-mackerel-2023
-    - govscot-inshore-mackerel-review
+    - helen-northumberland-chart
     - northumberland-mackerel
-    - northumberland-seasonality
     - mcs-mackerel
-    - seafish-seafood-guide
     weeks:
-    - - 1
-      - 5
-      - in
-    - - 14
-      - 39
+    - - 18
+      - 22
       - avail
-    - - 40
-      - 46
+    - - 23
+      - 35
       - in
-    - - 47
-      - 48
+    - - 36
+      - 43
       - avail
     notes:
-      season: 'Scottish pelagic fleet has two seasons. Winter: the January fishery west of Shetland and north-west
-        of Orkney, mostly over by the first week of February, with good-sized, high-quality fish (fishfocus-mackerel-2025,
-        quoting the SPFA vice-chairman; fishfocus-mackerel-2024). Autumn: October to mid-November in the North Sea
-        and around Shetland (fishfocus-mackerel-2024, worldfishing-mackerel-2023); in Nov 2025 the SPFA reported
-        abundant fish west of Shetland, landed at Lerwick in premium condition (fishfocus-mackerel-autumn-2025);
-        one season ran from 30 Sep, peaked in early November and was over by the end of November (fishingdaily-mackerel-autumn),
-        hence late-November avail. Avail Apr-Sep: Northumberland Seafood says mackerel arrive in UK waters in spring
-        and early summer and move off to spawn in autumn (northumberland-mackerel); a small-boat handline fishery
-        in Shetland, Orkney and the Moray Firth is managed to stay open 12 weeks or more over the summer (govscot-inshore-mackerel-review).
-        Northumberland Seafood''s seasonality chart is an image not legible as text (northumberland-seasonality).
-        ICES IVa and VIa.'
-      discrepancy: northumberland-mackerel (2016, secondary) puts the peak in July, in the inshore summer fishery;
-        the SPFA-quoted trade sources (higher rank) name Jan-early Feb and Oct-Nov for the pelagic fleet, so July
-        is avail here. seafish-seafood-guide (2009) is background only under the fish brief (all year, best Jun-Aug);
-        its all-year avail was dropped, leaving Feb-Mar and December empty.
+      season: 'Northumberland Seafood''s seasonality chart, as Helen transcribed it, has mackerel at its best from
+        June to August and landed in May, September and October (helen-northumberland-chart). Its mackerel page
+        agrees: the fish arrive in spring and early summer, peak in July in the inshore fishery and move off to
+        spawn in autumn (northumberland-mackerel). Low: both pages date from 2015-16. ICES IVb.'
+      discrepancy: The Scottish pelagic fleet off Shetland and Orkney fishes in January and early February, then
+        from October to mid-November. Those are not landings into north-east England, so they set no dates here
+        (Helen's decision, 2027-01-02).
     mcs:
       read: 2026-11-10
       ratings:
@@ -396,7 +378,7 @@
         fleet''s North Sea herring fishery generally runs mid-July to the end of August (fishfocus-mackerel-2024,
         unattributed trade report), inside that window. Northumberland Seafood''s seasonality chart is an image
         not legible as text (northumberland-seasonality). Low: one secondary source from 2016 for best to eat, with
-        a loose seasonal phrase. ICES IVa-b.'
+        a loose seasonal phrase. ICES IVb.'
       discrepancy: The second pass had in = mid-Jul-Aug from the fishery report alone (fishfocus-mackerel-2024);
         under the fish brief that is a landings window, and the Northumberland best-to-eat window is wider. gov-sea4-fish-baseline
         gives Aug-Sep Buchan/Shetland spawning, inside the in window; no source links it to eating quality.
@@ -573,9 +555,9 @@
         this line, so every landed week is in. Reset in the fish pass, 2026-11-10: the dates rested only on Seafish''s
         2009 national guide (all year, best Jul-Oct; seafish-seafood-guide), which may now be background only. No
         current NE best-to-eat or landings calendar found: Northumberland Seafood''s seasonality chart is an image
-        not legible as text (northumberland-seasonality), and its cod page gives no months. ICES IVa-b. Landings
-        include weeks Helen transcribed from Northumberland Seafood''s seasonality chart, which the web tools could
-        not read (an image or colour-only page); not re-checked against the chart (coordinator, 2026-11-10).'
+        not legible as text (northumberland-seasonality), and its cod page gives no months. ICES IVb. Landings include
+        weeks Helen transcribed from Northumberland Seafood''s seasonality chart, which the web tools could not
+        read (an image or colour-only page); not re-checked against the chart (coordinator, 2026-11-10).'
     mcs:
       read: 2026-11-10
       ratings:
@@ -696,9 +678,9 @@
         this line, so every landed week is in. Reset in the fish pass, 2026-11-10: the dates rested only on Seafish''s
         2009 national guide (all year, best Feb-Sep; seafish-seafood-guide), now background only. No current best-to-eat
         or landings calendar found: Northumberland Seafood''s seasonality chart is an image not legible as text
-        (northumberland-seasonality); its haddock page gives no months. ICES IVa-b. Landings include weeks Helen
-        transcribed from Northumberland Seafood''s seasonality chart, which the web tools could not read (an image
-        or colour-only page); not re-checked against the chart (coordinator, 2026-11-10).'
+        (northumberland-seasonality); its haddock page gives no months. ICES IVb. Landings include weeks Helen transcribed
+        from Northumberland Seafood''s seasonality chart, which the web tools could not read (an image or colour-only
+        page); not re-checked against the chart (coordinator, 2026-11-10).'
     mcs:
       read: 2026-11-10
       ratings: &id004
@@ -1021,7 +1003,7 @@
         it is found in UK waters in numbers (northumberland-whiting); winter read as Dec-Feb in, the rest avail.
         Low: one secondary source, last updated 2016. Northumberland Seafood''s seasonality chart is an image not
         legible as text (northumberland-seasonality). The earlier spawning-based window (gov-sea4-fish-baseline)
-        stays dropped. ICES IVa-b.'
+        stays dropped. ICES IVb.'
     mcs:
       read: 2026-11-10
       ratings:
@@ -1097,7 +1079,7 @@
         this line, so every landed week is in. Reset in the fish pass, 2026-11-10: the dates rested only on Seafish''s
         2009 national guide (all year, best Oct-May; seafish-seafood-guide), now background only. No current best-to-eat
         or landings calendar found: Northumberland Seafood''s seasonality chart is an image not legible as text
-        (northumberland-seasonality). ICES IVa-b. Landings include weeks Helen transcribed from Northumberland Seafood''s
+        (northumberland-seasonality). ICES IVb. Landings include weeks Helen transcribed from Northumberland Seafood''s
         seasonality chart, which the web tools could not read (an image or colour-only page); not re-checked against
         the chart (coordinator, 2026-11-10).'
     mcs:
@@ -1331,7 +1313,7 @@
         2009 national guide (UK season May-Nov, best in summer; seafish-seafood-guide), now background only. No
         current NE best-to-eat or landings source found: Northumberland Seafood''s seasonality chart is an image
         not legible as text (northumberland-seasonality), and Northumberland Seafood has no red mullet species page.
-        ICES IVa-b. Landings include weeks Helen transcribed from Northumberland Seafood''s seasonality chart, which
+        ICES IVb. Landings include weeks Helen transcribed from Northumberland Seafood''s seasonality chart, which
         the web tools could not read (an image or colour-only page); not re-checked against the chart (coordinator,
         2026-11-10).'
       sustainability: 'MCS: northern stock (North Sea, eastern Channel, Skagerrak/Kattegat) demersal seine Best
@@ -1553,7 +1535,7 @@
         regularly the rest of the year, and that inshore line-caught ling taken outside spawning is a seasonal treat
         (northumberland-ling). Spring read as Mar-May avail, the rest in. Landings split between Wick, Shetland
         and Peterhead (govscot-ling-fmp-2025). Low: one secondary source, last updated 2016, with a loose seasonal
-        phrase. ICES IVa-b.'
+        phrase. ICES IVb.'
       discrepancy: govscot-ling-fmp-2025 gives Northern Shelf spawning as April-June at 100-300 m, about a month
         later than northumberland-ling's spring, and does not link it to eating or catch timing.
     mcs:

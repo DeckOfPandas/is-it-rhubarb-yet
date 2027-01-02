@@ -6,9 +6,9 @@ You have 267 rings. Each one is matched to my line of the same name, or to the l
 
 | | Rings |
 |---|---|
-| Agree | 81 |
+| Agree | 82 |
 | Same supply, different peak | 58 |
-| Mine is longer | 68 |
+| Mine is longer | 67 |
 | Mine is shorter | 26 |
 | Shifted (the seasons overlap but start or end at different times) | 26 |
 | I found no data; yours stands | 4 |
@@ -66,7 +66,7 @@ Mine     ···································�
 - **Yours:** in April–September; avail March and October. Sources: New Covent Garden Market.
 - **Mine (low):** NEVER / unsold / no supply. Sources: Produced in Kent (secondary), Royal Horticultural Society (secondary), Hortnews (The Commercial Greenhouse Grower) (trade).
 
-## 2. Mine is longer (68)
+## 2. Mine is longer (67)
 
 My line is on sale in every week yours is, and in more weeks besides.
 
@@ -211,19 +211,6 @@ Mine     aaaaaaaaIIIIIIIIIIIIIIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 - **Yours:** in April–August; avail March and September. Sources: Common knowledge — includes "common knowledge".
 - **Mine (moderate):** in March–May; avail June–February. Sources: NatureScot (primary), The Wildlife Trusts (primary), Kent Wildlife Trust (primary), Galloway Wild Foods (secondary).
 - **My discrepancy note:** galloway-sea-beet gives flowering as May-August, Wildlife Trusts July-September.
-
-#### Mackerel, North East
-
-```
-         J   F   M    A   M   J    J   A   S    O   N   D    
-Yours    ·················aaaaaIIIIIIIIIIIIIaaaaaaaa·········
-Mine     IIIII········aaaaaaaaaaaaaaaaaaaaaaaaaaIIIIIIIaa····
-```
-*Key: I = in season · a = avail · s = store · · = none*
-
-- **Yours:** in June–August; avail May and September–October. Sources: Northumberland Seafood.
-- **Mine (moderate):** in January–February and October–November; avail April–September and November. Sources: Fish Focus (trade), The Fishing Daily (trade).
-- **My discrepancy note:** northumberland-mackerel (2016, secondary) puts the peak in July, in the inshore summer fishery; the SPFA-quoted trade sources (higher rank) name Jan-early Feb and Oct-Nov for the pelagic fleet, so July is avail here. seafish-seafood-guide (2009) is background only under the fish brief (all year, best Jun-Aug); its all-year avail was dropped, leaving Feb-Mar and December empty.
 
 #### Mackerel, South West
 
@@ -1654,7 +1641,7 @@ Mine     IIIIIIIIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaIIIIIIIIIIIII
 *Key: I = in season · a = avail · s = store · · = none*
 
 - **Yours:** in January–December. Sources: Northumberland Seafood.
-- **Mine (moderate):** in October–February; avail March–September. Sources: Fish is the Dish (Seafish) (primary), Scottish Government (primary), Marine Conservation Society Good Fish Guide (primary).
+- **Mine (moderate):** in October–February; avail March–September. Sources: Fish is the Dish (Seafish) (primary), Northumberland Seafood (primary), Scottish Government (primary).
 - **My discrepancy note:** Pass 3 change: the earlier in window, June-August, was the landings peak (scotgov-nephrops-fmp). It now falls in avail, because the best-quality months are winter (fitd-langoustines).
 
 #### Sardines, South West
@@ -1706,7 +1693,7 @@ Mine     IIIIIIIIIIIIIIIIIIaaaaaaaaaaaaaaaaaaaaaaaaaIIIIIIIII
 *Key: I = in season · a = avail · s = store · · = none*
 
 - **Yours:** in January–December. Sources: Northumberland Seafood.
-- **Mine (moderate):** in November–May; avail May–October. Sources: North Eastern Inshore Fisheries and Conservation Authority (primary), Scottish Government (primary), Defra (primary).
+- **Mine (moderate):** in November–May; avail May–October. Sources: North Eastern Inshore Fisheries and Conservation Authority (primary), Northumberland Seafood (primary), Scottish Government (primary).
 - **My discrepancy note:** Seafish's consumer guide gives August-September as best quality and April-September as the most readily available months, UK-wide (fitd-scallops). That clashes with Defra, which says summer scallops are roe-less with poor meat yield (defra-king-scallop-fmp-annexes-2023), and with the legal season. The legal season is kept (rule 4).
 
 #### Dab, South West
@@ -2026,8 +2013,8 @@ Mine     IIIIIIIIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaIIII
 *Key: I = in season · a = avail · s = store · · = none*
 
 - **Yours:** in January–December. Sources: Northumberland Seafood.
-- **Mine (low):** in December–February; avail March–November. Sources: Direct Seafoods (secondary), The Fishing Daily (trade), UK Government (GOV.UK assets), Offshore Energy SEA (primary), Seafish (primary).
-- **My discrepancy note:** The best-to-eat source (December-February) and the landings source (mostly May-October) disagree about when squid is landed; in is kept (rule 5). The 2009 national guide, now background only, gave best October-March (seafish-seafood-guide).
+- **Mine (low):** in December–February; avail March–November. Sources: Direct Seafoods (secondary), Northumberland Seafood (primary), The Fishing Daily (trade), UK Government (GOV.UK assets), Offshore Energy SEA (primary).
+- **My discrepancy note:** The best-to-eat source (December-February) and the Scottish landings (mostly May-October) point to different months; in is kept (rule 5). The 2009 national guide, now background only, gave best October-March (seafish-seafood-guide).
 
 #### Squid, South East
 
@@ -2352,9 +2339,9 @@ Mine     ······························IIIIIIIII·
 - Courgette flowers, (whole): yours is in June–August (BBC Good Food)
 - Grapes, (whole): yours is in September–October; avail August (RHS, FreshPlaza)
 
-## 7. Agree (81)
+## 7. Agree (82)
 
-Romanesco, Runner & French beans, Quince, Bilberries, Spruce tips, Coriander, Mint, Cuttlefish (South East), Plums, Elderflower, Wild duck, Gooseberries (Cultivated), Hazelnuts (Cultivated), Spinach, Sea kale (Wild), Apples (Braeburn), Apples (Golden Delicious), Apples (Royal Gala), Apples (Russet), Dill, Sea bass (South East), Monkfish (North East), Red mullet (North East), Clams (South West), Goose, Grouse, Partridge, Asparagus, Apples (Cox), Figs, Sea trout (North East), Pheasant, Woodcock, Venison (Red & fallow), Hare, Cauliflower, Pak choi (Glasshouse), Lettuce (Glasshouse), Rocket, Cress, Apples (Bramley), Cherries, Loganberries & Tayberries, Giant puffball, Oyster mushrooms (Cultivated), Cultivated mushrooms, Shiitake, Bay, Cod (North East), Cod (South East), Haddock (North East), Haddock (South East), Pollock (North East), Monkfish (South East), Gurnard (North East), Gurnard (South East), Lobster (North East), Lobster (South East), Lobster (South West), Oysters (Rock), Oysters (Porthilly rock), Scallops (Orkney, hand-dived), Skates and rays (North East), Skates and rays (South East), Grey mullet (South East), Dab (North East), Halibut (North East), Farmed salmon (Glenarm, Northern Ireland), Farmed salmon (Loch Duart, Scotland), Spider crab (South East), Whelks (South East), Beef, Pork, Venison (Roe), Venison (Chinese water deer), Venison (Muntjac), Wood pigeon, Rabbit, Squirrel, Chicken, Duck.
+Romanesco, Runner & French beans, Quince, Bilberries, Spruce tips, Coriander, Mint, Cuttlefish (South East), Plums, Elderflower, Wild duck, Gooseberries (Cultivated), Hazelnuts (Cultivated), Spinach, Sea kale (Wild), Apples (Braeburn), Apples (Golden Delicious), Apples (Royal Gala), Apples (Russet), Dill, Sea bass (South East), Monkfish (North East), Red mullet (North East), Clams (South West), Goose, Grouse, Partridge, Asparagus, Apples (Cox), Figs, Sea trout (North East), Pheasant, Woodcock, Venison (Red & fallow), Hare, Cauliflower, Pak choi (Glasshouse), Lettuce (Glasshouse), Rocket, Cress, Apples (Bramley), Cherries, Loganberries & Tayberries, Giant puffball, Oyster mushrooms (Cultivated), Cultivated mushrooms, Shiitake, Bay, Mackerel (North East), Cod (North East), Cod (South East), Haddock (North East), Haddock (South East), Pollock (North East), Monkfish (South East), Gurnard (North East), Gurnard (South East), Lobster (North East), Lobster (South East), Lobster (South West), Oysters (Rock), Oysters (Porthilly rock), Scallops (Orkney, hand-dived), Skates and rays (North East), Skates and rays (South East), Grey mullet (South East), Dab (North East), Halibut (North East), Farmed salmon (Glenarm, Northern Ireland), Farmed salmon (Loch Duart, Scotland), Spider crab (South East), Whelks (South East), Beef, Pork, Venison (Roe), Venison (Chinese water deer), Venison (Muntjac), Wood pigeon, Rabbit, Squirrel, Chicken, Duck.
 
 ## 8. Lines I have that you don't (48)
 
@@ -2411,5 +2398,5 @@ These are splits the research found. Each has a reason in its `notes.season`.
 
 ## 9. Sources
 
-- You cite 60 sources and I cite 701. Only 30 websites appear in both: agriland.co.uk, ahdb.org.uk, basc.org.uk, brighton-fish-sales.co.uk, britishapplesandpears.co.uk, businesswales.gov.wales, countrylife.co.uk, devonandsevernifca.gov.uk, en.wikipedia.org, farming.co.uk, first-nature.com, flyingfishseafoods.co.uk, foodingredientsfirst.com, freshplaza.com, fruitnet.com, fwi.co.uk, gallowaywildfoods.com, gov.uk, greatbritishchefs.com, legislation.gov.uk, lishmansbutchers.co.uk, mcsuk.org, msc.org, nature.scot, newcoventgardenmarket.com, northumberlandseafood.co.uk, rhs.org.uk, seafish.org, thestaffcanteen.com, tregothnan.co.uk.
+- You cite 60 sources and I cite 696. Only 30 websites appear in both: agriland.co.uk, ahdb.org.uk, basc.org.uk, brighton-fish-sales.co.uk, britishapplesandpears.co.uk, businesswales.gov.wales, countrylife.co.uk, devonandsevernifca.gov.uk, en.wikipedia.org, farming.co.uk, first-nature.com, flyingfishseafoods.co.uk, foodingredientsfirst.com, freshplaza.com, fruitnet.com, fwi.co.uk, gallowaywildfoods.com, gov.uk, greatbritishchefs.com, legislation.gov.uk, lishmansbutchers.co.uk, mcsuk.org, msc.org, nature.scot, newcoventgardenmarket.com, northumberlandseafood.co.uk, rhs.org.uk, seafish.org, thestaffcanteen.com, tregothnan.co.uk.
 - Your rings citing "common knowledge" (38): Basil, Bay, Beef, Bilberries, Brown shrimp, Ceps, Chervil, Chicken, Chives, Cockles, Coriander, Crab apples, Dandelion, Dill, Duck, Elderberries, Elderflower, Field mushrooms, Lovage, Marjoram & Oregano, Meadowsweet, Mint, Nettles, Parsley, Pork, Rosehips, Rosemary, Sage, Sea beet, Sea buckthorn, Sloes, Sorrel, Squirrel, Sweet chestnuts, Tarragon, Thyme, Wild garlic, Wild strawberries.

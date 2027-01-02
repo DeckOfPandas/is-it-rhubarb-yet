@@ -433,9 +433,9 @@ rows:
   helen_sources: Northumberland Seafood
   helen_general: false
   our_conf: low
-  our_sources: Direct Seafoods (secondary), The Fishing Daily (trade), UK Government (GOV.UK assets), Offshore Energy SEA (primary), Seafish (primary)
-  note: The best-to-eat source (December-February) and the landings source (mostly May-October) disagree about when squid is landed; in is kept (rule 5). The 2009 national guide, now background only, gave
-    best October-March (seafish-seafood-guide).
+  our_sources: Direct Seafoods (secondary), Northumberland Seafood (primary), The Fishing Daily (trade), UK Government (GOV.UK assets), Offshore Energy SEA (primary)
+  note: The best-to-eat source (December-February) and the Scottish landings (mostly May-October) point to different months; in is kept (rule 5). The 2009 national guide, now background only, gave best
+    October-March (seafish-seafood-guide).
   cat: peak
 - food: Squid
   ring: South East
@@ -471,24 +471,6 @@ rows:
   our_conf: moderate
   our_sources: NatureScot (primary), The Wildlife Trusts (primary), Kent Wildlife Trust (primary), Galloway Wild Foods (secondary)
   note: galloway-sea-beet gives flowering as May-August, Wildlife Trusts July-September.
-  cat: ours-longer
-- food: Mackerel
-  ring: North East
-  ours: NE
-  band: large
-  in_mis: 25
-  fresh_mis: 14
-  any_mis: 31
-  helen: in June–August; avail May and September–October
-  mine: in January–February and October–November; avail April–September and November
-  hstrip: ·················aaaaaIIIIIIIIIIIIIaaaaaaaa·········
-  ostrip: IIIII········aaaaaaaaaaaaaaaaaaaaaaaaaaIIIIIIIaa····
-  helen_sources: Northumberland Seafood
-  helen_general: false
-  our_conf: moderate
-  our_sources: Fish Focus (trade), The Fishing Daily (trade)
-  note: northumberland-mackerel (2016, secondary) puts the peak in July, in the inshore summer fishery; the SPFA-quoted trade sources (higher rank) name Jan-early Feb and Oct-Nov for the pelagic fleet,
-    so July is avail here. seafish-seafood-guide (2009) is background only under the fish brief (all year, best Jun-Aug); its all-year avail was dropped, leaving Feb-Mar and December empty.
   cat: ours-longer
 - food: Mackerel
   ring: South West
@@ -821,7 +803,7 @@ rows:
   helen_sources: Northumberland Seafood
   helen_general: false
   our_conf: moderate
-  our_sources: Fish is the Dish (Seafish) (primary), Scottish Government (primary), Marine Conservation Society Good Fish Guide (primary)
+  our_sources: Fish is the Dish (Seafish) (primary), Northumberland Seafood (primary), Scottish Government (primary)
   note: 'Pass 3 change: the earlier in window, June-August, was the landings peak (scotgov-nephrops-fmp). It now falls in avail, because the best-quality months are winter (fitd-langoustines).'
   cat: peak
 - food: Celeriac
@@ -1184,7 +1166,7 @@ rows:
   helen_sources: Northumberland Seafood
   helen_general: false
   our_conf: moderate
-  our_sources: North Eastern Inshore Fisheries and Conservation Authority (primary), Scottish Government (primary), Defra (primary)
+  our_sources: North Eastern Inshore Fisheries and Conservation Authority (primary), Northumberland Seafood (primary), Scottish Government (primary)
   note: Seafish's consumer guide gives August-September as best quality and April-September as the most readily available months, UK-wide (fitd-scallops). That clashes with Defra, which says summer scallops
     are roe-less with poor meat yield (defra-king-scallop-fmp-annexes-2023), and with the legal season. The legal season is kept (rule 4).
   cat: peak
@@ -4046,6 +4028,24 @@ rows:
   our_conf: low
   our_sources: Royal Horticultural Society (secondary), Fresh Produce Journal (trade)
   note: Category-wide window Apr-Sep (fpj-herbs-uk-kitchens) is not specific to evergreen herbs.
+  cat: agree
+- food: Mackerel
+  ring: North East
+  ours: NE
+  band: agree
+  in_mis: 0
+  fresh_mis: 0
+  any_mis: 0
+  helen: in June–August; avail May and September–October
+  mine: in June–August; avail May and September–October
+  hstrip: ·················aaaaaIIIIIIIIIIIIIaaaaaaaa·········
+  ostrip: ·················aaaaaIIIIIIIIIIIIIaaaaaaaa·········
+  helen_sources: Northumberland Seafood
+  helen_general: false
+  our_conf: low
+  our_sources: Northumberland Seafood (primary), Northumberland Seafood (Amble Development Trust) (secondary), Marine Conservation Society, Good Fish Guide (primary)
+  note: The Scottish pelagic fleet off Shetland and Orkney fishes in January and early February, then from October to mid-November. Those are not landings into north-east England, so they set no dates here
+    (Helen's decision, 2027-01-02).
   cat: agree
 - food: Cod
   ring: North East

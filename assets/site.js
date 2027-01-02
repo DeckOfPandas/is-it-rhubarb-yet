@@ -1211,8 +1211,8 @@
   }
   // Now's bands, from nowLists, into `box`, under Now's own labels for
   // any week. The foods that are YES all year follow great this week; the
-  // YES-ISH foods come last, from storage and then from a glasshouse;
-  // each of those three is left out when it is empty.
+  // YES-ISH foods come last, from storage, from a glasshouse and then the
+  // ones past their best; each of those four is left out when it is empty.
   function fillDigest(box, now) {
     box.textContent = "";
     box.appendChild(band("arrived", "Just arrived", now.arrived, "plain"));
@@ -1222,6 +1222,7 @@
     box.appendChild(band("allyear", "Here all year", now.allyear, "kind"));
     box.appendChild(band("store", "Available now, but from storage", now.store, "kind"));
     box.appendChild(band("glass", "Available now, grown under glass", now.glass, "kind"));
+    box.appendChild(band("landed", "Around now, but not at their best", now.landed, "kind"));
   }
 
   function initNow() {
