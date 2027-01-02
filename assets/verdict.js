@@ -656,6 +656,12 @@
     if (has.ok) return "ok";
     return has.avoid ? "avoid" : "none";
   }
+  // The question over a fish's second verdict. A NO has already said the
+  // fish's name and answered the first question, so the second carries on
+  // from it, except where NO only says the food cannot be sold.
+  function fishQuestion(food, verdict) {
+    return verdict === "NO" && !food.unsold ? "And should it be?" : "Should it be " + foodSaid(food) + "?";
+  }
 
   // --- A season in months ---------------------------------------------------
   // The in-season weeks of the given rings as a sentence's months: "July
@@ -806,7 +812,7 @@
     startDate: startDate, endDate: endDate, midOfWeek: midOfWeek, midOfToday: midOfToday,
     phrase: phrase, dateLine: dateLine, daysTo: daysTo, bandOf: bandOf,
     timing: timing, varietyLabel: varietyLabel, varietySaid: varietySaid, foodSaid: foodSaid, seasonWords: seasonWords,
-    ratingState: ratingState, fishGroup: fishGroup,
+    ratingState: ratingState, fishGroup: fishGroup, fishQuestion: fishQuestion,
     nowLists: nowLists, flatten: flatten, azList: azList, byPhrase: byPhrase, pickQuote: pickQuote
   };
 }));

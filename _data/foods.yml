@@ -41,8 +41,8 @@
 #   on a food or a ring, shown with the data.
 # unsold: a food that cannot legally be sold here: always NO, its date
 #   line this sentence (wild salmon).
-# buy: optional, what to ask for at the counter; for fish, the Marine
-#   Conservation Society's Good Fish Guide.
+# buy: optional, what to ask for at the counter. Never on a fish, whose
+#   advice is in sustainability.yml.
 # said: optional, how a name is said mid-sentence. On a food, set it
 #   where lower-casing the name is wrong: "John Dory", "Dover sole",
 #   "Brussels sprouts" (unset, a food is its name in lower case). On a
@@ -2281,7 +2281,6 @@
   notes:
     - "Flying Fish Seafoods have Cornish handline mackerel poor from June to September and only fair the rest of the year; the summer mackerel of common knowledge is a different fishery."
     - "The coasts disagree: Northumberland peaks June-August and has none November-April, while Flying Fish marks Cornish mackerel poor June-September and varying the rest of the year."
-  buy: "Good Fish Guide, October 2026: every mackerel is rated Avoid, wherever and however it is caught."
   varieties:
     - name: "North East"
       ring: region
@@ -2316,7 +2315,6 @@
   notes:
     - "Wild, line-caught; poor through the summer."
     - "Boats may not fish for bass in February or March, by the Marine Management Organisation's 2026 rules. Flying Fish lists it as in season then, and Brighton & Newhaven does not."
-  buy: "Good Fish Guide, October 2026: a best choice (rated 2) when it is caught by handline in the North Sea, the Irish Sea, the Channel, the Bristol Channel or the Celtic Sea. Other stocks and methods rate from 2 to 5, so ask where and how it was caught."
   varieties:
     - name: "South East"
       ring: region
@@ -2344,7 +2342,6 @@
   notes:
     - "Cornish sardines, best in the cold months."
     - "Flying Fish shows Cornish sardines good most of the year (varying April-June), best quality in the cold months; Brighton & Newhaven has none March-July."
-  buy: "Good Fish Guide, October 2026: a best choice (rated 2) from the southern Celtic Seas and the Channel, caught by purse seine or ring net."
   varieties:
     - name: "South East"
       ring: region
@@ -2377,7 +2374,6 @@
   text_on_shed: "#2e7ede"
   text_on_custard: "#196dcc"
   sources: [northumberland, ffs, mcs]
-  buy: "Good Fish Guide, October 2026: a best choice (rated 2) for North Sea autumn spawners (the North Sea and the eastern Channel) caught by drift net. Other stocks and methods rate from 2 to 5, so ask where and how it was caught."
   notes:
     - "Poor from January to March."
   varieties:
@@ -2402,7 +2398,6 @@
   text_on_shed: "#6f73dc"
   text_on_custard: "#6062c9"
   sources: [mjseafood, mcs_sprat, mcs]
-  buy: "Good Fish Guide, October 2026: Channel sprats are the better choice, rated 3 (1 is the best, 5 is the worst). North Sea and West of Scotland sprats rate 4."
   notes:
     - "A winter fish. The Thames Estuary is the traditional fishery."
   varieties:
@@ -2423,7 +2418,6 @@
     - "Cornish cod is at its best from March to May and again in September and October."
     - "The coasts' own calendars are used over BBC Good Food's February to April spawning peak."
     - "Seafish puts the best quality from July to October."
-  buy: "Good Fish Guide, October 2026: every cod from UK waters is rated Avoid. The guide's best choice is MSC-certified line- or net-caught Icelandic cod (rated 2). Trawled Barents Sea and Norwegian cod, what UK distant-water trawlers catch, is rated Avoid."
   varieties:
     - name: "North East"
       ring: region
@@ -2451,7 +2445,6 @@
   colour: "#8e8396"
   text_on_custard: "#756a7c"
   sources: [northumberland, bnfs, ffs, mcs]
-  buy: "Good Fish Guide, October 2026: a best choice (rated 1) from the North Sea, the west of Scotland or the Skagerrak, caught by seine net. Other stocks and methods rate from 1 to 5, so ask where and how it was caught."
   notes:
     - "Two peaks: late winter and late summer."
   varieties:
@@ -2481,7 +2474,6 @@
   colour: "#5e8fac"
   text_on_custard: "#43738f"
   sources: [northumberland, bnfs, ffs, mcs]
-  buy: "Good Fish Guide, October 2026: a best choice (rated 2) from the northern stock (the North Sea, the Celtic Seas and northern Biscay), caught by gill or fixed net."
   notes:
     - "Consistent all year."
   varieties:
@@ -2517,7 +2509,6 @@
   notes:
     - "Poor in January and February after spawning."
     - "Flying Fish marks January-February poor, in line with Seafish's advice to avoid plaice in roe (February-April)."
-  buy: "Good Fish Guide, October 2026: a best choice (rated 2) from the North Sea or the Skagerrak, caught by otter trawl. Other stocks and methods rate from 2 to 5, so ask where and how it was caught."
   varieties:
     - name: "North East"
       ring: region
@@ -2547,7 +2538,6 @@
   colour: "#a14e4f"
   text_on_shed: "#bb6565"
   sources: [northumberland, bnfs, ffs, seafish, mcs]
-  buy: "Good Fish Guide, October 2026: a best choice (rated 2) from the western Channel, caught by gill or fixed net. Other stocks and methods rate from 2 to 5, so ask where and how it was caught."
   varieties:
     - name: "North East"
       ring: region
@@ -2581,7 +2571,6 @@
   notes:
     - "Poor in January and February; good from March."
     - "Northumberland's row covers pollack and saithe (coley) together."
-  buy: "Good Fish Guide, October 2026: rated 3 at best (1 is the best, 5 is the worst), caught by handline in the Channel or the Celtic Seas. Other stocks and methods rate up to 5, so ask where and how it was caught."
   varieties:
     - name: "North East"
       ring: region
@@ -2602,7 +2591,6 @@
   colour: "#8283c5"
   text_on_custard: "#6767a7"
   sources: [northumberland, ffs, mcs]
-  buy: "Good Fish Guide, October 2026: a best choice (rated 2) from the North Sea or the eastern Channel, caught by otter trawl. Other stocks and methods rate from 2 to 5, so ask where and how it was caught."
   notes:
     - "Consistent all year."
   varieties:
@@ -2625,7 +2613,6 @@
   colour: "#7e596c"
   text_on_shed: "#9a7386"
   sources: [northumberland, bnfs, ffs, seafish, mcs]
-  buy: "Good Fish Guide, October 2026: a best choice (rated 2) from the North Sea, Rockall and the west of Scotland, or the Kattegat and Skagerrak, caught by otter trawl."
   notes:
     - "Seafish puts the best quality from October to May."
   varieties:
@@ -2655,7 +2642,6 @@
   colour: "#928c00"
   text_on_custard: "#766f00"
   sources: [northumberland, bnfs, ffs, mcs]
-  buy: "Good Fish Guide, October 2026: rated 4 (1 is the best, 5 is the worst) from the North Sea, the Skagerrak and Kattegat or the eastern Channel, caught by otter trawl."
   varieties:
     - name: "North East"
       ring: region
@@ -2686,7 +2672,6 @@
   sources: [northumberland, bnfs, ffs, mcs]
   notes:
     - "The coasts disagree sharply: North East peak June-August, South East out of season June-September."
-  buy: "Good Fish Guide, October 2026: rated 3 at best (1 is the best, 5 is the worst), from the north-east Atlantic, caught by otter trawl. Other methods rate up to 5, so ask how it was caught."
   varieties:
     - name: "North East"
       ring: region
@@ -2717,7 +2702,6 @@
   colour: "#586b28"
   text_on_shed: "#718643"
   sources: [northumberland, bnfs, ffs, mcs]
-  buy: "Good Fish Guide, October 2026: a best choice (rated 2) from the North Sea, the Skagerrak and Kattegat or the Channel, caught by gill or fixed net. Other stocks and methods rate from 2 to 4, so ask where and how it was caught."
   varieties:
     - name: "North East"
       ring: region
@@ -2744,7 +2728,6 @@
   colour: "#ab7f70"
   text_on_custard: "#8e6456"
   sources: [bnfs, ffs, mcs]
-  buy: "Good Fish Guide, October 2026: rated 4 (1 is the best, 5 is the worst) from the Channel or the Celtic Seas, caught by pot, trap or creel."
   notes:
     - "Poor from May to July."
   varieties:
@@ -2772,7 +2755,6 @@
   notes:
     - "Rod-caught Scottish; most salmon sold is farmed all year."
     - "Selling rod-caught salmon or sea trout has been illegal since 2009, and coastal net fisheries are largely closed, so wild salmon is rarely legitimately on sale."
-  buy: "Good Fish Guide, October 2026: rated Avoid. Not that you can buy it."
   varieties:
     - name: "North East"
       ring: region
@@ -2790,7 +2772,6 @@
   sources: [northumberland, nrw_salmon, mcs]
   notes:
     - "Rod-caught sea trout cannot be sold, as for wild salmon. What is sold comes from licensed net fisheries and carries an Environment Agency or Natural Resources Wales tag."
-  buy: "Good Fish Guide, October 2026: not rated."
   varieties:
     - name: "North East"
       ring: region
@@ -2806,7 +2787,6 @@
   colour: "#ac77ad"
   text_on_custard: "#8f5c91"
   sources: [northumberland, bnfs, ffs, seafish, mcs]
-  buy: "Good Fish Guide, October 2026: rated 4 (1 is the best, 5 is the worst) from the Celtic Seas, caught by jig."
   notes:
     - "Seafish puts the best availability and quality from October to March."
   varieties:
@@ -2838,7 +2818,6 @@
   notes:
     - "Poor in January."
     - "The coasts disagree: Northumberland peaks in winter (November-February); Flying Fish and Seafish say April-September, with Flying Fish marking October-January poor; Brighton & Newhaven has it all year."
-  buy: "Good Fish Guide, October 2026: a best choice (rated 2) from Shetland, caught by pot, trap or creel. Other stocks rate from 2 to 5, so ask where it was caught."
   varieties:
     - name: "North East"
       ring: region
@@ -2868,7 +2847,6 @@
   notes:
     - "Native Cornish lobster is of consistent quality all year; the summer peak is one of supply and price."
     - "Minimum landing size rising to 90 mm, phased in 2026-28 (Defra)."
-  buy: "Good Fish Guide, October 2026: rated 3 at best (1 is the best, 5 is the worst), from north-west England, caught by pot, trap or creel. Other stocks rate up to 5, so ask where it was caught."
   varieties:
     - name: "North East"
       ring: region
@@ -2896,7 +2874,6 @@
   colour: "#c76e85"
   text_on_custard: "#a8536a"
   sources: [northumberland, mcs]
-  buy: "Good Fish Guide, October 2026: a best choice (rated 2) from the South Minch, caught by pot, trap or creel. Other stocks and methods rate from 2 to 5, so ask where and how it was caught."
   varieties:
     - name: "North East"
       ring: region
@@ -2911,7 +2888,6 @@
   colour: "#5457c7"
   text_on_shed: "#6b72e5"
   sources: [bnfs, ffs, seafish, mcs]
-  buy: "Good Fish Guide, October 2026: a best choice (rated 1) when rope-grown in the UK or Ireland. Other methods rate from 1 to 3, so ask how they were grown."
   notes:
     - "Rope-grown mussels are good all year and at their best from October to March."
     - "Not at their best when spawning in spring."
@@ -2938,7 +2914,6 @@
   notes:
     - "Natives in the months with an R; rock oysters all year."
     - "The traditional \"R months\" rule has a legal basis for native oysters; Pacific oysters are exempt."
-  buy: "Farmed rock oysters are a best choice. Wild natives are the rarer treat."
   varieties:
     - name: "Native"
       colour: "#426c62"
@@ -2978,7 +2953,6 @@
   notes:
     - "Cornish scallops are poor in midwinter and best in September and October; Orkney hand-dived scallops are consistent all year."
     - "Devon & Severn IFCA closes scallop dredging 1 July-30 September in its district."
-  buy: "Good Fish Guide, October 2026: a best choice (rated 1) when farmed in Scotland, on the seabed or on ropes. Wild stocks and methods rate from 1 to 5, so ask where and how they were caught."
   varieties:
     - name: "North East"
       ring: region
@@ -3014,7 +2988,6 @@
   colour: "#6a914a"
   text_on_custard: "#537832"
   sources: [general, mcs]
-  buy: "Hand-raked from a managed bed is the good choice."
   varieties:
     - name: ""
       weeks:
@@ -3029,7 +3002,6 @@
   colour: "#7f5f00"
   text_on_shed: "#9a7a2b"
   sources: [general, mcs]
-  buy: "Ask for shrimp from a certified fishery; Morecambe Bay and the Wash are the UK ones."
   varieties:
     - name: ""
       weeks:
@@ -3045,7 +3017,6 @@
   text_on_shed: "#748361"
   text_on_custard: "#647252"
   sources: [northumberland, bnfs, ffs, seafish, mcs]
-  buy: "Good Fish Guide, October 2026: a best choice (rated 2) from the North Sea, caught by otter trawl. Other stocks and methods rate from 2 to 4, so ask where and how it was caught."
   varieties:
     - name: "North East"
       ring: region
@@ -3072,7 +3043,6 @@
   colour: "#bf2d52"
   text_on_shed: "#db4968"
   sources: [northumberland, ffs, seafish, mcs]
-  buy: "Good Fish Guide, October 2026: a best choice (rated 2) from the northern area (the North Sea, the eastern Channel and the Skagerrak and Kattegat), caught by seine net. Other stocks and methods rate from 2 to 5, so ask where and how it was caught."
   varieties:
     - name: "North East"
       ring: region
@@ -3097,7 +3067,6 @@
   text_on_shed: "#8d73a9"
   text_on_custard: "#7c6398"
   sources: [northumberland, bnfs, ffs, mcs]
-  buy: "Good Fish Guide, October 2026: a best choice (rated 2) from the Irish Sea, the Bristol Channel or the northern Celtic Sea, caught by otter trawl. Other species, stocks and methods rate from 2 to 5, so ask which it is and where and how it was caught."
   varieties:
     - name: "North East"
       ring: region
@@ -3125,7 +3094,6 @@
   text_on_shed: "#73808b"
   text_on_custard: "#646f7a"
   sources: [bnfs, ffs, mcs]
-  buy: "Good Fish Guide, October 2026: rated 4 (1 is the best, 5 is the worst) from Cornwall, caught by beach seine."
   varieties:
     - name: "South East"
       ring: region
@@ -3148,7 +3116,6 @@
   text_on_shed: "#828218"
   text_on_custard: "#727100"
   sources: [ffs, mcs]
-  buy: "Good Fish Guide, October 2026: rated 4 (1 is the best, 5 is the worst) from the north-east Atlantic, caught by gill or fixed net."
   varieties:
     - name: "South West"
       ring: region
@@ -3163,7 +3130,6 @@
   colour: "#9d4d82"
   text_on_shed: "#b56298"
   sources: [ffs, mcs]
-  buy: "Good Fish Guide, October 2026: not rated."
   varieties:
     - name: "South West"
       ring: region
@@ -3178,7 +3144,6 @@
   colour: "#948253"
   text_on_custard: "#7e6c3e"
   sources: [northumberland, ffs, mcs]
-  buy: "Good Fish Guide, October 2026: a best choice (rated 2) from the North Sea or the Skagerrak and Kattegat, caught by otter trawl. Other stocks and methods rate from 2 to 4, so ask where and how it was caught."
   varieties:
     - name: "North East"
       ring: region
@@ -3201,7 +3166,6 @@
   text_on_custard: "#925f71"
   sources: [northumberland, mcs]
   aliases: ["witch", "torbay sole"]
-  buy: "Good Fish Guide, October 2026: a best choice (rated 2) from the northern North Sea or the west of Scotland, caught by otter trawl."
   varieties:
     - name: ""
       sources: [northumberland]
@@ -3217,7 +3181,6 @@
   text_on_custard: "#8954bf"
   sources: [northumberland, mcs]
   aliases: ["megrim sole", "cornish sole"]
-  buy: "Good Fish Guide, October 2026: a best choice (rated 2) from the northern North Sea or the west of Scotland, caught by otter trawl."
   varieties:
     - name: ""
       sources: [northumberland]
@@ -3232,7 +3195,6 @@
   text_on_shed: "#468d57"
   text_on_custard: "#347b47"
   sources: [northumberland, mcs]
-  buy: "Good Fish Guide, October 2026: rated Avoid, however and wherever it is caught."
   varieties:
     - name: "North East"
       ring: region
@@ -3249,7 +3211,6 @@
   sources: [northumberland, ffs, mcs]
   notes:
     - "Wild Atlantic halibut is rated Avoid; no UK-farmed halibut rating exists."
-  buy: "Good Fish Guide, October 2026: wild Atlantic halibut is rated Avoid, however it is caught. Farmed halibut is not rated."
   varieties:
     - name: "North East"
       ring: region
@@ -3270,7 +3231,6 @@
   colour: "#e15f24"
   text_on_custard: "#bf4600"
   sources: [ffs, mcs]
-  buy: "Good Fish Guide, October 2026: a best choice (rated 2) when it is organic-certified and farmed in open sea pens in Scotland or Ireland."
   varieties:
     - name: "Glenarm, Northern Ireland"
       ring: region
@@ -3295,7 +3255,6 @@
   text_on_shed: "#c86117"
   text_on_custard: "#b25200"
   sources: [bnfs, mcs]
-  buy: "Good Fish Guide, October 2026: rated 3 (1 is the best, 5 is the worst) from Cornwall, caught by pot, trap or creel."
   varieties:
     - name: "South East"
       ring: region
@@ -3310,7 +3269,6 @@
   colour: "#728f7f"
   text_on_custard: "#587465"
   sources: [bnfs, ffs, mcs]
-  buy: "Good Fish Guide, October 2026: rated 4 (1 is the best, 5 is the worst) from Scotland, gathered by hand by divers or from the shore."
   varieties:
     - name: "South East"
       ring: region
@@ -3336,7 +3294,6 @@
   text_on_shed: "#9e755d"
   text_on_custard: "#8d654e"
   sources: [bnfs, mcs]
-  buy: "Good Fish Guide, October 2026: rated 4 (1 is the best, 5 is the worst) from the Sussex coast, caught by pot, trap or creel."
   varieties:
     - name: "South East"
       ring: region

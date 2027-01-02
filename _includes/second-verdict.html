@@ -1,0 +1,29 @@
+{%- comment -%}
+A fish's second verdict, should it be: the question, the word, a line for
+each thing to ask for or refuse, and the credit. All of it restates the
+Good Fish Guide, from sustainability.yml. The question turns on the day's
+verdict, so it is baked (fishQuestion in verdict.js) and site.js sets it
+again for the visitor's day. YES IF has no full stop: it runs on into its
+lines, and so its credit says the guide's own words for it.
+Expects: s, the fish's entry; ask, its question.
+{%- endcomment -%}
+{%- assign s = include.s -%}
+{%- assign guide = site.data.sources | where: "key", s.body | first -%}
+{%- assign runs_on = false -%}{%- if s.word == "Yes if" -%}{%- assign runs_on = true -%}{%- endif -%}
+<section class="second">
+    <p class="second-ask" id="second-ask">{{ include.ask }}</p>
+    <h2 class="second-word">{{ s.word }}{% unless runs_on %}.{% endunless %}</h2>
+    <ul class="second-lines">
+    {%- for l in s.lines -%}
+      {%- comment -%} The symbol says its rating only where the words do not. {%- endcomment -%}
+      {%- capture rating -%}{%- include fish-state.html state=l.state -%}{%- endcapture -%}
+      {%- assign label = rating -%}{%- if l.strong == rating -%}{%- assign label = "" -%}{%- endif -%}
+      {%- comment -%} An assigned space: Liquid drops a block of nothing but
+         white space. {%- endcomment -%}
+      {%- assign first = l.text | slice: 0 -%}{%- assign gap = " " -%}
+      {%- if l.text == "" or first == "," -%}{%- assign gap = "" -%}{%- endif -%}
+      <li>{% include icons/fish-{{ l.state }}.svg label=label %}<span>{% if l.strong %}<strong>{{ l.strong }}</strong>{{ gap }}{% endif %}{{ l.text }}.</span></li>
+    {%- endfor -%}
+    </ul>
+    <p class="second-credit">{% if runs_on %}<strong>Best Choice</strong> in the {% endif %}<a href="{{ s.pages | first | default: guide.url }}">Good Fish Guide, {{ s.as_of | append: "-01" | date: "%B %Y" }}</a></p>
+  </section>

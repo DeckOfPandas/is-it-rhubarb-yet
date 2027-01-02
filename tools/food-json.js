@@ -1,8 +1,9 @@
 // One JSON file per food and never-food, /foods/<slug>.json: the food's
 // own data as foods.yml has it, plus what the build day's bake says
 // about it (the verdict, the date line, its season in months, each
-// ring's own line) and the day that was true for. A never-food reads
-// NEVER with its line. Written into the built site after Jekyll, from
+// ring's own line) and the day that was true for. A fish's file also has
+// its second verdict, from sustainability.yml. A never-food reads NEVER
+// with its line. Written into the built site after Jekyll, from
 // the data and _data/baked.json, so the verdict is the bake's and never
 // recomputed; tools/build.sh and the deploy run it. The Source data page
 // says what the fields mean.
@@ -16,10 +17,12 @@ const { loadYaml } = require("./yaml.js");
 const ROOT = path.resolve(__dirname, "..");
 const DATA = path.join(ROOT, "_data");
 
-// The file for one food: its data, then the bake's answer under `asOf`.
-function foodFile(food, baked) {
+// The file for one food: its data, a fish's second verdict under
+// `sustainability` (`s` is its entry), then the bake's answer under `asOf`.
+function foodFile(food, baked, s) {
   const b = baked.foods[food.slug] || {};
   const out = Object.assign({}, food);
+  if (s) out.sustainability = { group: b.sustainability.group, word: s.word, lines: s.lines, edition: s.as_of };
   out.asOf = {
     date: baked.asof,
     week: baked.week,
@@ -34,12 +37,13 @@ function foodFile(food, baked) {
 function writeAll(dir) {
   const foods = loadYaml(path.join(DATA, "foods.yml"));
   const never = fs.existsSync(path.join(DATA, "never.yml")) ? loadYaml(path.join(DATA, "never.yml")) : [];
+  const rated = Object.fromEntries(loadYaml(path.join(DATA, "sustainability.yml")).map((s) => [s.slug, s]));
   const baked = JSON.parse(fs.readFileSync(path.join(DATA, "baked.json"), "utf8"));
   const out = path.join(dir, "foods");
   fs.mkdirSync(out, { recursive: true });
   let n = 0;
   for (const food of foods) {
-    fs.writeFileSync(path.join(out, food.slug + ".json"), JSON.stringify(foodFile(food, baked), null, 1) + "\n");
+    fs.writeFileSync(path.join(out, food.slug + ".json"), JSON.stringify(foodFile(food, baked, rated[food.slug]), null, 1) + "\n");
     n++;
   }
   for (const item of never) {

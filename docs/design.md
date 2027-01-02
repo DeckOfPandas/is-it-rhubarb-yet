@@ -67,12 +67,15 @@ component at rest, hovered and focused.
     `--track-caps`: the nav, the footer, group labels, chart month names,
     a dial's months and TODAY, every switch, a ring's name); `small` 14px
     (the calendar's names on a phone, notes, a quotation's attribution, a
-    ring's source, the counter note, the Enter keycap on a search row);
+    ring's source, a coast's rating, the Good Fish Guide credit, the
+    counter note, the Enter keycap on a search row);
     `body` 17px (text; the no-match line on home); `lead` 23px (the date
     line, bold, on a food page; the quotation, in Newsreader).
   - Anton: `label` 20px (every section label, in full ink: ON THE WAY,
     GREAT THIS WEEK, EVERYTHING, N MATCHES, TELL ME EVERYTHING ABOUT; the
-    chip's question, muted); `title`, one clamp (page titles, each in a
+    chip's question and a fish's second question, muted); `second`, one
+    clamp, 56px on a 390px phone and never so big that DEPENDS WHERE.
+    breaks at 320px (a fish's second verdict); `title`, one clamp (page titles, each in a
     `.page-head` with 40px under it; a food page's question; LITERALLY
     NO IDEA. on home; the heading of the list under a chart); `display`
     (the hero, and the verdict until `site.js` fits it).
@@ -262,12 +265,42 @@ and the stylesheet sizes the word from the line's width over the word's
 width in em (`_data/word_em.yml`, measured by `tools/dev/word-em.js`,
 set as `--word-em` by the layout and by `site.js` when the day's verdict
 differs), so nothing under it moves when the fonts arrive. `site.js`
-then makes it smaller, if it must, until the date line under it is
+then makes it smaller, if it must, until the date line under it, or on a
+fish the second verdict under that, is
 wholly on the first screen, 16px clear, never below 64px for that;
 fitting the width always wins, so LITERALLY NO IDEA. fits a 390px phone.
 A browser without container units keeps the display clamp until
 `site.js` fits the word. The question over it is set at `title`, the
 full width, muted, its lines balanced.
+
+### A fish's second verdict
+
+"Should it be haddock?" (`_includes/second-verdict.html`), under the date
+line and 24px from it, since the two answer together. All of it restates
+the Good Fish Guide, from `_data/sustainability.yml`.
+
+- **The question** is Anton at `label`, muted. Under a NO it is "And
+  should it be?", carrying on from the first answer, but a food that
+  cannot be sold is asked by name (`fishQuestion` in `verdict.js`, baked,
+  and set again by `site.js` for the visitor's day).
+- **The word** is Anton at `second`, **in ink, never the food's colour**:
+  the one verdict that breaks the rule above. Two answers in one colour
+  read as one answer, and AVOID FROM UK in cod's green looks like good
+  news. Every word has a full stop but YES IF, which runs on into its
+  lines.
+- **The lines** are each a fish symbol, 56px wide, then the words.
+- **The credit** is `small`, linked to the guide's own page for the fish,
+  or to its home page where it has none. A YES IF fish's says "Best
+  Choice in the" before the link, since the guide's words for it appear
+  nowhere else on the page.
+
+**The fish symbols** (`_includes/icons/fish-*.svg`): whole for Best
+Choice, half-eaten for OK, bones for Avoid, and a dashed outline, muted,
+for a fish the guide does not rate. Each is in `currentColor` and **never
+coloured by rating**: shape alone says it, so they read the same to
+someone who is red-green colour blind. Beside words that name the rating
+a symbol is hidden from screen readers; where the words do not (YES IF's
+first line), it is labelled with the rating.
 
 ### Quotation and notes
 
@@ -411,13 +444,14 @@ asks.
 
 One shape for every food, one column at every width, in this order:
 
-1. the question, the verdict and the date line, for the whole food;
+1. the question, the verdict and the date line, for the whole food, and
+   on a fish the second verdict;
 2. the quotation;
 3. the breakdown: the dial (on the same left edge as the words), the
    season line under it ("In season July to October.", the whole food's
    fresh weeks in months, baked as `season`; not for a food that cannot
    be sold) and, for a food of two rings or more, its ring list;
-4. the counter note;
+4. the counter note, on a food with one (none has now);
 5. Also this week: three foods of the same family that are YES or JUST,
    a fresh pick on every visit, A to Z, each with its verdict tag, and
    "and N more →" (the rest of the family) to Now; no section when the
@@ -458,7 +492,12 @@ with `text-wrap: pretty`.
   ring of a food with two or more is named in the data (a food's one
   ring is unnamed and shows the food's name), so no template invents a
   name. It names no source: the sources are behind "Show me the
-  sources". Each row is a button. Hovering or
+  sources". On a fish the lead-in is "From the outside in, with the
+  guide's rating for each:", and each coast has its ratings at the
+  right, on the dial's right edge: a symbol 48px wide over its words,
+  one under another where there are two or three, none where the guide
+  says nothing of that coast. Each row (`_includes/ring-row.html`) is a
+  button. Hovering or
   focusing a row, or hovering a ring, lights the ring and its row and
   fades the rest to a quarter (`lightRings`); a tap pins the light
   (`aria-pressed`) until it is tapped again.
