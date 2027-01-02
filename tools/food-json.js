@@ -1,5 +1,5 @@
 // One JSON file per food and never-food, /foods/<slug>.json: the food's
-// own data as foods.yml has it, plus what the build day's bake says
+// own data as the site shows it (tools/shown.js), plus what the build day's bake says
 // about it (the verdict, the date line, its season in months, each
 // ring's own line) and the day that was true for. A fish's file also has
 // its second verdict, from sustainability.yml. A never-food reads NEVER
@@ -13,6 +13,7 @@
 const fs = require("fs");
 const path = require("path");
 const { loadYaml } = require("./yaml.js");
+const { shownFoods } = require("./shown.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const DATA = path.join(ROOT, "_data");
@@ -35,7 +36,7 @@ function foodFile(food, baked, s) {
 }
 
 function writeAll(dir) {
-  const foods = loadYaml(path.join(DATA, "foods.yml"));
+  const foods = shownFoods(loadYaml(path.join(DATA, "foods.yml")));
   const never = fs.existsSync(path.join(DATA, "never.yml")) ? loadYaml(path.join(DATA, "never.yml")) : [];
   const rated = Object.fromEntries(loadYaml(path.join(DATA, "sustainability.yml")).map((s) => [s.slug, s]));
   const baked = JSON.parse(fs.readFileSync(path.join(DATA, "baked.json"), "utf8"));

@@ -5,6 +5,51 @@ reason, so that nobody relitigates it by accident. What the site does
 now is in `docs/design.md` and `docs/data.md`; how to work on it is in
 `model_instructions/manual.md`. Add to the top.
 
+## 2027-01-02
+
+- **A food on sale but not at its best is YES-ISH** (Helen), as one from
+  storage or a glasshouse is. NEARLY said mussels were on the way in for
+  half the year, when the fishmonger had them all along. Every fish's
+  "available" weeks in the research are landed weeks, so all of them
+  count. The state is its own, `landed`, and not `avail`, which on a plant
+  means the first or last few of a season.
+- **Ten plants get the same answer** when they are past their best:
+  dandelion, sea beet, wood sorrel, rosemary, thyme, sage, chicory and
+  radicchio, kale, tea and spring greens. Each is on sale or there to
+  pick all year, so NEARLY for 9 to 38 weeks was wrong.
+- **Nettles and parsnips stay as they are.** NatureScot advises against
+  summer nettles, so they are not merely past their best, and parsnips
+  are between crops.
+- **Blackberries, field mushrooms, coriander, and marjoram and oregano
+  stay on NEARLY.** Their long run-up is a season coming in.
+- **The words leave out "its".** "Landed now, best from early October"
+  fits mussels and mackerel alike. A plant is "around", since nobody
+  lands kale. Fish and plants share one band on Now.
+- **On a dial or the calendar those weeks are a thin line in the full
+  colour.** A paler full-width band looked like storage.
+- **"North East" means north-east England in the research too.** Mackerel
+  there carried the seasons of the Scottish fleet off Shetland, and takes
+  Northumberland Seafood's weeks instead. Langoustines, squid and scallops
+  keep their weeks, resting on that fishmonger's chart and no longer on
+  Scottish landings.
+- **A fishmonger's weaker weeks are not in season** (Helen). Where no
+  guide names a fish's best weeks, those Northumberland Seafood's chart or
+  Brighton & Newhaven's marks as weaker are landed, not in: North East
+  hake, monkfish and red mullet, South East hake, mackerel and sardines.
+  The South West stays, since the Cornwall guide outranks the chart.
+- **A fish landed before its best weeks says both:** "Landed from early
+  June, best from early August", not "First ones".
+- **Six plants' seasons are corrected** (Helen). Marrow goes back to
+  August to October: a May start is before courgettes. Pumpkin goes back
+  to September to December, as harvest starts in September, then storage
+  to March. Winter squash is from storage to March, as far as a UK breeder
+  says it keeps. Wild garlic is in until early May, when the Woodland Trust
+  says to stop picking. Little gem is in April to November: its winter
+  rested on Defra's prices alone, and the grower behind it describes
+  greenhouses. Aubergine is a glasshouse crop, so YES-ISH as cucumber is.
+- **A dial's arcs all start 0.02 of a week late.** Chromium drew a tooth
+  on an arc that began or ended at a quarter of the circle.
+
 ## 2027-01-01
 
 - **Sea bass is out of season on both coasts in weeks 6 to 12.**

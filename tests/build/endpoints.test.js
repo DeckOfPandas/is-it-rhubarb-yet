@@ -12,10 +12,13 @@ const fs = require("fs");
 const path = require("path");
 const { LIMIT } = require("../../tools/fold-ics.js");
 const { loadYaml } = require("../../tools/yaml.js");
+const { shownFoods, isHidden, DATA_ONLY } = require("../../tools/shown.js");
+const V = require("../../assets/verdict.js");
 
 const ROOT = path.resolve(__dirname, "..", "..");
 const SITE = path.join(ROOT, "_site");
-const foods = loadYaml(path.join(ROOT, "_data", "foods.yml"));
+const data = loadYaml(path.join(ROOT, "_data", "foods.yml"));
+const foods = shownFoods(data);
 const never = loadYaml(path.join(ROOT, "_data", "never.yml"));
 const rated = Object.fromEntries(loadYaml(path.join(ROOT, "_data", "sustainability.yml")).map((s) => [s.slug, s]));
 
@@ -40,13 +43,47 @@ test("search.json parses, one entry per food and never-food, with what the scrip
   assert.equal(new Set(slugs).size, slugs.length, "every slug once");
 });
 
-test("foods.json parses and is the data file, one entry per food", () => {
+test("foods.json parses and is the data as the site shows it, one entry per food", () => {
   const items = JSON.parse(read("foods.json"));
   assert.equal(items.length, foods.length);
+  assert.deepEqual(items, foods, "foods.json is tools/shown.js's view of foods.yml");
   for (const f of items) {
     for (const key of ["slug", "name", "group", "colour", "varieties"]) assert.ok(key in f, `${f.slug}: no ${key}`);
     assert.ok(f.varieties.length > 0, `${f.slug}: no rings`);
     for (const v of f.varieties) assert.ok(Array.isArray(v.weeks), `${f.slug}/${v.name}: no weeks`);
+  }
+});
+
+test("nothing hidden or data-only reaches a published file", () => {
+  // The JSON carries none of the data-only keys, each at its own level. A
+  // fish's own file has a `sustainability` of its own, its second verdict
+  // from sustainability.yml, never the research's.
+  const own = data.map((f) => JSON.parse(read(path.join("foods", f.slug + ".json"))));
+  own.filter((f) => rated[f.slug]).forEach((f) => {
+    assert.deepEqual(Object.keys(f.sustainability), ["group", "word", "lines", "edition"], f.slug);
+    delete f.sustainability;
+  });
+  const json = JSON.parse(read("foods.json")).concat(own);
+  for (const f of json) {
+    DATA_ONLY.food.forEach((k) => assert.ok(!(k in f), `${f.slug}: "${k}" is published`));
+    for (const v of f.varieties) DATA_ONLY.ring.forEach((k) => assert.ok(!(k in v), `${f.slug}/${v.name}: "${k}" is published`));
+  }
+  // A hidden ring is in no ring list, no dial and no feed. The ring list's
+  // names and the dial's ring titles are the page's only ring names.
+  const hidden = data.flatMap((f) => f.varieties.filter(isHidden).map((v) => [f, v]));
+  assert.ok(hidden.length > 0, "the data has hidden rings to look for");
+  for (const [f, v] of hidden) {
+    const page = read(path.join(f.slug, "index.html"));
+    const names = [...page.matchAll(/class="line-name">([^<]*)</g), ...page.matchAll(/<title>([^<]*)<\/title>\s*<circle/g)]
+      .map((m) => m[1].replace(/&amp;/g, "&"));
+    const shownNames = foods.find((x) => x.slug === f.slug).varieties.map((x) => x.name || f.name);
+    if (!shownNames.includes(v.name)) assert.ok(!names.includes(v.name), `${f.slug}: hidden ring ${v.name} is on its page`);
+    const label = V.varietyLabel(v);
+    if (label) assert.ok(!read(path.join("remind", f.slug + ".ics")).includes(`(${label})`), `${f.slug}: hidden ring ${v.name} is in its feed`);
+  }
+  // Meat's buy lines wait for their design.
+  for (const f of data.filter((x) => x.group === "meat" && x.buy)) {
+    assert.ok(!read(path.join(f.slug, "index.html")).includes('class="buy"'), `${f.slug}: its buy line is shown`);
   }
 });
 
@@ -210,4 +247,33 @@ test("each food's own feed is well formed and holds its share of the whole feed"
   }
   const unsold = read(path.join("remind", "wild-salmon.ics"));
   assert.ok(!unsold.includes("BEGIN:VEVENT"), "a food that cannot be sold has an empty feed");
+});
+
+// Every dashed arc of every food's dial: its start and length in weeks, and
+// its stroke's width where it has its own.
+function arcsOf(slug) {
+  const svg = fs.readFileSync(path.join(SITE, "wheel", slug + ".svg"), "utf8");
+  return Array.from(svg.matchAll(/<circle class="arc (\w+)"[^>]*pathLength="(\d+)"[^>]*>/g)).map(([tag, state, units]) => {
+    const week = +units / 52, get = (name) => (tag.match(new RegExp(` ${name}="([^"]*)"`)) || [])[1];
+    return { state, start: -parseFloat(get("stroke-dashoffset")) / week, length: parseFloat(get("stroke-dasharray")) / week, width: get("stroke-width") && +get("stroke-width") };
+  });
+}
+
+test("no dial's arc starts or ends where a circle's quarters meet, which Chromium draws with a tooth", () => {
+  const wrong = [];
+  for (const f of foods) for (const a of arcsOf(f.slug)) for (const at of [a.start, a.start + a.length]) {
+    const off = Math.abs(at / 13 - Math.round(at / 13)) * 13;
+    if (off < 0.005) wrong.push(`${f.slug}: a ${a.state} arc meets week ${at}`);
+  }
+  assert.deepEqual(wrong, []);
+});
+
+test("a dial draws weeks past their best as a line narrower than the ring, and never as storage", () => {
+  for (const slug of ["mussels", "langoustines", "sage"]) {
+    const ring = +fs.readFileSync(path.join(SITE, "wheel", slug + ".svg"), "utf8").match(/class="ring"[^>]*stroke-width="([\d.]+)"/)[1];
+    const arcs = arcsOf(slug), landed = arcs.filter((a) => a.state === "landed");
+    assert.ok(landed.length, slug);
+    landed.forEach((a) => assert.ok(Math.abs(a.width / ring - 0.4) < 0.01, `${slug}: ${a.width} of ${ring}`));
+    assert.equal(arcs.filter((a) => a.state === "store" || a.state === "fade").length, 0, slug);
+  }
 });

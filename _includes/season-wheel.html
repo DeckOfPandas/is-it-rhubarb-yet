@@ -17,6 +17,8 @@ range is drawn a day at a time, each day mixed between the off-season
 grey and the colour by --t: rising into a season that follows it, falling
 out of one that precedes it, flat when it touches neither or both. A
 range sold from store is one dash, the colour faded well into the grey. A
+range on sale but not at its best (`landed`) is a line of the full colour,
+two fifths of the ring wide, along its middle. A
 variety (or food) with `shades` sweeps those colours across its in-season
 run instead of a flat colour, and fades in from the first shade and out
 from the last.
@@ -24,6 +26,11 @@ from the last.
 Each day (or shaded week) dash is two units long so it runs under the
 next one: a dash end that meets the grey through antialiasing shows as a
 hairline seam, so only the last dash of a run is allowed to end.
+
+Every dash starts `nudge` late, 0.02 of a week, which no eye can see. A
+circle is four curves end to end, and Chromium draws a tooth on a dash
+that starts or ends exactly where two meet, as a run does at the end of
+March, June or September.
 
 With standalone=true the SVG is a file of its own, for /wheel/<slug>.svg:
 no figure or legend, an xmlns, its own styles in fixed colours, and a
@@ -34,6 +41,7 @@ parsed as XML: every name is escaped and no attribute is bare.
 {%- assign food = include.food -%}
 {%- assign C = 180 -%}{%- assign R = 140 -%}{%- assign R0 = 78 -%}
 {%- assign n = food.varieties.size -%}
+{%- assign nudge = 0.02 -%}{%- assign nudge_days = nudge | times: 7 -%}
 {%- assign band = R | minus: R0 | times: 1.0 | divided_by: n -%}
 {%- assign thick = band | minus: 3 | round: 2 -%}
 {%- assign month_starts = "1,5,9,14,18,23,27,31,36,40,44,49" | split: "," -%}
@@ -44,7 +52,7 @@ parsed as XML: every name is escaped and no attribute is bare.
   <style>
     .arc { fill: none; }
     .off { stroke: #e5dec6; }
-    .in { stroke: var(--c); }
+    .in, .landed { stroke: var(--c); }
     .fade { stroke: color-mix(in oklab, var(--c) calc(var(--t) * 100%), #e5dec6); }
     .store { stroke: color-mix(in oklab, var(--c) 30%, #e5dec6); }
     .blend { stroke: color-mix(in oklab, var(--b) calc(var(--t) * 100%), var(--a)); }
@@ -83,13 +91,15 @@ parsed as XML: every name is escaped and no attribute is bare.
               {%- assign t = pos | minus: seg | round: 3 -%}
               {%- assign s2 = seg | plus: 1 -%}
               {%- assign lenm1 = len | minus: 1 -%}
-              <circle class="arc blend" cx="{{ C }}" cy="{{ C }}" r="{{ mid }}" pathLength="52" stroke-dasharray="{% if i == lenm1 %}1.02{% else %}2{% endif %} 52" stroke-dashoffset="{{ 0 | minus: start | minus: i }}" style="--a: {{ shades[seg] }}; --b: {{ shades[s2] }}; --t: {{ t }}" />
+              <circle class="arc blend" cx="{{ C }}" cy="{{ C }}" r="{{ mid }}" pathLength="52" stroke-dasharray="{% if i == lenm1 %}1.02{% else %}2{% endif %} 52" stroke-dashoffset="{{ 0 | minus: start | minus: i | minus: nudge }}" style="--a: {{ shades[seg] }}; --b: {{ shades[s2] }}; --t: {{ t }}" />
             {%- endif -%}{%- endfor -%}
           {%- else -%}
-            <circle class="arc in" cx="{{ C }}" cy="{{ C }}" r="{{ mid }}" pathLength="52" stroke-dasharray="{{ len }} 52" stroke-dashoffset="{{ 0 | minus: start }}" />
+            <circle class="arc in" cx="{{ C }}" cy="{{ C }}" r="{{ mid }}" pathLength="52" stroke-dasharray="{{ len }} 52" stroke-dashoffset="{{ 0 | minus: start | minus: nudge }}" />
           {%- endif -%}
+        {%- elsif r[2] == "landed" -%}
+          <circle class="arc landed" cx="{{ C }}" cy="{{ C }}" r="{{ mid }}" pathLength="52" stroke-width="{{ thick | times: 0.4 | round: 2 }}" stroke-dasharray="{{ len }} 52" stroke-dashoffset="{{ 0 | minus: start | minus: nudge }}" />
         {%- elsif r[2] == "store" -%}
-          <circle class="arc store" cx="{{ C }}" cy="{{ C }}" r="{{ mid }}" pathLength="52" stroke-dasharray="{{ len }} 52" stroke-dashoffset="{{ 0 | minus: start }}" />
+          <circle class="arc store" cx="{{ C }}" cy="{{ C }}" r="{{ mid }}" pathLength="52" stroke-dasharray="{{ len }} 52" stroke-dashoffset="{{ 0 | minus: start | minus: nudge }}" />
         {%- else -%}
           {%- assign before = r[0] | minus: 1 -%}{%- if before == 0 -%}{%- assign before = 52 -%}{%- endif -%}
           {%- assign after = r[1] | plus: 1 -%}{%- if after == 53 -%}{%- assign after = 1 -%}{%- endif -%}
@@ -111,7 +121,7 @@ parsed as XML: every name is escaped and no attribute is bare.
             {%- if rising and falling -%}{%- assign t = 0.45 -%}
             {%- elsif falling -%}{%- assign t = 1.0 | minus: t | round: 3 -%}
             {%- elsif rising == false -%}{%- assign t = 0.45 -%}{%- endif -%}
-            <circle class="arc fade" cx="{{ C }}" cy="{{ C }}" r="{{ mid }}" pathLength="364" stroke-dasharray="{% if i == nd %}1.05{% else %}2{% endif %} 364" stroke-dashoffset="{{ 1 | minus: i | minus: d0 }}" style="--t: {{ t }}" />
+            <circle class="arc fade" cx="{{ C }}" cy="{{ C }}" r="{{ mid }}" pathLength="364" stroke-dasharray="{% if i == nd %}1.05{% else %}2{% endif %} 364" stroke-dashoffset="{{ 1 | minus: i | minus: d0 | minus: nudge_days }}" style="--t: {{ t }}" />
           {%- endfor -%}
           </g>
         {%- endif -%}

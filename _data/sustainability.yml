@@ -900,9 +900,6 @@
     - { rating: 5, stock: "Northeast Atlantic, wild", method: "otter trawl" }
     - { rating: 5, stock: "Northeast Atlantic, wild", method: "gill or fixed net" }
     - { rating: 2, stock: "Norway, GLOBALG.A.P.", method: "farmed", uk: false }
-  coasts:
-    "North East": [avoid]
-    "South West": [avoid]
 
 - slug: salmon-farmed
   body: mcs

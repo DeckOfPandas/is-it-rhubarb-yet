@@ -6,9 +6,30 @@ is `docs/design.md`; the decision log is `docs/decisions.md`.
 
 ## The files
 
-- `_data/foods.yml` is the truth for seasons: one entry per food. Edit it
-  by hand. The comment at the top of the file is the schema and is kept
-  in step with `tools/check-foods.py`.
+- `_data/foods.yml` is one entry per food, and two owners share it, one
+  way only. **The research owns the seasons**: a ring's `weeks`,
+  `sources`, `confidence`, `research`, `no_supply` and `unsold`, and a
+  food's `confidence`, `never_candidate` and (on meat) `sustainability`
+  and `buy`. They change only in `research/data/`, then
+  `python3 tools/pull-research.py` rewrites `foods.yml` and
+  `sources.yml`. **Everything else is editorial and edited here by
+  hand**: names, colours, `said`, `aliases`, `lead`, notes, a ring's
+  `proposed` flag (remove it to show the ring). The pull keeps them. The checker runs
+  the pull from these files and fails if it would change anything, so a
+  season edited here by hand never ships. A ring with no research data
+  (marked `research.kept`) keeps its own weeks, and a food the research
+  does not have is kept as it is. The comment at the top of the file is
+  the schema and is kept in step with `tools/check-foods.py`.
+- **The site reads `_data/shown.json`, not `foods.yml`.** `tools/bake.js`
+  writes it before every build from `tools/shown.js`: every food with its
+  `proposed` and `no_supply` rings left out, the research's keys and a
+  meat food's `buy` dropped, and the food's `sources` cut to what its
+  shown rings cite. Every template reads it as `site.data.shown`, and the
+  Node tools call `shownFoods()`; nothing that draws or answers sees a
+  hidden ring. It is gitignored, like `baked.json`.
+- `research/` holds the research behind the seasons: `rules.md`, the data
+  and source registers by group, the pipeline (`build/`) and its output
+  (`out/`). Jekyll excludes it.
 - `_data/groups.yml` names the culinary families, in display order, each
   with its `kind` (veg, fruit, wild, herbs, fish or meat), which the
   wheel page and Now's groups are drawn by.
@@ -26,7 +47,10 @@ is `docs/design.md`; the decision log is `docs/decisions.md`.
   brackets and `pending: true` on a source nothing cites yet, which
   the checker would otherwise warn about. The page's lists are
   generated from it. `general` is common knowledge, not yet checked,
-  with no address and no kind.
+  with no address and no kind. A source from the research also has
+  `type` (primary, trade, secondary), `published` (a year, or
+  `undated`), an optional `published_note` and `accessed`; its `note`
+  is the research's and the page does not show it.
 - `_data/sustainability.yml` restates the Good Fish Guide for every food
   in the group `fish`, one entry each (see Fish sustainability). Its
   header is the schema.
@@ -98,12 +122,15 @@ A ring of the food itself, as a fish's coasts or a glasshouse crop has:
   template, `tools/make-foods.py` and `tools/merge-bundle.py`; they must
   agree.
 - **States.** `in` is in season; `avail` is just about, coming in or
-  going out, a shoulder of a few weeks; `store` is sold from storage
-  after the harvest. A fishmonger's "fair" months are `in` (the fish is
-  on the slab), never a months-long `avail`, which would read as coming
-  in or going out all that time. Within one ring `in` wins where runs
-  overlap, then `store`. The checker refuses overlapping runs and a ring
-  with no `in` week.
+  going out, a shoulder of a few weeks; `landed` is on sale but not at
+  its best; `store` is sold from storage after the harvest. `landed` is
+  for a fish outside its best weeks, which is never `avail`, and for the
+  ten plants the research marks `off_peak` (kale in summer, rosemary in
+  winter), which are on sale all year. In `research/data/` both are
+  written `avail`, and the pull writes them here as `landed`. Within one
+  ring `in` wins where runs overlap, then `store` and `landed`. The
+  checker refuses overlapping runs, a fish's `avail` and a plant's
+  `landed` with a gap in its year, and warns on a ring with no `in` week.
 - **Rings.** A food's `varieties` are its rings. A named variety or type
   (Bramley, forced, maincrop) has its own colour; a ring of the food
   itself (`ring: region`, `method`, `zone` or `part`) shares the food's
@@ -155,8 +182,8 @@ A ring of the food itself, as a fish's coasts or a glasshouse crop has:
   someone's alias.
 - **`sources`** on a food is every source it cites: its rings' and its
   notes' (lobster's size rule cites `defra_lobster`), and on a fish
-  `mcs`, for its second verdict. On a ring, its own, each of which the food's list must carry;
-  a ring with none inherits the food's. There is no singular `source`
+  `mcs`, for its second verdict. On a ring, its own, each of which the
+  food's list must carry; a ring with none inherits the food's. There is no singular `source`
   or `note` any more. `notes` are sentences shown with the data on the
   food page, the food's then each ring's; `buy` is the counter note, which
   no food has now: a fish's advice is its second verdict, from
@@ -191,7 +218,7 @@ statement):
 
 - **A verdict for the whole food.** A food's rings are combined into one
   timeline, each week taking the best state any ring has: `in` > `avail`
-  > `glass` > `store` > nothing. The verdict and date line are worked out
+  > `landed` > `glass` > `store` > nothing. The verdict and date line are worked out
   on that timeline, so apples are not JUST while Cox ends and Braeburn
   carries on, and cod answers for all its coasts. Each ring is answered
   on its own too, for the ring list and for a variety found by search.
@@ -206,8 +233,8 @@ statement):
   already is; without Intl's time zones it is the clock's own day. The
   site, the bake and the cards all take today from it.
 - **Verdicts**, in rank order: YES > JUST > YES-ISH > NEARLY > NO. YES-ISH
-  is a week of storage or glasshouse alone; fresh beats it and it beats
-  NEARLY. The thresholds are constants at the top of the file: NEARLY
+  is a week on sale but past its best, or of storage or glasshouse
+  alone; fresh beats it and it beats NEARLY. The thresholds are constants at the top of the file: NEARLY
   within 3 weeks of a start, JUST within 2 weeks of a hard stop, "just
   arrived" for the first 2 weeks of a run, and an isolated just-about run
   (touching no in-season run) reads JUST.
@@ -229,15 +256,22 @@ statement):
   lines: "Until late November, then available from storage until late
   July."; "Available from storage until late July."; "Under glass for
   now. Outdoor from early July." Always "available from storage", never
-  "from store"; "under glass", never "glasshouse-grown". No semicolons
+  "from store"; "under glass", never "glasshouse-grown". A landed week:
+  "Landed now, best from early October.", or "Landed until late March.
+  Best from early August." where landings stop first. A plant says
+  "Around" for "Landed". A season that landed weeks follow says so only
+  in its last four weeks: "A few days left, then landed, but past the
+  best." A fish landed before its best weeks: "Landed from early June,
+  best from early August." No semicolons
   in anything a visitor reads: a note, a counter line or a date line is
   two sentences instead.
 - **Dates** are ordinals, "22nd October 2026", with the letters raised
   wherever they are shown (`datePieces`, `dateHtml`); a week's days are
   "15th–21st October".
-- **The digest** (`nowLists`) gives six lists for a week, one per band:
-  just arrived, on the way out, on the way in, great this week,
-  available from storage, under glass; each split by kind of food.
+- **The digest** (`nowLists`) gives eight lists for a week, one per band:
+  just arrived, on the way out, on the way in, great this week, here all
+  year, available from storage, under glass, and around but not at its
+  best, where fish and plants share one band; each split by kind of food.
   `byPhrase` regroups a list by one timing per food (`timing`: the
   distance to the one boundary as `when`, the rest of the phrase as
   `aside`).
@@ -247,7 +281,10 @@ statement):
 Tests: `node --test tests/verdict/verdict.test.js` checks the grid, the
 cases in the scope document, and that every food and ring has a verdict
 and a date phrase in every week, with the verdict order and the storage
-words holding throughout, and no "undefined" in any of them.
+words holding throughout, and no "undefined" in any of them. The cases
+pinned to a real food on a real day read
+`tests/verdict/fixture-foods.yml`, the data frozen as it was on 10
+November 2026; the every-food checks run on that and on the shown data.
 
 ## Fish sustainability
 
@@ -301,17 +338,21 @@ second verdict and its coasts' ratings (`docs/design.md`, Food page), and
   rating for Scottish waters alone does not count towards it. They name
   the rings a visitor sees, and an empty list shows no symbol. A ring
   marked `proposed` or `no_supply` has none.
+- **One home.** The research read the guide too, and its `mcs` and `buy`
+  lines stay in `research/data/` as its record. The pull leaves them
+  there: where they differ, `sustainability.yml` is right.
 - **The guide changes each spring and autumn.** Read every fish again
   then, and set its `as_of` and `checked`. The five counts in
   `tests/verdict/verdict.test.js` change with it.
 
 ## Endpoints built from the data
 
-- `foods.json`: the whole data file. Linked from every page as the
-  alternate and from the footer.
+- `foods.json`: the data as the site shows it (`_data/shown.json`), not
+  every key of `foods.yml`. Linked from every page as the alternate and
+  from the footer.
 - `/foods/<slug>.json`: one file per food and never-food, written into
-  `_site` after Jekyll by `tools/food-json.js`: the food's data as
-  `foods.yml` has it, plus `asOf` (the build day and its week, the
+  `_site` after Jekyll by `tools/food-json.js`: the food's data as the
+  site shows it, plus `asOf` (the build day and its week, the
   baked verdict and date line, the season in months, a line per ring),
   read from `_data/baked.json` and never recomputed. A fish's also has
   `sustainability`: its `group`, `word`, `lines` and `edition`, which
@@ -344,22 +385,31 @@ text colours, the `said`, `cultivar`, `ring`, `lead`, `short`, `aliases`
 and `also` fields, the source keys (a ring's within its food's, no
 empty list, no name twice once folded, no food whose every ring is
 `lead: false`), the reserved slugs, every stub, and that every verdict
-has a general quotation. For sustainability it checks that fish and
-entries match one to one, that `word` is one its group allows, that every
-line and every coast has a rating behind it (a line's may be from outside
-the UK, a coast's may not), that a `yes-if` fish has no avoid line, that
-`coasts` names exactly the rings shown, and that `body` is a known
-source and every rating a whole number from 1 to 5 or a known label. It
-gets the group from `verdict.js` through `tools/fish-groups.js`, and
-fails if Node cannot run it. `tests/data/` breaks an entry each way.
+has a general quotation. It checks the research's keys for shape too
+(confidence, research notes by kind, a meat food's sustainability source
+keys, a kept ring's `research.sources` and `research.searched` keys, a
+source's type and dates), and lets a hidden, `no_supply` or `unsold` ring
+have no weeks; a hidden ring is left out of the colour and season checks.
+
+For fish sustainability it checks that fish and entries match one to one,
+that `word` is one its group allows, that every line and every coast has a
+rating behind it (a line's may be from outside the UK, a coast's may not),
+that a `yes-if` fish has no avoid line, that `coasts` names exactly the
+rings shown, and that `body` is a known source and every rating a whole
+number from 1 to 5 or a known label. It gets the group from `verdict.js`
+through `tools/fish-groups.js`, and fails if Node cannot run it. A fish
+with an `mcs` or `buy` key in `foods.yml` fails: its ratings have one home.
+`tests/data/` breaks an entry each way.
+
 Problems fail; warnings print: a guide edition over eight months old, a
-source nothing cites (unless `pending`), a just-about run touching no season or nine
-weeks or longer, a note opening with a working word, two foods' colours
-within 2 OKLab units (and a count of the pairs within 4), and a
+source nothing cites (unless `pending`), a just-about run touching no
+season or nine weeks or longer, a shown ring never in season, a food whose
+lead ring is hidden, a note opening with a working word, two foods'
+colours within 2 OKLab units (and a count of the pairs within 4), and a
 whole-food verdict lasting one week, which `tools/sweep-verdicts.js`
 computes from `verdict.js` under Node. Run it after every data edit.
-Python here has no YAML library, so Ruby parses each file. It does not
-check that source links resolve:
+Python here has no YAML library, so Ruby parses each file, allowing its
+bare dates and anchors. It does not check that source links resolve:
 `sh scripts/check-link.sh <https-url>` does, one URL at a time, printing
 the status and the final address.
 

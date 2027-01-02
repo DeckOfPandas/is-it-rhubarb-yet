@@ -10,7 +10,9 @@ colour, as on the season wheel: rising into an in-season range that
 follows it, falling out of one that precedes it, and a flat mix when it
 touches neither or both. Year ends count as adjacent, so a December ramp
 can lead into a January season. A range sold from store is a flat bar,
-the colour faded well into the grey. The two gradients sit inside the
+the colour faded well into the grey. A range on sale but not at its best
+(`landed`) is a bar of the full colour, two fifths of the row high, along
+its middle. The two gradients sit inside the
 row so that they inherit its --c.
 {% endcomment %}
 {%- assign h = include.rh -%}
@@ -21,6 +23,9 @@ row so that they inherit its --c.
   {%- assign x2 = r[1] | times: include.cw | plus: include.x0 -%}
   {%- if r[2] == "in" -%}
     <rect class="cell in" x="{{ x1 }}" y="{{ include.y }}" width="{{ x2 | minus: x1 }}" height="{{ h }}" />
+  {%- elsif r[2] == "landed" -%}
+    {%- assign lh = h | times: 0.4 -%}{%- assign ly = h | minus: lh | divided_by: 2.0 | plus: include.y -%}
+    <rect class="cell landed" x="{{ x1 }}" y="{{ ly }}" width="{{ x2 | minus: x1 }}" height="{{ lh }}" />
   {%- elsif r[2] == "store" -%}
     <rect class="cell store" x="{{ x1 }}" y="{{ include.y }}" width="{{ x2 | minus: x1 }}" height="{{ h }}" />
   {%- else -%}
