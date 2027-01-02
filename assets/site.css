@@ -749,6 +749,15 @@ body:has(#fish-page) { overflow-x: clip; }
 .sea .is-deep { fill: var(--sea-deep-ink); }
 .sea-small .sea-name { font-size: 14px; }
 .sea-small .sea-band { font: 700 12px/1 var(--text); letter-spacing: var(--track-caps); text-anchor: end; }
+/* A fish's name and symbols are one link, a symbol's whole box taking the
+   pointer. Under it the rest of that sea fades as a chart's rows do; the
+   id outranks the switch's own fading. */
+.sea a { cursor: pointer; text-decoration: none; }
+.sea-tap { fill: none; pointer-events: all; }
+#fish-page .sea.is-lit .hang:not(.is-hot) { opacity: 0.25; }
+#fish-page .sea.is-lit .hang.is-hot { opacity: 1; }
+.sea .hang:is(:hover, .is-hot) .sea-name { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.15em; }
+.sea .hang.is-hot path { opacity: 1; stroke-width: 2.5; }
 .sea-key { margin: var(--sp-1) 0 0; }
 /* A group: its symbols beside its name, count and line; on a wide screen
    the dots' three headings over their boxes. */
@@ -761,7 +770,7 @@ body:has(#fish-page) { overflow-x: clip; }
 .fish-group .count { color: var(--muted); font: 700 var(--fs-caps)/1 var(--text); letter-spacing: var(--track-caps); white-space: nowrap; }
 .fish-group-words p { color: var(--muted); line-height: 1.4; margin: 0.2em 0 0; }
 /* One row a fish: its name, what to ask for, and on a wide screen a dot
-   for each UK rating. */
+   for each rating. */
 .fish-rows { list-style: none; margin: var(--sp-2) 0 0; padding: 0; }
 .fish-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); padding: var(--sp-1) 0; border-top: 1px solid color-mix(in oklab, var(--ink) 10%, var(--bg)); }
 .fish-name { flex: 1 1 100%; display: flex; align-items: baseline; gap: var(--sp-1); }

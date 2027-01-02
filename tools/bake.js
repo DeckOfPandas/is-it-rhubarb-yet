@@ -43,14 +43,16 @@ function titleWord(verdict) {
 // The fish page: its four groups in order, each with its fish A to Z and
 // how many are in season (`season`), and the names of the fish the guide
 // does not rate (`unrated`), as said mid-sentence. A fish has its food's
-// name and colours, where it hangs (V.fishDepths), its lines, its verdict
-// and `out`, true when it is not in season.
+// name and colours, where it hangs (V.fishDepths), its lines with the best
+// rating first, its verdict and `out`, true when it is not in season.
 function fishPage(ratings, bySlug, verdicts) {
+  const order = ["best", "ok", "avoid", "none"];
+  const bestFirst = (lines) => lines.slice().sort((a, b) => order.indexOf(a.state) - order.indexOf(b.state));
   const fish = ratings.map((s) => {
     const f = bySlug[s.slug], verdict = verdicts[s.slug].verdict;
     return Object.assign({
       slug: f.slug, name: f.name, colour: f.colour, text_on_shed: f.text_on_shed, text_on_custard: f.text_on_custard,
-      group: V.fishGroup(s), lines: s.lines, verdict: verdict, out: !V.inSeason(verdict)
+      group: V.fishGroup(s), lines: bestFirst(s.lines), verdict: verdict, out: !V.inSeason(verdict)
     }, V.fishDepths(s));
   }).sort((a, b) => a.name.localeCompare(b.name, "en-GB"));
   return {

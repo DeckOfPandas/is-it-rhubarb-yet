@@ -314,27 +314,28 @@ whole of `/fish/`, and `sustainability` in the fish's own JSON.
 
 - **A rating** of 1 or 2 is Best Choice, 3 or 4 OK, 5 Avoid. Where the
   guide shows no number, `label` says which.
-- **`uk: false`** marks a source outside the UK. It may have a line, and
-  counts towards nothing else.
-- **The group** is worked out from the UK ratings by `fishGroup` in
+- **`uk: false`** marks a source outside the UK, which is in the file only
+  because one of the fish's lines names it: cod's from Iceland, halibut's
+  from Norway. It counts as any other rating does, except towards a coast.
+- **The group** is worked out from every rating by `fishGroup` in
   `verdict.js` and baked to `baked.json` as the food's
   `sustainability.group`, beside its question, `ask` (`fishQuestion`:
   "Should it be haddock?", or "And should it be?" under a NO). The group
   decides which words an entry may use:
 
-  | UK ratings | Group | `word` may be |
+  | Ratings | Group | `word` may be |
   |---|---|---|
   | Some best, no avoid | `yes-if` | Yes if |
-  | Some best, some avoid | `depends` | Depends where, Depends which |
+  | Some best, some avoid | `depends` | Depends where, Depends which, Avoid from UK, Avoid if wild |
   | No best, some OK | `ok` | OK at best |
-  | All avoid | `avoid` | Avoid, Avoid from UK, Avoid if wild |
+  | All avoid | `avoid` | Avoid |
   | None | `none` | Not rated |
 
 - **The fish page** draws from `baked.fish`: its four groups in order, each
   with its fish A to Z and how many are in season, and the names of the
-  fish with no rating. Each fish has its best and worst UK rating and how
-  many it has in each band (`fishDepths` in `verdict.js`), which are its
-  depths in the sea and its dots.
+  fish with no rating. Each fish has its best and worst rating and how many
+  it has in each band (`fishDepths` in `verdict.js`), which are its depths
+  in the sea and its dots, and its lines with the best first.
 
 - **The lines** say what to ask for and what to refuse. A fish may have OK
   ratings and no OK line.
@@ -349,9 +350,10 @@ whole of `/fish/`, and `sustainability` in the fish's own JSON.
   there: where they differ, `sustainability.yml` is right.
 - **The guide changes each spring and autumn.** Read every fish again
   then, and set its `as_of` and `checked`. The five counts in
-  `tests/verdict/verdict.test.js` change with it. So may the line under
-  AVOID on the fish page, "Two have a way out", which
-  `tests/build/fish.test.js` checks.
+  `tests/verdict/verdict.test.js` change with it. So may two sentences on
+  the fish page, which `tests/build/fish.test.js` checks: "with no
+  exceptions" under AVOID, and the dots' note, which names cod and halibut
+  as the fish with imports.
 
 ## Endpoints built from the data
 

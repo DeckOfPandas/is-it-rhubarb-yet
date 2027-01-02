@@ -23,8 +23,15 @@ now is in `docs/design.md` and `docs/data.md`; how to work on it is in
   "OK from nearly everywhere else", as on the fish's own page. A YES IF
   row's bold words finish the heading instead.
 - **The sea's depths come from the ratings, never from the drawing.** Some
-  ratings changed after the design was drawn, though no fish's best or
-  worst moved.
+  ratings changed after the design was drawn.
+- **A source outside the UK counts towards a fish's group, depths and dots**
+  (Helen), so cod and halibut are under DEPENDS and not AVOID. A cook can
+  buy the import the page names, and AVOID now means no exceptions. Their
+  own pages still say AVOID FROM UK and AVOID IF WILD.
+- **The sea's names and fish are links** (Helen), though they are too close
+  together for a 44px tap area: the list below has the same links at full
+  size. For that reason they are out of the tab order and hidden from a
+  screen reader.
 - **A food on sale but not at its best is YES-ISH** (Helen), as one from
   storage or a glasshouse is. NEARLY said mussels were on the way in for
   half the year, when the fishmonger had them all along. Every fish's

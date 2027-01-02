@@ -49,7 +49,7 @@ test("four groups in order, each with its fish A to Z and both counts", () => {
   for (const f of ratings.filter((s) => V.fishGroup(s) === "none")) assert.ok(html.includes(`The guide doesn’t rate ${V.foodSaid(foods[f.slug])}.`), f.slug);
 });
 
-test("a row has every line to ask for, or a yes-if fish its best one, and a dot for each UK rating", () => {
+test("a row has every line to ask for, or a yes-if fish its best one, and a dot for each rating", () => {
   for (const s of ratings) {
     const group = V.fishGroup(s);
     if (group === "none") continue;
@@ -57,11 +57,11 @@ test("a row has every line to ask for, or a yes-if fish its best one, and a dot 
     const said = [...row.matchAll(/<p><svg[\s\S]*?<\/svg>\s*<span>([\s\S]*?)<\/span><\/p>/g)].map((m) => m[1].replace(/<\/?span[^>]*>/g, ""));
     const want = group === "yes-if"
       ? s.lines.filter((l) => l.state === "best").map((l) => `<strong>${l.strong}</strong>${!l.text || l.text[0] === "," ? "" : " "}${l.text}`)
-      : s.lines.map((l) => `<strong>${{ best: "Best Choice", ok: "OK", avoid: "Avoid" }[l.state]}</strong> ${l.text}`);
+      : BANDS.flatMap((b) => s.lines.filter((l) => l.state === b)).map((l) => `<strong>${{ best: "Best Choice", ok: "OK", avoid: "Avoid" }[l.state]}</strong> ${l.text}`);
     assert.deepEqual(said, want, s.slug);
-    const uk = s.ratings.filter((r) => r.uk !== false).map(V.ratingState);
+    const states = s.ratings.map(V.ratingState);
     const dots = row.split('class="fish-dots"')[1].split("<span>").slice(1).map((b) => (b.match(/<i>/g) || []).length);
-    assert.deepEqual(dots, BANDS.map((b) => uk.filter((r) => r === b).length), s.slug);
+    assert.deepEqual(dots, BANDS.map((b) => states.filter((r) => r === b).length), s.slug);
   }
 });
 
@@ -71,15 +71,16 @@ test("the middle band is OK all over the page, and Source data gives its full na
   assert.ok(!/needs improvement/i.test(html));
   assert.match(fs.readFileSync(path.join(SITE, "sources", "index.html"), "utf8"), /OK - Needs Improvement/);
   assert.equal(new Set(ratings.map((s) => s.as_of)).size, 1, "the page's credit names one edition, and the fish are from several");
-  const wayOut = ratings.filter((s) => V.fishGroup(s) === "avoid" && s.lines.some((l) => l.state !== "avoid"));
-  assert.equal(wayOut.length, 2, "the avoid group says two have a way out");
+  const exceptions = ratings.filter((s) => V.fishGroup(s) === "avoid" && s.lines.some((l) => l.state !== "avoid"));
+  assert.deepEqual(exceptions, [], "the avoid group says it has no exceptions");
+  assert.deepEqual(ratings.filter((s) => s.ratings.some((r) => r.uk === false)).map((s) => s.slug), ["cod", "halibut"], "the dots' note names these two's imports");
 });
 
 // The bands of a sea, as [name, top, bottom], and its symbols by fish.
 function read(svg) {
   const bands = [...svg.matchAll(/class="band-(\w+)"[^>]* y="([\d.]+)"[^>]* height="([\d.]+)"/g)].map((m) => ({ name: m[1], top: +m[2], bottom: +m[2] + +m[3] }));
   const fish = {};
-  for (const g of svg.matchAll(/<g class="hang([^"]*)" data-slug="([^"]+)" style[^>]*>([\s\S]*?)<\/g>/g)) {
+  for (const g of svg.matchAll(/<a class="hang([^"]*)" data-slug="([^"]+)"[^>]* style[^>]*>([\s\S]*?)<\/a>/g)) {
     fish[g[2]] = { out: g[1].includes("is-out"), uses: [...g[3].matchAll(/href="#sea-(\w+)"[^>]* y="([\d.]+)" width="(\d+)" height="([\d.]+)"/g)].map((m) => {
       const top = +m[2], bottom = top + +m[4];
       const band = bands.find((b) => top >= b.top && bottom <= b.bottom);
@@ -88,13 +89,13 @@ function read(svg) {
   }
   return fish;
 }
-test("every rated fish hangs at its best UK rating, large, and at its worst, small, in both seas", () => {
+test("every rated fish hangs at its best rating, large, and at its worst, small, in both seas", () => {
   assert.equal(seas.length, 5);
   const wide = read(seas[0]), small = Object.assign({}, ...seas.slice(1).map(read));
   const rated = ratings.filter((s) => V.fishGroup(s) !== "none");
   assert.deepEqual(Object.keys(wide).sort(), rated.map((s) => s.slug).sort());
   for (const s of rated) {
-    const states = BANDS.filter((b) => s.ratings.some((r) => r.uk !== false && V.ratingState(r) === b));
+    const states = BANDS.filter((b) => s.ratings.some((r) => V.ratingState(r) === b));
     const best = states[0], worst = states[states.length - 1];
     for (const sea of [wide, small]) {
       const got = sea[s.slug];
@@ -125,13 +126,13 @@ async function open(browser, width, day, url = "/fish/", js = true) {
   return page;
 }
 
-test("no two words in a sea touch, and none leaves its drawing, at any width", needsBrowser, async () => {
+test("no two words or two fish in a sea touch, and no word leaves its drawing, at any width", needsBrowser, async () => {
   const browser = await chromium.launch();
   try {
     await Promise.all([320, 390, 820, 1023, 1024, 1280, 1920].map(async (width) => {
       const page = await open(browser, width, "2027-01-02");
       const found = await page.evaluate(() => {
-        // Each word's own box, turned with it, as four points.
+        // Each word's or fish's own box, turned with it, as four points.
         const quad = (t) => {
           const b = t.getBBox(), m = t.getScreenCTM();
           return [[b.x, b.y], [b.x + b.width, b.y], [b.x + b.width, b.y + b.height], [b.x, b.y + b.height]].map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]);
@@ -153,6 +154,12 @@ test("no two words in a sea touch, and none leaves its drawing, at any width", n
             if (a.q.some(([x, y]) => y < box.top || y > box.bottom || x < 0 || x > innerWidth)) bad.push(a.t + " leaves the drawing");
             all.slice(i + 1).forEach((b) => { if (!apart(a.q, b.q)) bad.push(a.t + " touches " + b.t); });
           });
+          // Half a pixel in on each side: neighbouring lanes' boxes may meet.
+          const fish = [...svg.querySelectorAll(".sea-tap")].map((r) => {
+            const b = r.getBoundingClientRect(), [l, t, x, y] = [b.left + 0.5, b.top + 0.5, b.right - 0.5, b.bottom - 0.5];
+            return { t: r.closest("[data-slug]").dataset.slug, q: [[l, t], [x, t], [x, y], [l, y]] };
+          });
+          fish.forEach((a, i) => fish.slice(i + 1).forEach((b) => { if (!apart(a.q, b.q)) bad.push(a.t + "'s fish touches " + b.t + "'s"); }));
         });
         return { bad, names };
       });
@@ -160,6 +167,46 @@ test("no two words in a sea touch, and none leaves its drawing, at any width", n
       assert.equal(found.names, ratings.length - 1, "at " + width);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, "sideways scroll at " + width);
     }));
+  } finally { await browser.close(); }
+});
+
+test("a fish's name and symbols link to its page, for a pointer alone, and light up with its line", needsBrowser, async () => {
+  for (const svg of seas) {
+    const links = [...svg.matchAll(/<a class="hang[^"]*" data-slug="([^"]+)" href="([^"]+)" tabindex="-1" aria-hidden="true"/g)];
+    assert.equal(links.length, svg.match(/<a /g).length);
+    for (const [, slug, href] of links) assert.equal(href, `${BASE}/${slug}/`);
+    for (const slug of new Set(links.map((l) => l[1]))) assert.equal(links.filter((l) => l[1] === slug).length, 2, slug + ": its name and its symbols");
+  }
+  const browser = await chromium.launch();
+  try {
+    await Promise.all([[320, ".sea-small"], [820, ".sea-small"], [1280, ".sea-wide"]].map(async ([width, sea]) => {
+      const page = await open(browser, width, "2027-01-02");
+      // Cod is in season in that week and red mullet is not.
+      for (const slug of ["cod", "red-mullet"]) for (const part of ["text", ".sea-tap >> nth=0", ".sea-tap >> nth=1"]) for (const mode of ["season", "all"]) {
+        await page.click(`label[for="fish-${mode}"]`);
+        await page.locator(`${sea} a[data-slug="${slug}"] ${part}`).hover();
+        const lit = await page.evaluate(([s, sel]) => {
+          const svg = document.querySelector(`${sel} [data-slug="${s}"]`).closest("svg");
+          const show = (n) => getComputedStyle(n).opacity;
+          return {
+            own: [...svg.querySelectorAll(`[data-slug="${s}"]`)].map(show),
+            rest: [...new Set([...svg.querySelectorAll(`.hang:not([data-slug="${s}"])`)].map(show))],
+            line: getComputedStyle(svg.querySelector(`g[data-slug="${s}"] path`)).strokeWidth,
+            name: getComputedStyle(svg.querySelector(`[data-slug="${s}"] text`)).textDecorationLine
+          };
+        }, [slug, sea]);
+        assert.deepEqual(lit, { own: ["1", "1", "1"], rest: ["0.25"], line: "2.5px", name: "underline" }, `${slug} ${part} at ${width}, ${mode}`);
+      }
+      await page.mouse.move(0, 0);
+      assert.equal(await page.locator(".sea.is-lit").count(), 0, "and out again");
+      await page.locator(`${sea} a[data-slug="cod"] .sea-tap >> nth=0`).click();
+      assert.equal(new URL(page.url()).pathname, BASE + "/cod/");
+    }));
+    // Tab reaches the list's links and none of the sea's.
+    const page = await open(browser, 1280, "2027-01-02");
+    await page.focus("#fish-season");
+    await page.keyboard.press("Tab");
+    assert.equal(await page.evaluate(() => Boolean(document.activeElement.closest(".fish-row"))), true);
   } finally { await browser.close(); }
 });
 

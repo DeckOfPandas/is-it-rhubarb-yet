@@ -550,11 +550,11 @@ the list, and last what a dot is and which fish the guide does not rate.
 
 - **The sea** (`_includes/fish-sea.html`), inline SVG drawn in Liquid. Three
   depths, Best Choice at the surface, then OK, then Avoid. Each fish hangs
-  on a line from its name above the water: a big symbol at its best UK
-  rating and, where its worst differs, a small one there. A fish is in
-  its food's text colour for the water it is in (`text_on_custard` on the
-  two pale bands, `text_on_shed` on the deep one and on all three in
-  dark), at least 3.35:1. Within a group fish step down three lanes, so
+  on a line from its name above the water: a big symbol at its best
+  rating and, where its worst differs, a small one there. A fish is in its
+  food's text colour for the water it is in (`text_on_custard` on the two
+  pale bands, `text_on_shed` on the deep one and on all three in dark), at
+  least 3.35:1. Within a group fish step down three lanes, so
   neighbours never overlap.
 - **The boat** is the YES IF group's alone: its fish hang from a hull
   marked YES IF and their names stand in it in bold. These are the ones to
@@ -563,16 +563,19 @@ the list, and last what a dot is and which fish the guide does not rate.
   width of the window and its drawing at most 1280px. Below that each
   group has its own at the head of its list, at most 35rem wide, its band
   names (BEST, OK, AVOID) in the right margin in caps.
-- **The sea is one image** to a screen reader. Its names are not links:
-  they are too close together to tap, and the list has every link.
+- **The sea is one image** to a screen reader, and a fish's name and
+  symbols in it link to its page for a pointer alone. They are out of the
+  tab order, because the list below has the same links.
+- **Under the pointer** a fish's name is underlined, its line is thicker
+  and the rest of that sea fades to a quarter, as on the charts.
 - **The list** is four groups, YES IF, DEPENDS, OK AT BEST and AVOID, each
   with its symbols, a count that follows the switch and one line on what
   it means, its fish A to Z. A row (`_includes/fish-row.html`) is the
   swatch, the name linked to the fish's page, what to ask for, and from
-  64rem a dot for each UK rating in three boxes. A YES IF row has only its
+  64rem a dot for each rating in three boxes. A YES IF row has only its
   best line, so it finishes the heading's sentence: "YES IF: Mussels,
-  rope-grown". Any other has every line as its own page does, a symbol
-  then the bold word and the rest ("OK if it's gill-netted").
+  rope-grown". Any other has every line, best first, as its own page
+  says it: a symbol, the bold word and the rest ("OK if it's gill-netted").
 - **Out of season** (YES-ISH, NEARLY or NO), a fish fades to 30% in the sea
   and leaves the list. Under All fish it is back, its verdict beside its
   name as a row's tag is.

@@ -1,19 +1,22 @@
 {%- comment -%}
 The fish page's sea: each fish hung on a line from its name above the
-water, a big symbol at the depth of its best UK rating and, where its
-worst is different, a small one at that depth. The yes-if fish hang from
-the one boat, their names standing in it. Out-of-season fish carry
-.is-out, which the switch's CSS fades; site.js moves it for the visitor's
-week. The fish page defines the three symbols it uses.
+water, a big symbol at the depth of its best rating and, where its worst
+is different, a small one at that depth. The yes-if fish hang from the
+one boat, their names standing in it. Out-of-season fish carry .is-out,
+which the switch's CSS fades; site.js moves it for the visitor's week,
+and lights a fish's name, line and symbols together under the pointer.
+Names and symbols link to the fish's page for a pointer alone: the list
+has the same links for the keyboard and a screen reader. The fish page
+defines the three symbols it uses.
 Expects: groups, from baked.fish.groups; wide, true for the one sea of
 every group, else a small sea for one group; label, for a screen reader,
 to which the whole drawing is one image.
 {%- endcomment -%}
 {%- assign boat = false -%}{%- if include.groups[0].key == "yes-if" -%}{%- assign boat = true -%}{%- endif -%}
 {%- if include.wide -%}
-  {%- assign width = 1280 -%}{%- assign left = 140 -%}{%- assign right = 76 -%}{%- assign water = 196 -%}
+  {%- assign width = 1280 -%}{%- assign left = 140 -%}{%- assign right = 57 -%}{%- assign water = 196 -%}
   {%- assign best = 176 -%}{%- assign ok = 170 -%}{%- assign avoid = 200 -%}
-  {%- assign big = 62 -%}{%- assign small = 46 -%}{%- assign turn = 62 -%}{%- assign gaps = 4.0 -%}
+  {%- assign big = 62 -%}{%- assign small = 46 -%}{%- assign turn = 62 -%}{%- assign gaps = 4.8 -%}
 {%- else -%}
   {%- assign width = 358 -%}{%- assign left = 16 -%}{%- assign right = 52 -%}{%- assign water = 116 -%}
   {%- if boat -%}{%- assign left = 24 -%}{%- assign right = 56 -%}{%- assign water = 150 -%}{%- endif -%}
@@ -55,20 +58,25 @@ to which the whole drawing is one image.
     {%- case f.best -%}{%- when "best" -%}{%- assign y1 = y_best -%}{%- when "ok" -%}{%- assign y1 = y_ok -%}{%- else -%}{%- assign y1 = y_avoid -%}{%- endcase -%}
     {%- case f.worst -%}{%- when "best" -%}{%- assign y2 = y_best -%}{%- when "ok" -%}{%- assign y2 = y_ok -%}{%- else -%}{%- assign y2 = y_avoid -%}{%- endcase -%}
     {%- capture hang -%}class="hang{% if f.out %} is-out{% endif %}" data-slug="{{ f.slug }}"{%- endcapture -%}
+    {%- capture link -%}{{ hang }} href="{{ '/' | append: f.slug | append: '/' | relative_url }}" tabindex="-1" aria-hidden="true"{%- endcapture -%}
     {%- capture lines -%}{{ lines }}<g {{ hang }}>
       {%- if f.worst == "avoid" -%}<path d="M{{ x | round: 1 }} {{ water }}V{{ avoid_top }}" /><path class="is-deep" d="M{{ x | round: 1 }} {{ avoid_top }}V{{ y2 | round: 1 }}" />
       {%- else -%}<path d="M{{ x | round: 1 }} {{ water }}V{{ y2 | round: 1 }}" />{%- endif -%}</g>{%- endcapture -%}
-    {%- capture fish -%}{{ fish }}<g {{ hang }} style="--food: {{ f.colour }}{% if f.text_on_shed %}; --food-shed: {{ f.text_on_shed }}{% endif %}{% if f.text_on_custard %}; --food-custard: {{ f.text_on_custard }}{% endif %}">
+    {%- capture fish -%}{{ fish }}<a {{ link }} style="--food: {{ f.colour }}{% if f.text_on_shed %}; --food-shed: {{ f.text_on_shed }}{% endif %}{% if f.text_on_custard %}; --food-custard: {{ f.text_on_custard }}{% endif %}">
       {%- assign hx = big | divided_by: 2.0 -%}{%- assign hy = big_h | divided_by: 2 -%}
-      <use href="#sea-{{ f.best }}"{% if f.best == "avoid" %} class="is-deep"{% endif %} x="{{ x | minus: hx | round: 1 }}" y="{{ y1 | minus: hy | round: 1 }}" width="{{ big }}" height="{{ big_h | round: 1 }}" />
+      <use href="#sea-{{ f.best }}"{% if f.best == "avoid" %} class="is-deep"{% endif %} x="{{ x | minus: hx | round: 1 }}" y="{{ y1 | minus: hy | round: 1 }}" width="{{ big }}" height="{{ big_h | round: 1 }}" /><rect class="sea-tap" x="{{ x | minus: hx | round: 1 }}" y="{{ y1 | minus: hy | round: 1 }}" width="{{ big }}" height="{{ big_h | round: 1 }}" />
       {%- if f.worst != f.best -%}{%- assign hx = small | divided_by: 2.0 -%}{%- assign hy = small_h | divided_by: 2 -%}
-      <use href="#sea-{{ f.worst }}"{% if f.worst == "avoid" %} class="is-deep"{% endif %} x="{{ x | minus: hx | round: 1 }}" y="{{ y2 | minus: hy | round: 1 }}" width="{{ small }}" height="{{ small_h | round: 1 }}" />
-      {%- endif -%}</g>{%- endcapture -%}
+      <use href="#sea-{{ f.worst }}"{% if f.worst == "avoid" %} class="is-deep"{% endif %} x="{{ x | minus: hx | round: 1 }}" y="{{ y2 | minus: hy | round: 1 }}" width="{{ small }}" height="{{ small_h | round: 1 }}" /><rect class="sea-tap" x="{{ x | minus: hx | round: 1 }}" y="{{ y2 | minus: hy | round: 1 }}" width="{{ small }}" height="{{ small_h | round: 1 }}" />
+      {%- endif -%}</a>{%- endcapture -%}
     {%- assign ny = water | minus: 12 -%}{%- if afloat -%}{%- assign ny = water | minus: 46 -%}{%- endif -%}
-    {%- capture names -%}{{ names }}<g {{ hang }}><text class="sea-name{% if afloat %} is-aboard{% endif %}" transform="translate({{ x | plus: 5 | round: 1 }} {{ ny }}) rotate(-{{ turn }})">{{ f.name }}</text></g>{%- endcapture -%}
+    {%- capture names -%}{{ names }}<a {{ link }}><text class="sea-name{% if afloat %} is-aboard{% endif %}" transform="translate({{ x | plus: 5 | round: 1 }} {{ ny }}) rotate(-{{ turn }})">{{ f.name }}</text></a>{%- endcapture -%}
   {%- endfor -%}
   {%- assign x0 = x0 | plus: span -%}
-  {%- if afloat -%}{%- assign gap = step | times: 2.6 -%}{%- else -%}{%- assign gap = step | times: 0.7 -%}{%- endif -%}
+  {%- comment -%} In steps, 2.6 + 1.1 + 1.1 = `gaps`. A group's last fish and the
+     next one's first can share a lane, so 2.1 steps must clear a small
+     symbol; a step under 23 units sets the names touching.
+     {%- endcomment -%}
+  {%- if afloat -%}{%- assign gap = step | times: 2.6 -%}{%- else -%}{%- assign gap = step | times: 1.1 -%}{%- endif -%}
   {%- assign x0 = x0 | plus: gap -%}
 {%- endfor -%}
 {%- comment -%} The water and its waves run far past both sides of the

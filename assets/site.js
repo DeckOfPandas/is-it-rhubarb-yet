@@ -1290,6 +1290,24 @@
     render();
   }
 
+  // --- Fish: the sea -------------------------------------------------------
+  // A fish's line lies under every fish and its name over them all, so its
+  // parts are found by slug: a pointer on one lights them and fades the
+  // rest of that sea.
+  function initSeas() {
+    document.querySelectorAll(".sea").forEach(function (sea) {
+      function light(slug) {
+        sea.classList.toggle("is-lit", slug !== null);
+        sea.querySelectorAll(".hang").forEach(function (n) { n.classList.toggle("is-hot", n.dataset.slug === slug); });
+      }
+      sea.addEventListener("pointerover", function (e) {
+        var link = e.target.closest("a.hang");
+        light(link ? link.dataset.slug : null);
+      });
+      sea.addEventListener("pointerleave", function () { light(null); });
+    });
+  }
+
   // --- Fish: which are in season -------------------------------------------
   // The page is baked for the build's week; in another, each fish's rows
   // and its parts of the seas are marked again, and each group counted.
@@ -1348,6 +1366,7 @@
     initHome();
     initHeadSearch();
     initNow();
+    initSeas();
     initFish();
     initNotFound();
     syncChartHeads();

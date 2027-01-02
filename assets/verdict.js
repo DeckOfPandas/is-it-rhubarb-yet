@@ -715,22 +715,24 @@
     if (typeof r.rating === "number") return r.rating <= 2 ? "best" : r.rating <= 4 ? "ok" : "avoid";
     return LABEL_STATE[r.label] || "";
   }
-  // A fish's group, from its UK ratings (`uk: false` is left out):
-  // "yes-if" some best and no avoid, "depends" some best and some avoid,
-  // "ok" no best but some OK, "avoid" nothing but avoid, "none" unrated.
+  // A fish's group, from every rating it has, a source outside the UK
+  // (`uk: false`) included, since it is only there for a line that names
+  // it: "yes-if" some best and no avoid, "depends" some best and some
+  // avoid, "ok" no best but some OK, "avoid" nothing but avoid, "none"
+  // unrated.
   function fishGroup(entry) {
     var has = {};
-    entry.ratings.forEach(function (r) { if (r.uk !== false) has[ratingState(r)] = true; });
+    entry.ratings.forEach(function (r) { has[ratingState(r)] = true; });
     if (has.best) return has.avoid ? "depends" : "yes-if";
     if (has.ok) return "ok";
     return has.avoid ? "avoid" : "none";
   }
   // Where a fish hangs on the fish page: the states of its `best` and
-  // `worst` UK rating, and how many UK ratings (`dots`) are in each state.
+  // `worst` rating, and how many ratings (`dots`) are in each state.
   // best and worst are null for a fish the guide does not rate.
   function fishDepths(entry) {
     var dots = { best: 0, ok: 0, avoid: 0 };
-    entry.ratings.forEach(function (r) { if (r.uk !== false) dots[ratingState(r)]++; });
+    entry.ratings.forEach(function (r) { dots[ratingState(r)]++; });
     var has = ["best", "ok", "avoid"].filter(function (s) { return dots[s]; });
     return { best: has[0] || null, worst: has[has.length - 1] || null, dots: dots };
   }

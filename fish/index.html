@@ -6,7 +6,7 @@ permalink: /fish/
 {%- comment -%}
 Every fish by the Good Fish Guide's ratings, for a cook who will take
 whatever is good: four groups, each with its heading, its fish A to Z
-and, drawn as a sea, how each fish's UK ratings run. Wide screens have
+and, drawn as a sea, how each fish's ratings run. Wide screens have
 one sea over the whole list; below 64rem each group has its own. The
 ratings and words are sustainability.yml's, grouped by tools/bake.js
 (baked.fish). In season means YES or JUST: baked for the build day, and
@@ -38,9 +38,9 @@ week. The switch works by CSS alone and opens on this week every visit.
 </header>
 
 <div class="sea-frame">
-  {% include fish-sea.html groups=sea.groups wide=true label="Each fish hung at the depth of its best and worst UK rating" %}
+  {% include fish-sea.html groups=sea.groups wide=true label="Each fish hung at the depth of its best and worst rating" %}
 </div>
-<p class="note sea-key on-wide">Big fish: the best UK rating. Small fish: the worst.</p>
+<p class="note sea-key on-wide">Big fish: the best rating. Small fish: the worst.</p>
 
 {%- for g in sea.groups -%}
 {%- assign own = sea.groups | where: "key", g.key -%}
@@ -62,18 +62,18 @@ week. The switch works by CSS alone and opens on this week every visit.
       {%- when "yes-if" -%}Best Choice as described here, OK otherwise. No UK source is an Avoid.
       {%- when "depends" -%}On where it’s from, mostly. Best Choice from one place, Avoid from another.
       {%- when "ok" -%}No UK source is a Best Choice.
-      {%- when "avoid" -%}Every UK source. Two have a way out.
+      {%- when "avoid" -%}Every UK source, with no exceptions.
       {%- endcase -%}
       </p>
     </div>
     <div class="fish-dots-head" aria-hidden="true"><span>Best Choice</span><span>OK</span><span>Avoid</span></div>
   </div>
   <div class="sea-own">
-    {%- capture label -%}{{ name }}: each fish hung at the depth of its best and worst UK rating{%- endcapture -%}
+    {%- capture label -%}{{ name }}: each fish hung at the depth of its best and worst rating{%- endcapture -%}
     {% include fish-sea.html groups=own wide=false label=label %}
   </div>
   {%- if forloop.first %}
-  <p class="note sea-key on-narrow">Big fish: the best UK rating. Small fish: the worst.</p>
+  <p class="note sea-key on-narrow">Big fish: the best rating. Small fish: the worst.</p>
   {%- endif %}
   <ul class="fish-rows">
   {%- for f in g.fish -%}
@@ -83,5 +83,5 @@ week. The switch works by CSS alone and opens on this week every visit.
 </section>
 {%- endfor -%}
 
-<p class="note fish-note"><span class="on-wide">Each dot is one rating in the guide. Dots count ratings, not how much of the fish is landed or sold. </span>The guide doesn’t rate {{ sea.unrated | array_to_sentence_string: "or" }}.</p>
+<p class="note fish-note"><span class="on-wide">Each dot is one UK rating in the guide, plus the imports named for cod and halibut. Dots count ratings, not how much of the fish is landed or sold. </span>The guide doesn’t rate {{ sea.unrated | array_to_sentence_string: "or" }}.</p>
 </article>

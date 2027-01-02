@@ -722,7 +722,7 @@ test("a rating's state is its number, or its label where there is none", () => {
   assert.equal(V.ratingState({ stock: "North Sea" }), "");
 });
 
-test("a fish's group comes from its UK ratings", () => {
+test("a fish's group comes from all its ratings", () => {
   const group = (...ratings) => V.fishGroup({ ratings: ratings.map((r) => (typeof r === "number" ? { rating: r } : r)) });
   const abroad = (rating) => ({ rating, uk: false });
   assert.equal(group(2), "yes-if");
@@ -733,17 +733,17 @@ test("a fish's group comes from its UK ratings", () => {
   assert.equal(group(4, 5), "ok", "no best, some OK");
   assert.equal(group(5, 5), "avoid", "all avoid");
   assert.equal(group(), "none");
-  assert.equal(group(5, abroad(2)), "avoid", "a source outside the UK never counts");
-  assert.equal(group(1, abroad(5)), "yes-if");
-  assert.equal(group(abroad(1)), "none");
+  assert.equal(group(5, abroad(2)), "depends", "a source outside the UK counts as any other");
+  assert.equal(group(1, abroad(5)), "depends");
+  assert.equal(group(abroad(1)), "yes-if");
   assert.equal(group({ label: "Best Choice" }, { label: "OK" }), "yes-if", "a label counts as a number does");
 });
 
-test("a fish hangs between its best and worst UK rating, and is in season on YES or JUST alone", () => {
+test("a fish hangs between its best and worst rating, and is in season on YES or JUST alone", () => {
   const uk = (...ratings) => ({ ratings: ratings.map((r) => ({ rating: r })) });
   assert.deepEqual(V.fishDepths(uk(2, 1, 4, 5)), { best: "best", worst: "avoid", dots: { best: 2, ok: 1, avoid: 1 } });
   assert.deepEqual(V.fishDepths(uk(3, 4)), { best: "ok", worst: "ok", dots: { best: 0, ok: 2, avoid: 0 } });
-  assert.deepEqual(V.fishDepths({ ratings: [{ rating: 5 }, { rating: 2, uk: false }] }), { best: "avoid", worst: "avoid", dots: { best: 0, ok: 0, avoid: 1 } });
+  assert.deepEqual(V.fishDepths({ ratings: [{ rating: 5 }, { rating: 2, uk: false }] }), { best: "best", worst: "avoid", dots: { best: 1, ok: 0, avoid: 1 } }, "one from abroad counts");
   assert.deepEqual(V.fishDepths({ ratings: [] }), { best: null, worst: null, dots: { best: 0, ok: 0, avoid: 0 } });
   assert.deepEqual(["YES", "JUST", "YES-ISH", "NEARLY", "NO"].filter(V.inSeason), ["YES", "JUST"]);
 });
@@ -758,11 +758,11 @@ test("the second question follows the first one's answer", () => {
   assert.equal(V.fishQuestion(salmon, "NO"), "Should it be wild salmon?", "a food that cannot be sold is always NO, so its question names it");
 });
 
-test("the 43 fish fall into five groups of 12, 11, 14, 5 and 1", () => {
+test("the 43 fish fall into five groups of 12, 13, 14, 3 and 1", () => {
   const entries = loadYaml(path.join(DATA, "sustainability.yml"));
   const counts = { "yes-if": 0, depends: 0, ok: 0, avoid: 0, none: 0 };
   entries.forEach((s) => { counts[V.fishGroup(s)]++; });
-  assert.deepEqual(counts, { "yes-if": 12, depends: 11, ok: 14, avoid: 5, none: 1 });
+  assert.deepEqual(counts, { "yes-if": 12, depends: 13, ok: 14, avoid: 3, none: 1 });
 });
 
 test("quotations are stable for a food for a week and prefer pinned lines", () => {
