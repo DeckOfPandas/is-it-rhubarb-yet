@@ -761,7 +761,7 @@
     - { rating: 3, stock: "Undulate ray: English Channel (Cornwall)", method: "Net (gill or fixed)" }
     - { rating: 5, stock: "Thornback ray: West of Scotland", method: "Bottom trawl (otter)" }
   coasts:
-    "North East": [ok, avoid]
+    "North East": [ok]
     "South East": [best, ok]
     "South West": [best, ok, avoid]
 
