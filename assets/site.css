@@ -743,15 +743,12 @@ body:has(#fish-page) { overflow-x: clip; }
 .sea-name.is-aboard { font-weight: 700; }
 .sea-hull { fill: var(--ink); }
 .sea .sea-boat { fill: var(--bg); text-anchor: middle; font: 400 30px/1 var(--display); }
-.sea-group, .sea-band { font: 400 20px/1 var(--display); }
+.sea-group { font: 400 20px/1 var(--display); }
+.sea-band { font: 400 24px/1 var(--display); }
 .sea-boat, .sea-group, .sea-band { letter-spacing: var(--track-small); text-transform: uppercase; }
 .sea .is-deep { fill: var(--sea-deep-ink); }
 .sea-small .sea-name { font-size: 14px; }
-/* A small sea's band names cross its lines, so each wears a halo in its
-   band's colour. */
-.sea-small .sea-band { font: 700 12px/1 var(--text); letter-spacing: var(--track-caps); text-anchor: end; paint-order: stroke; stroke: var(--sea-avoid); stroke-width: 6px; stroke-linejoin: round; }
-.sea-small .on-best { stroke: var(--sea-best); }
-.sea-small .on-ok { stroke: var(--sea-ok); }
+.sea-small .sea-band { font: 700 12px/1 var(--text); letter-spacing: var(--track-caps); text-anchor: end; }
 .sea-key { margin: var(--sp-1) 0 0; }
 /* A group: its symbols beside its name, count and line; on a wide screen
    the dots' three headings over their boxes. */

@@ -54,10 +54,10 @@ test("a row has every line to ask for, or a yes-if fish its best one, and a dot 
     const group = V.fishGroup(s);
     if (group === "none") continue;
     const row = html.match(new RegExp(`<li class="fish-row[^"]*" data-slug="${s.slug}"[\\s\\S]*?</li>`))[0];
-    const said = [...row.matchAll(/<p><svg[\s\S]*?<\/svg>\s*<span>([\s\S]*?)<\/span><\/p>/g)].map((m) => text(m[1]));
+    const said = [...row.matchAll(/<p><svg[\s\S]*?<\/svg>\s*<span>([\s\S]*?)<\/span><\/p>/g)].map((m) => m[1].replace(/<\/?span[^>]*>/g, ""));
     const want = group === "yes-if"
-      ? s.lines.filter((l) => l.state === "best").map((l) => (l.strong + (!l.text || l.text[0] === "," ? "" : " ") + l.text))
-      : s.lines.map((l) => l.text[0].toUpperCase() + l.text.slice(1));
+      ? s.lines.filter((l) => l.state === "best").map((l) => `<strong>${l.strong}</strong>${!l.text || l.text[0] === "," ? "" : " "}${l.text}`)
+      : s.lines.map((l) => `<strong>${{ best: "Best Choice", ok: "OK", avoid: "Avoid" }[l.state]}</strong> ${l.text}`);
     assert.deepEqual(said, want, s.slug);
     const uk = s.ratings.filter((r) => r.uk !== false).map(V.ratingState);
     const dots = row.split('class="fish-dots"')[1].split("<span>").slice(1).map((b) => (b.match(/<i>/g) || []).length);
@@ -65,9 +65,11 @@ test("a row has every line to ask for, or a yes-if fish its best one, and a dot 
   }
 });
 
-test("the bands are named as the guide names them, the middle one in full", () => {
-  assert.equal(html.match(/<text class="sea-band[^>]*>[\s\S]*?<\/text>/g).map(text).filter((t) => t === "OK - Needs Improvement").length, 5);
-  assert.ok(!/aria-label="OK"|, \d+ OK,|>OK<\/(span|text)>/.test(html), "a band is called plain OK");
+test("the middle band is OK all over the page, and Source data gives its full name", () => {
+  const names = seas.map((s) => s.match(/<text class="sea-band[^>]*>[\s\S]*?<\/text>/g).map(text));
+  assert.deepEqual(names, [["Best Choice", "OK", "Avoid"], ["Best", "OK"], ["Best", "OK", "Avoid"], ["Best", "OK", "Avoid"], ["Best", "OK", "Avoid"]]);
+  assert.ok(!/needs improvement/i.test(html));
+  assert.match(fs.readFileSync(path.join(SITE, "sources", "index.html"), "utf8"), /OK - Needs Improvement/);
   assert.equal(new Set(ratings.map((s) => s.as_of)).size, 1, "the page's credit names one edition, and the fish are from several");
   const wayOut = ratings.filter((s) => V.fishGroup(s) === "avoid" && s.lines.some((l) => l.state !== "avoid"));
   assert.equal(wayOut.length, 2, "the avoid group says two have a way out");

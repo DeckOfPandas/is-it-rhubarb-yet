@@ -15,10 +15,13 @@ now is in `docs/design.md` and `docs/data.md`; how to work on it is in
 - **On the fish page in season means YES or JUST** (Helen). A YES-ISH fish
   is for sale but past its best, so it fades in the sea with the others and
   is tagged YES-ISH under All fish.
-- **A band is named as the guide names it there,** the middle one "OK -
-  Needs Improvement" in full, as on Source data (Helen). It is too long for
-  a small sea's margin, so each small band is 14 units deeper than drawn
-  and its name runs along the bottom.
+- **The guide's middle band is "OK" on the fish page** (Helen), as on each
+  fish's own. Its full name, "OK - Needs Improvement", was tried and was
+  too long for the sea, the dots' headings and the YES IF line. Only
+  Source data gives it, where it explains the bands.
+- **Every line in the fish page's lists starts with its bold word** (Helen),
+  "OK from nearly everywhere else", as on the fish's own page. A YES IF
+  row's bold words finish the heading instead.
 - **The sea's depths come from the ratings, never from the drawing.** Some
   ratings changed after the design was drawn, though no fish's best or
   worst moved.

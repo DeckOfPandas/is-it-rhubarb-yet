@@ -57,18 +57,16 @@ week. The switch works by CSS alone and opens on this week every visit.
     </div>
     <div class="fish-group-words">
       <h2 id="fish-{{ g.key }}">{{ name }} <span class="count"><span class="n-season">{{ g.season }}</span><span class="n-all">{{ g.fish.size }}</span> fish</span></h2>
-      {%- comment -%} A hyphen never starts the band's second line. {%- endcomment -%}
-      {%- capture ok_band -%}{%- include fish-state.html state="ok" full=true -%}{%- endcapture -%}
       <p>
       {%- case g.key -%}
-      {%- when "yes-if" -%}Best Choice as described here, {{ ok_band | replace: "OK -", "OK&nbsp;-" }} otherwise. No UK source is an Avoid.
+      {%- when "yes-if" -%}Best Choice as described here, OK otherwise. No UK source is an Avoid.
       {%- when "depends" -%}On where it’s from, mostly. Best Choice from one place, Avoid from another.
       {%- when "ok" -%}No UK source is a Best Choice.
       {%- when "avoid" -%}Every UK source. Two have a way out.
       {%- endcase -%}
       </p>
     </div>
-    <div class="fish-dots-head" aria-hidden="true"><span>Best Choice</span><span>{% include fish-state.html state="ok" full=true %}</span><span>Avoid</span></div>
+    <div class="fish-dots-head" aria-hidden="true"><span>Best Choice</span><span>OK</span><span>Avoid</span></div>
   </div>
   <div class="sea-own">
     {%- capture label -%}{{ name }}: each fish hung at the depth of its best and worst UK rating{%- endcapture -%}

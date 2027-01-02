@@ -549,20 +549,20 @@ season this week (YES or JUST, the default) or All fish. Then the sea and
 the list, and last what a dot is and which fish the guide does not rate.
 
 - **The sea** (`_includes/fish-sea.html`), inline SVG drawn in Liquid. Three
-  depths, Best Choice at the surface, then OK - Needs Improvement, then
-  Avoid. Each fish hangs on a line from its name above the water: a big
-  symbol at its best UK rating and, where its worst differs, a small one
-  there. A fish is in its food's text colour for the water it is in
-  (`text_on_custard` on the two pale bands, `text_on_shed` on the deep
-  one and on all three in dark), at least 3.35:1. Within a group fish step
-  down three lanes, so neighbours never overlap.
+  depths, Best Choice at the surface, then OK, then Avoid. Each fish hangs
+  on a line from its name above the water: a big symbol at its best UK
+  rating and, where its worst differs, a small one there. A fish is in
+  its food's text colour for the water it is in (`text_on_custard` on the
+  two pale bands, `text_on_shed` on the deep one and on all three in
+  dark), at least 3.35:1. Within a group fish step down three lanes, so
+  neighbours never overlap.
 - **The boat** is the YES IF group's alone: its fish hang from a hull
   marked YES IF and their names stand in it in bold. These are the ones to
   catch.
 - **One sea or four.** From 64rem one sea holds every group, its water the
   width of the window and its drawing at most 1280px. Below that each
   group has its own at the head of its list, at most 35rem wide, its band
-  names at the bottom right in caps, each over its lines on a halo.
+  names (BEST, OK, AVOID) in the right margin in caps.
 - **The sea is one image** to a screen reader. Its names are not links:
   they are too close together to tap, and the list has every link.
 - **The list** is four groups, YES IF, DEPENDS, OK AT BEST and AVOID, each
@@ -571,13 +571,14 @@ the list, and last what a dot is and which fish the guide does not rate.
   swatch, the name linked to the fish's page, what to ask for, and from
   64rem a dot for each UK rating in three boxes. A YES IF row has only its
   best line, so it finishes the heading's sentence: "YES IF: Mussels,
-  rope-grown". Any other has every line, a symbol and its words.
+  rope-grown". Any other has every line as its own page does, a symbol
+  then the bold word and the rest ("OK if it's gill-netted").
 - **Out of season** (YES-ISH, NEARLY or NO), a fish fades to 30% in the sea
   and leaves the list. Under All fish it is back, its verdict beside its
   name as a row's tag is.
-- **The guide's middle band is named in full** wherever a band is named:
-  the sea, the dots' headings, the YES IF line and every spoken label. The
-  group is still OK AT BEST, the guide's ratings in the site's words.
+- **The guide's middle band is OK**, as on a fish's own page. Source data
+  gives its full name, "OK - Needs Improvement", where it explains the
+  bands.
 
 ### About
 

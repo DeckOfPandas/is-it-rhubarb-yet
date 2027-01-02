@@ -10,21 +10,18 @@ every group, else a small sea for one group; label, for a screen reader,
 to which the whole drawing is one image.
 {%- endcomment -%}
 {%- assign boat = false -%}{%- if include.groups[0].key == "yes-if" -%}{%- assign boat = true -%}{%- endif -%}
-{%- comment -%} Each band is its fish's depth and, on a small sea, a strip
-   under them for its name, which is too long for the margin.
-   {%- endcomment -%}
 {%- if include.wide -%}
   {%- assign width = 1280 -%}{%- assign left = 140 -%}{%- assign right = 76 -%}{%- assign water = 196 -%}
-  {%- assign best = 176 -%}{%- assign ok = 170 -%}{%- assign avoid = 200 -%}{%- assign strip = 0 -%}
+  {%- assign best = 176 -%}{%- assign ok = 170 -%}{%- assign avoid = 200 -%}
   {%- assign big = 62 -%}{%- assign small = 46 -%}{%- assign turn = 62 -%}{%- assign gaps = 4.0 -%}
 {%- else -%}
   {%- assign width = 358 -%}{%- assign left = 16 -%}{%- assign right = 52 -%}{%- assign water = 116 -%}
   {%- if boat -%}{%- assign left = 24 -%}{%- assign right = 56 -%}{%- assign water = 150 -%}{%- endif -%}
-  {%- assign best = 118 -%}{%- assign ok = 92 -%}{%- assign avoid = 104 -%}{%- assign strip = 14 -%}
+  {%- assign best = 118 -%}{%- assign ok = 92 -%}{%- assign avoid = 104 -%}
   {%- assign big = 54 -%}{%- assign small = 40 -%}{%- assign turn = 68 -%}{%- assign gaps = 0.0 -%}
 {%- endif -%}
-{%- assign ok_top = water | plus: best | plus: strip -%}
-{%- assign avoid_top = ok_top | plus: ok | plus: strip -%}
+{%- assign ok_top = water | plus: best -%}
+{%- assign avoid_top = ok_top | plus: ok -%}
 {%- assign bottom = avoid_top | plus: avoid -%}
 {%- assign has_avoid = true -%}
 {%- if boat and include.groups.size == 1 -%}{%- assign has_avoid = false -%}{%- assign bottom = avoid_top -%}{%- endif -%}
@@ -78,8 +75,8 @@ to which the whole drawing is one image.
    viewBox, so the wide sea fills a window of any width.
    {%- endcomment -%}
 <svg class="sea {% if include.wide %}sea-wide{% else %}sea-small{% endif %}" viewBox="0 0 {{ width }} {{ bottom }}" role="img" aria-label="{{ include.label }}" focusable="false">
-  <rect class="band-best" x="-2016" y="{{ water }}" width="5312" height="{{ best | plus: strip }}" />
-  <rect class="band-ok" x="-2016" y="{{ ok_top }}" width="5312" height="{{ ok | plus: strip }}" />
+  <rect class="band-best" x="-2016" y="{{ water }}" width="5312" height="{{ best }}" />
+  <rect class="band-ok" x="-2016" y="{{ ok_top }}" width="5312" height="{{ ok }}" />
   {%- if has_avoid %}
   <rect class="band-avoid" x="-2016" y="{{ avoid_top }}" width="5312" height="{{ avoid }}" />
   {%- endif %}
@@ -90,11 +87,11 @@ to which the whole drawing is one image.
   <g>{{ names }}</g>
   {%- if include.wide %}
   <text class="sea-band"><tspan x="24" y="{{ water | plus: 40 }}">Best</tspan> <tspan x="24" dy="28">Choice</tspan></text>
-  <text class="sea-band"><tspan x="24" y="{{ ok_top | plus: 40 }}">OK - Needs</tspan> <tspan x="24" dy="28">Improvement</tspan></text>
+  <text class="sea-band" x="24" y="{{ ok_top | plus: 40 }}">OK</text>
   <text class="sea-band is-deep" x="24" y="{{ avoid_top | plus: 40 }}">Avoid</text>
   {%- else %}
-  <text class="sea-band on-best" x="352" y="{{ ok_top | minus: 9 }}">{% include fish-state.html state="best" full=true %}</text>
-  <text class="sea-band on-ok" x="352" y="{{ avoid_top | minus: 9 }}">{% include fish-state.html state="ok" full=true %}</text>
+  <text class="sea-band" x="352" y="{{ ok_top | minus: 9 }}">Best</text>
+  <text class="sea-band" x="352" y="{{ avoid_top | minus: 9 }}">OK</text>
   {%- if has_avoid %}
   <text class="sea-band is-deep" x="352" y="{{ bottom | minus: 9 }}">Avoid</text>
   {%- endif -%}
