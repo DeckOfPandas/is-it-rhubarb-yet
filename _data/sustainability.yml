@@ -292,7 +292,7 @@
     - "https://www.mcsuk.org/goodfishguide/species/black-bellied-monkfish/"
   word: "Yes if"
   lines:
-    - { state: best, strong: "from the North Sea", text: "or the west of Scotland" }
+    - { state: best, strong: "otter-trawled", text: ", or netted in the North Sea or the west of Scotland" }
     - { state: ok, strong: "OK", text: "otherwise" }
   ratings:
     - { rating: 2, stock: "North Sea, Rockall, West of Scotland", method: "gill or fixed net" }
@@ -303,7 +303,7 @@
     - { rating: 3, stock: "Celtic Seas (south), Cornwall", method: "gill or fixed net" }
   coasts:
     "North East": [best]
-    "South East": [best]
+    "South East": [best, ok]
     "South West": [best, ok]
 
 - slug: lemon-sole
@@ -526,7 +526,7 @@
     - { rating: 4, stock: "Northern Ireland", method: "Pot, trap or creel" }
     - { rating: 5, stock: "Scotland (West)", method: "Pot, trap or creel" }
   coasts:
-    "North East": [ok, avoid]
+    "North East": [ok]
     "South East": [ok]
     "South West": [ok]
 
@@ -639,7 +639,7 @@
     - { rating: 5, stock: "Irish Sea, offshore", method: "dredge" }
     - { rating: 5, stock: "Northern Ireland", method: "dredge" }
   coasts:
-    "North East": [ok, avoid]
+    "North East": [ok]
     "South East": [ok]
     "South West": [ok]
     "Orkney, hand-dived": [ok]
@@ -762,7 +762,7 @@
     - { rating: 5, stock: "Thornback ray: West of Scotland", method: "Bottom trawl (otter)" }
   coasts:
     "North East": [ok, avoid]
-    "South East": [ok]
+    "South East": [best, ok]
     "South West": [best, ok, avoid]
 
 - slug: grey-mullet

@@ -296,9 +296,11 @@ second verdict and its coasts' ratings (`docs/design.md`, Food page), and
 - **The lines** say what to ask for and what to refuse. A fish may have OK
   ratings and no OK line.
 - **The coasts** are the one judgement here: the guide rates stocks, not
-  coasts, so each is a reading of which stocks that coast lands. They name
-  the rings a visitor sees, and an empty list shows no symbol. A ring marked `proposed`
-  or `no_supply` has none.
+  coasts, so each is a reading of which stocks that coast lands. "North
+  East" means north-east England, where the ring's fishmonger is, so a
+  rating for Scottish waters alone does not count towards it. They name
+  the rings a visitor sees, and an empty list shows no symbol. A ring
+  marked `proposed` or `no_supply` has none.
 - **The guide changes each spring and autumn.** Read every fish again
   then, and set its `as_of` and `checked`. The five counts in
   `tests/verdict/verdict.test.js` change with it.
