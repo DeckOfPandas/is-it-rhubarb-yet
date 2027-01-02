@@ -37,9 +37,10 @@ says so: "this project overrides the kit's <rule>: …".
   sources or a research note only in `research/data/`, then
   `python3 tools/pull-research.py`, which runs the research pipeline and
   rewrites `_data/foods.yml` and `sources.yml`, keeping every editorial
-  field. Edit names, colours, `said`, aliases, `lead`, notes and fish
-  `buy` lines in `foods.yml` by hand. The checker fails on a season
-  edited by hand. `docs/data.md` lists who owns which key.
+  field. Edit names, colours, `said`, aliases, `lead` and notes in
+  `foods.yml` by hand, and a fish's Good Fish Guide ratings and words in
+  `_data/sustainability.yml`. The checker fails on a season edited by
+  hand. `docs/data.md` lists who owns which key.
 - The site is Jekyll with no plugins, vanilla JS and inline SVG only. No
   raster images, no npm, no new gems without asking.
 - **`research/data/` is the source of truth for seasons**, pulled into
