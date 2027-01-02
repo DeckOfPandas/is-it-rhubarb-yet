@@ -27,7 +27,7 @@ says so: "this project overrides the kit's <rule>: …".
 - **The design-review screenshot set** is `node tools/dev/shots.js`; run it
   with `--base` set to the URL you are serving.
 - **The seasons review page** is `node tools/dev/before-after.js` after a
-  build: each food's old dial beside its new one, at
+  build: each food as main has it beside the food as this tree has it, at
   `<base>/dev/before-after/`. A rebuild keeps it (`keep_files`), so rerun
   it after a data change; nothing deploys it.
 - **The site draws from `_data/shown.json`**, not `foods.yml`: bake.js

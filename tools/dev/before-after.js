@@ -1,22 +1,21 @@
-// A dev-only review page: each food's dial as it was (research/helen/
-// foods.yml, the data of 10 November 2026) beside its dial now (the site's
-// shown view of _data/foods.yml), with the food's confidence, the rings
-// the site hides, and how far each ring moved. Foods run by the size of
-// the change, from research/out/comparison.csv: a food scores its most
-// changed ring's in-season plus fresh weeks changed (compare.py's own
-// sort key), its total across rings breaking ties.
+// A dev-only review page for a branch that moves seasons: each food as the
+// site has it on main (its foods.yml, answered by its verdict.js) beside
+// the food as this tree has it. First the foods whose verdict changes this
+// week, then every food by how many weeks of the year its verdict changes,
+// then a card each in that order: both dials, both years of verdicts, and
+// how far each ring moved.
 //
 // The dials are drawn as season-wheel.html draws them: one ring per
-// variety, longest season outside, January at the top, in season in the
-// ring's colour, just about mixed into the off-season grey, storage
-// faded further. Writes one self-contained file. Nothing in the build or
-// the deploy runs this, so the page never ships.
+// variety, longest season outside, January at the top. Writes one
+// self-contained file, and main's two files into tmp/before/. Nothing in
+// the build or the deploy runs this, so the page never ships.
 //
-// usage: node tools/dev/before-after.js [<site dir>]   (default _site)
-//        then open <base>/dev/before-after/ on the server for that dir
+// usage: node tools/dev/before-after.js [<site dir>] [--before <git ref>]
+//        (default _site, origin/main), then open <base>/dev/before-after/
 "use strict";
 const fs = require("fs");
 const path = require("path");
+const { execFileSync } = require("child_process");
 const V = require("../../assets/verdict.js");
 const { loadYaml } = require("../yaml.js");
 const { shownFoods, isHidden } = require("../shown.js");
@@ -26,24 +25,12 @@ const OFF = "#e5dec6";
 const MONTHS = "JFMAMJJASOND";
 const MONTH_STARTS = [1, 5, 9, 14, 18, 23, 27, 31, 36, 40, 44, 49];
 
-// RFC 4180 CSV: quoted fields, doubled quotes, commas and newlines inside.
-function parseCsv(text) {
-  const rows = [];
-  let row = [], field = "", quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
-      else if (c === '"') quoted = false;
-      else field += c;
-    } else if (c === '"') quoted = true;
-    else if (c === ",") { row.push(field); field = ""; }
-    else if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
-    else if (c !== "\r") field += c;
-  }
-  if (field || row.length) { row.push(field); rows.push(row); }
-  const head = rows.shift();
-  return rows.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+// A file of main's, written under tmp/ so that it can be loaded.
+function fileAt(ref, file) {
+  const out = path.join(ROOT, "tmp", "before", path.basename(file));
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.writeFileSync(out, execFileSync("git", ["show", ref + ":" + file], { cwd: ROOT, maxBuffer: 1 << 28 }));
+  return out;
 }
 
 function esc(s) {
@@ -63,8 +50,8 @@ function dial(food, label) {
     const mid = (R - band * k - thick / 2).toFixed(2);
     let arcs = `<circle r="${mid}" stroke="${OFF}"/>`;
     for (const [a, b, s] of v.weeks || []) {
-      const stroke = s === "in" ? c : s === "store" ? `color-mix(in oklab, ${c} 30%, ${OFF})` : `color-mix(in oklab, ${c} 55%, ${OFF})`;
-      arcs += `<circle r="${mid}" pathLength="52" stroke-dasharray="${b - a + 1} 52" stroke-dashoffset="${-(a - 1)}" style="stroke: ${stroke}"/>`;
+      const stroke = s === "in" || s === "landed" ? c : s === "store" ? `color-mix(in oklab, ${c} 30%, ${OFF})` : `color-mix(in oklab, ${c} 55%, ${OFF})`;
+      arcs += `<circle r="${mid}" pathLength="52" stroke-dasharray="${b - a + 1} 52" stroke-dashoffset="${-(a - 1) - 0.02}"${s === "landed" ? ` stroke-width="${(thick * 0.4).toFixed(2)}"` : ""} style="stroke: ${stroke}"/>`;
     }
     rings += `<g stroke-width="${thick.toFixed(2)}"><title>${esc(v.name || food.name)}</title>${arcs}</g>`;
   });
@@ -90,42 +77,96 @@ function legend(food) {
   }).join("")}</ol>`;
 }
 
+// A year of verdicts as 52 cells, each as strong as its answer.
+const CELL = { YES: [1, 1], JUST: [1, 0.7], "YES-ISH": [0.4, 1], NEARLY: [1, 0.35], NO: [1, 0] };
+function strip(row, colour) {
+  const cells = row.map((v, i) => {
+    const [h, strength] = CELL[v] || [1, 0];
+    return strength ? `<rect x="${i * 10}" y="${8 - 8 * h}" width="10.3" height="${16 * h}" fill="color-mix(in oklab, ${colour} ${strength * 100}%, ${OFF})"/>` : "";
+  }).join("");
+  return `<svg class="strip" viewBox="0 0 520 16" preserveAspectRatio="none" role="img" aria-label="Verdicts by week"><rect width="520" height="16" fill="${OFF}"/>${cells}</svg>`;
+}
+
+const monthOf = (w) => V.midOfWeek({ week: w, years: 0 }, 2027).toLocaleDateString("en-GB", { month: "long" });
+// The weeks a verdict changes, as runs of one change, round the year end.
+function runsOf(before, after) {
+  const key = (i) => (before[i] === after[i] ? "" : before[i] + " to " + after[i]);
+  const runs = [];
+  for (let i = 0; i < 52; i++) {
+    if (!key(i)) continue;
+    const last = runs[runs.length - 1];
+    if (last && last.to === i && last.change === key(i)) last.to = i + 1;
+    else runs.push({ change: key(i), from: i + 1, to: i + 1, n: 0 });
+  }
+  if (runs.length > 1 && runs[0].from === 1 && runs[runs.length - 1].to === 52 && runs[0].change === runs[runs.length - 1].change) runs[0].from = runs.pop().from;
+  runs.forEach((r) => { r.n = (r.to - r.from + 52) % 52 + 1; });
+  return runs.sort((a, b) => b.n - a.n);
+}
+function runSaid(r) {
+  const a = monthOf(r.from), b = monthOf(r.to);
+  return `${r.change}, ${r.n === 1 ? "one week in " + a : r.n + " weeks, " + (a === b && r.n < 40 ? "in " + a : a + " to " + b)}`;
+}
+
+// How many weeks of one ring changed in or out of season, and on or off sale.
+function ringMoves(old, now) {
+  const names = [...new Set((old ? old.varieties : []).concat(now.varieties).map((v) => v.name))];
+  const ringOf = (f, name) => f && f.varieties.find((v) => v.name === name);
+  return names.map((name) => {
+    const a = ringOf(old, name), b = ringOf(now, name);
+    let season = 0, sale = 0;
+    for (let w = 1; w <= 52; w++) {
+      const x = a ? V.stateAt(a, w) : "", y = b ? V.stateAt(b, w) : "";
+      if ((x === "in") !== (y === "in")) season++;
+      if ((x === "") !== (y === "")) sale++;
+    }
+    return { name: name || "(whole)", season, sale, note: !a ? "new" : !b ? "no longer shown" : "" };
+  }).filter((m) => m.season || m.sale || m.note);
+}
+
 function main() {
-  const siteDir = path.resolve(ROOT, process.argv[2] || "_site");
-  const before = loadYaml(path.join(ROOT, "research", "helen", "foods.yml"));
+  const args = process.argv.slice(2), at = args.indexOf("--before");
+  const ref = at >= 0 ? args.splice(at, 2)[1] : "origin/main";
+  const siteDir = path.resolve(ROOT, args[0] || "_site");
+  const before = shownFoods(loadYaml(fileAt(ref, "_data/foods.yml")));
+  const Old = require(fileAt(ref, "assets/verdict.js"));
   const data = loadYaml(path.join(ROOT, "_data", "foods.yml"));
   const after = shownFoods(data);
-  const rows = parseCsv(fs.readFileSync(path.join(ROOT, "research", "out", "comparison.csv"), "utf8"));
-
-  const byName = {};
-  for (const r of rows) (byName[r.food] = byName[r.food] || []).push(r);
+  const today = V.ukToday(), week = V.weekOf(today), year = today.getFullYear();
   const oldBy = Object.fromEntries(before.map((f) => [f.slug, f]));
   const rawBy = Object.fromEntries(data.map((f) => [f.slug, f]));
+  const WEEKS = Array.from({ length: 52 }, (_, i) => i + 1);
 
   const items = after.map((f) => {
-    const rs = byName[f.name] || [];
-    const scores = rs.map((r) => (+r.in_mis) + (+r.fresh_mis));
-    const score = Math.max(0, ...scores);
-    return { f, old: oldBy[f.slug], raw: rawBy[f.slug], rs, score, top: rs[scores.indexOf(score)], total: scores.reduce((a, b) => a + b, 0) };
+    const old = oldBy[f.slug];
+    const was = WEEKS.map((w) => (old ? Old.foodVerdict(old, w).verdict : "NO")), is = WEEKS.map((w) => V.foodVerdict(f, w).verdict);
+    return { f, old, raw: rawBy[f.slug], was, is, runs: runsOf(was, is), n: WEEKS.filter((w) => was[w - 1] !== is[w - 1]).length };
   });
-  const missing = items.filter((i) => !i.rs.length).map((i) => i.f.name);
-  items.sort((a, b) => b.score - a.score || b.total - a.total || (a.f.name < b.f.name ? -1 : 1));
+  items.sort((a, b) => b.n - a.n || (a.f.name < b.f.name ? -1 : 1));
+  const changed = items.filter((i) => i.n);
+  const link = (i) => `<a href="#${esc(i.f.slug)}">${esc(i.f.name)}</a>`;
+  const nowRows = changed.filter((i) => i.was[week - 1] !== i.is[week - 1]).sort((a, b) => (a.f.name < b.f.name ? -1 : 1)).map((i) => {
+    const line = (M, f) => esc(M.dateLine(M.foodVerdict(f, week).whole, year, today));
+    return `<tr><th scope="row">${link(i)}</th><td><b>${i.was[week - 1]}</b> ${i.old ? line(Old, i.old) : ""}</td><td><b>${i.is[week - 1]}</b> ${line(V, i.f)}</td></tr>`;
+  });
+  const mostRows = changed.map((i) => `<tr><th scope="row">${link(i)}</th><td class="n">${i.n}</td><td>${i.runs.map(runSaid).map(esc).join("<br>")}</td></tr>`);
 
   const cards = items.map((it, i) => {
-    const { f, old, raw, rs } = it;
+    const { f, old, raw } = it;
     const hidden = raw.varieties.filter(isHidden)
       .map((v) => `${esc(v.name || "(whole)")} <span class="why">${v.no_supply ? "no supply" : "proposed"}</span>`);
-    const moved = rs.map((r) => `<tr><td>${esc(r.ring)}</td><td>${r.in_mis}</td><td>${r.fresh_mis}</td><td>${esc(r.cat)}</td></tr>`).join("");
+    const moved = ringMoves(old, f).map((m) => `<tr><td>${esc(m.name)}</td><td>${m.season}</td><td>${m.sale}</td><td>${m.note}</td></tr>`).join("");
     return `<article id="${esc(f.slug)}" style="--food: ${f.colour}">
   <header><span class="rank">${i + 1}</span><h2><a href="../../${esc(f.slug)}/">${esc(f.name)}</a></h2>
     <span class="conf conf-${esc(raw.confidence || "none")}">confidence: ${esc(raw.confidence || "not given")}</span>
-    <span class="score">change score ${it.score}${it.top ? ` (${esc(it.top.ring)}: ${it.top.in_mis} in-season weeks + ${it.top.fresh_mis} fresh weeks changed)` : ""}</span></header>
+    <span class="score">${it.n ? `verdict changes in ${it.n} week${it.n === 1 ? "" : "s"}` : "verdict never changes"}</span></header>
   <div class="pair">
-    <figure><figcaption>Before</figcaption>${dial(old, "Before: " + f.name)}${legend(old)}</figure>
+    <figure><figcaption>Before</figcaption>${old ? dial(old, "Before: " + f.name) + legend(old) : "<p>Not on main</p>"}</figure>
     <figure><figcaption>Now</figcaption>${dial(f, "Now: " + f.name)}${legend(f)}</figure>
   </div>
+  <div class="years"><span>Before</span>${strip(it.was, f.colour)}<span>Now</span>${strip(it.is, f.colour)}</div>
+  ${it.runs.length ? `<ul class="runs">${it.runs.map((r) => `<li>${esc(runSaid(r))}</li>`).join("")}</ul>` : ""}
   ${hidden.length ? `<p class="hidden-rings">Not shown: ${hidden.join(", ")}</p>` : ""}
-  ${moved ? `<table><thead><tr><th>Old ring</th><th>In-season weeks changed</th><th>Fresh weeks changed</th><th>Kind of change</th></tr></thead><tbody>${moved}</tbody></table>` : ""}
+  ${moved ? `<table><thead><tr><th>Ring</th><th>Weeks in or out of season</th><th>Weeks on or off sale</th><th></th></tr></thead><tbody>${moved}</tbody></table>` : ""}
 </article>`;
   }).join("\n");
 
@@ -161,20 +202,35 @@ function main() {
   .legend { list-style: none; padding: 0; margin: 6px 0 0; font-size: 13px; }
   .legend li { margin: 2px 0; }
   .swatch { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; }
+  .years { display: grid; grid-template-columns: max-content 1fr; gap: 4px 10px; align-items: center; font-size: 13px; color: var(--muted); margin-top: 12px; max-width: 640px; }
+  svg.strip { max-width: none; height: 16px; }
+  .runs { margin: 8px 0 0; padding-left: 18px; font-size: 14px; }
+  h2.part { margin: 36px 0 4px; font-size: 22px; }
+  .scroll { overflow-x: auto; }
+  .list { max-width: none; font-size: 14px; }
+  .list th[scope] { color: var(--ink); white-space: nowrap; }
+  .list td, .list th { vertical-align: top; }
+  .list .n { font-variant-numeric: tabular-nums; }
+  .list a { color: inherit; }
   .hidden-rings { font-size: 13px; color: var(--muted); }
   .why { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
   table { border-collapse: collapse; font-size: 13px; margin-top: 8px; width: 100%; max-width: 640px; }
   th, td { text-align: left; padding: 3px 10px 3px 0; border-bottom: 1px solid var(--rule); }
   th { color: var(--muted); font-weight: 600; }
-  td:nth-child(2), td:nth-child(3) { font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
 <main>
 <h1>Before and after</h1>
-<p class="intro">Each food's dial on the data of 10 November 2026 beside its dial as the site now shows it, most changed first. A food's score is its most-changed old ring's weeks that changed in or out of season plus those that changed in or out of being fresh at all (research/out/comparison.csv). Rings the site hides are listed under the dials. Dev only: never deployed.</p>
-<div class="key"><span><i style="background: #b5502e"></i>in season</span><span><i style="background: color-mix(in oklab, #b5502e 55%, ${OFF})"></i>just about</span><span><i style="background: color-mix(in oklab, #b5502e 30%, ${OFF})"></i>from storage</span><span><i style="background: ${OFF}"></i>none</span></div>
-${missing.length ? `<p class="intro">Not in comparison.csv, so scored 0: ${missing.map(esc).join(", ")}.</p>` : ""}
+<p class="intro">Every food as main has it beside the food as this branch has it, answered by each one's own rules. Dev only: never deployed. Built on ${esc(V.fmtDateYear(today))}.</p>
+<p class="intro"><strong>${changed.length} of ${items.length} foods change their verdict in at least one week. ${nowRows.length} change this week.</strong></p>
+<h2 class="part">Changes this week, ${esc(V.fmtRange(week, year))}</h2>
+<div class="scroll"><table class="list"><thead><tr><th>Food</th><th>Before</th><th>Now</th></tr></thead><tbody>${nowRows.join("")}</tbody></table></div>
+<h2 class="part">Changes for the most weeks</h2>
+<div class="scroll"><table class="list"><thead><tr><th>Food</th><th>Weeks</th><th>What changes</th></tr></thead><tbody>${mostRows.join("")}</tbody></table></div>
+<h2 class="part">Every food, in the same order</h2>
+<div class="key"><b>Dials</b><span><i style="background: #b5502e"></i>in season</span><span><i style="background: linear-gradient(${OFF} 30%, #b5502e 30% 70%, ${OFF} 70%)"></i>around, not at its best</span><span><i style="background: color-mix(in oklab, #b5502e 55%, ${OFF})"></i>just about</span><span><i style="background: color-mix(in oklab, #b5502e 30%, ${OFF})"></i>from storage</span><span><i style="background: ${OFF}"></i>none</span></div>
+<div class="key"><b>Years of verdicts</b><span><i style="background: #b5502e"></i>YES</span><span><i style="background: color-mix(in oklab, #b5502e 70%, ${OFF})"></i>JUST</span><span><i style="background: linear-gradient(${OFF} 30%, #b5502e 30% 70%, ${OFF} 70%)"></i>YES-ISH</span><span><i style="background: color-mix(in oklab, #b5502e 35%, ${OFF})"></i>NEARLY</span><span><i style="background: ${OFF}"></i>NO</span></div>
 ${cards}
 </main>
 </body>
