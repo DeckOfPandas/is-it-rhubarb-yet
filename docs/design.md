@@ -23,6 +23,10 @@ component at rest, hovered and focused.
   colour: `--rule` (16%), `--off` (11%, the off-season grey on charts),
   `--band` (4%), `--panel` (one step lighter than the page, towards white
   on custard and towards ink on the shed) and `--panel-hover`.
+- **The fish page's water** is `--sea-best`, `--sea-ok` and
+  `--sea-avoid`, from the surface down: custard, `#e3d8b9` and the shed in
+  light; in dark, where the page is already nearly black, `#332c27`,
+  `#211b17` and pure black. `--sea-deep-ink` is the ink on the deepest.
 - **Food colours.** Each food's colour arrives as `--food` on its row,
   chip or page (`--c` on a chart row), and every colour in the data
   passes 3.15:1 on both backgrounds, so a verdict word is simply set in
@@ -75,7 +79,10 @@ component at rest, hovered and focused.
     GREAT THIS WEEK, EVERYTHING, N MATCHES, TELL ME EVERYTHING ABOUT; the
     chip's question and a fish's second question, muted); `second`, one
     clamp, 56px on a 390px phone and never so big that DEPENDS WHERE.
-    breaks at 320px (a fish's second verdict); `title`, one clamp (page titles, each in a
+    breaks at 320px (a fish's second verdict); `group` 32px (the fish
+    page's four headings); `ask`, one clamp, 52px on a phone and 96px from
+    1024px (that page's title, a question set as large as an answer);
+    `title`, one clamp (page titles, each in a
     `.page-head` with 40px under it; a food page's question; LITERALLY
     NO IDEA. on home; the heading of the list under a chart); `display`
     (the hero, and the verdict until `site.js` fits it).
@@ -83,8 +90,8 @@ component at rest, hovered and focused.
     sized as a logo; the stacked hero below 600px, larger than display to
     fill the phone; a row's verdict tag, Anton at the small size; the
     week arrows on Now, glyphs sized as controls; the arrivals wheels'
-    labels (9 and 10 units) in a viewBox scaled to the screen, so their
-    pixel size varies. Chart text elsewhere is set in units equal to
+    labels (9 and 10 units) and the fish page's seas (names at 14 and
+    15) in a viewBox scaled to the screen, so their pixel size varies. Chart text elsewhere is set in units equal to
     pixels: the calendar is never scaled.
 - **Dates** are ordinals with the letters raised as `<sup>`
   (22<sup>nd</sup> October 2026), a shifted `tspan` in SVG, and left
@@ -109,7 +116,7 @@ component at rest, hovered and focused.
   drop under it, the calendar runs to the edges, the chip docks, the
   controls stop sticking), 51.25rem
   (820px, the wheel is the content's width and its pills sit at the
-  right).
+  right), 64rem (1024px, the fish page has one sea and its dots).
 
 ## Links
 
@@ -159,7 +166,7 @@ the wheel's scale. The week arrows are 44px boxes; a ring-list row is
 - **Logo.** IS IT RHUBARB YET? in Anton, RHUBARB pink and underlined in
   pink, the line exactly the word's width, in the header, the hero and
   the cards. It does not change on hover.
-- **Header.** NOW, CALENDAR, WHEEL and ?? (About, `aria-label="About"`)
+- **Header.** NOW, CALENDAR, WHEEL, FISH and ?? (About, `aria-label="About"`)
   at the top right of every page, in caps, muted, no underline; the
   current page in ink and underlined in pink, as the others are on hover
   or focus; on home alone a magnifier after them, since home has no
@@ -168,7 +175,9 @@ the wheel's scale. The week arrows are 44px boxes; a ring-list row is
   one's right edge on the page's; its tap area reaches 44px, the
   magnifier's into the gutter so it never meets ??'s. The wordmark is on
   the left of the same row. Below 700px the nav spans the content width,
-  NOW on the left edge and the last item on the right, evenly spaced,
+  NOW on the left edge and the last item on the right, evenly spaced
+  (under 360px home's six are 15px apart, so there ??'s tap area is 31px
+  wide, the one under 44),
   and the wordmark has a row of its own under it, left on the same edge
   as the page title. Home has no wordmark. The header sticks
   to the top of every page on a solid page-colour background over a 1px
@@ -209,16 +218,18 @@ for an icon alone, `label.seg-icon`), words in the caps style, icons
 area runs 9px above and below it to 44px, 6px past the pill, so a pill
 needs 6px clear above and below; segments touch, so tap areas meet and
 never overlap. The order and kind switches work by CSS alone: `:has()`
-shows the chosen variant (`.ordered`). Only the theme is remembered; the
-order and kind switches open on their default every visit (home by
-family, calendar by start, wheel on All). The theme switch needs
+shows the chosen variant (`.ordered`), or on the fish page the
+out-of-season fish. Only the theme is remembered; the
+others open on their default every visit (home by family, calendar by
+start, wheel on All, fish on this week). The theme switch needs
 JavaScript, so it only appears with it.
 
 ### Rows, groups and the chip: a food at three levels
 
 A food is shown as a row, a chip or a page, and each is a smaller version
 of the next, never a different design. No fourth way: any new view that
-needs a food uses one of these as it is.
+needs a food uses one of these as it is. The one exception Helen has
+approved is the fish page's fuller row (see Fish).
 
 - **Row** (`_includes/food-row.html`, `foodRow` in `site.js`): one link:
   swatch, name, a named variety in muted brackets, an earlier timing on
@@ -528,6 +539,45 @@ out and On the way in group by the distance to the one boundary alone
 or two") is an aside under its name, so a band is one group per
 distance, not one per sentence. The digest for another week reads its
 phrases from the middle of that week, since it has no today.
+
+### Fish
+
+`/fish/`, WHAT FISH SHALL IT BE?: every fish by the Good Fish Guide's
+ratings, for a cook who will take whatever is good. The title at `ask`,
+one bold line crediting the guide and its edition, and the switch, In
+season this week (YES or JUST, the default) or All fish. Then the sea and
+the list, and last what a dot is and which fish the guide does not rate.
+
+- **The sea** (`_includes/fish-sea.html`), inline SVG drawn in Liquid. Three
+  depths, Best Choice at the surface, then OK - Needs Improvement, then
+  Avoid. Each fish hangs on a line from its name above the water: a big
+  symbol at its best UK rating and, where its worst differs, a small one
+  there. A fish is in its food's text colour for the water it is in
+  (`text_on_custard` on the two pale bands, `text_on_shed` on the deep
+  one and on all three in dark), at least 3.35:1. Within a group fish step
+  down three lanes, so neighbours never overlap.
+- **The boat** is the YES IF group's alone: its fish hang from a hull
+  marked YES IF and their names stand in it in bold. These are the ones to
+  catch.
+- **One sea or four.** From 64rem one sea holds every group, its water the
+  width of the window and its drawing at most 1280px. Below that each
+  group has its own at the head of its list, at most 35rem wide, its band
+  names at the bottom right in caps, each over its lines on a halo.
+- **The sea is one image** to a screen reader. Its names are not links:
+  they are too close together to tap, and the list has every link.
+- **The list** is four groups, YES IF, DEPENDS, OK AT BEST and AVOID, each
+  with its symbols, a count that follows the switch and one line on what
+  it means, its fish A to Z. A row (`_includes/fish-row.html`) is the
+  swatch, the name linked to the fish's page, what to ask for, and from
+  64rem a dot for each UK rating in three boxes. A YES IF row has only its
+  best line, so it finishes the heading's sentence: "YES IF: Mussels,
+  rope-grown". Any other has every line, a symbol and its words.
+- **Out of season** (YES-ISH, NEARLY or NO), a fish fades to 30% in the sea
+  and leaves the list. Under All fish it is back, its verdict beside its
+  name as a row's tag is.
+- **The guide's middle band is named in full** wherever a band is named:
+  the sea, the dots' headings, the YES IF line and every spoken label. The
+  group is still OK AT BEST, the guide's ratings in the site's words.
 
 ### About
 

@@ -291,8 +291,8 @@ November 2026; the every-food checks run on that and on the shown data.
 `_data/sustainability.yml` holds the Marine Conservation Society's
 ratings, and the words the site says them in. The site restates and
 credits the guide and never rates anything itself. It is the fish page's
-second verdict and its coasts' ratings (`docs/design.md`, Food page), and
-`sustainability` in the fish's own JSON.
+second verdict and its coasts' ratings (`docs/design.md`, Food page), the
+whole of `/fish/`, and `sustainability` in the fish's own JSON.
 
 ```yaml
 - slug: cod
@@ -330,6 +330,12 @@ second verdict and its coasts' ratings (`docs/design.md`, Food page), and
   | All avoid | `avoid` | Avoid, Avoid from UK, Avoid if wild |
   | None | `none` | Not rated |
 
+- **The fish page** draws from `baked.fish`: its four groups in order, each
+  with its fish A to Z and how many are in season, and the names of the
+  fish with no rating. Each fish has its best and worst UK rating and how
+  many it has in each band (`fishDepths` in `verdict.js`), which are its
+  depths in the sea and its dots.
+
 - **The lines** say what to ask for and what to refuse. A fish may have OK
   ratings and no OK line.
 - **The coasts** are the one judgement here: the guide rates stocks, not
@@ -343,7 +349,9 @@ second verdict and its coasts' ratings (`docs/design.md`, Food page), and
   there: where they differ, `sustainability.yml` is right.
 - **The guide changes each spring and autumn.** Read every fish again
   then, and set its `as_of` and `checked`. The five counts in
-  `tests/verdict/verdict.test.js` change with it.
+  `tests/verdict/verdict.test.js` change with it. So may the line under
+  AVOID on the fish page, "Two have a way out", which
+  `tests/build/fish.test.js` checks.
 
 ## Endpoints built from the data
 

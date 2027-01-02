@@ -29,9 +29,9 @@ const DAY = "2026-10-25T12:00:00";
 const THRESHOLD = 6;
 const WIDTHS = [390, 1280];
 // Pages whose look does not turn on the build day: the pages of prose,
-// the not-found page, the charts at a fixed time, and rhubarb, whose
-// verdict the frozen clock fixes.
-const PAGES = ["/", "/about/", "/sources/", "/not-a-food-at-all/", "/calendar/?when=mid-december", "/wheel/?when=mid-december", "/rhubarb/", "/now/"];
+// the not-found page, the charts at a fixed time, and rhubarb and the
+// fish page, whose verdicts the frozen clock fixes.
+const PAGES = ["/", "/about/", "/sources/", "/not-a-food-at-all/", "/calendar/?when=mid-december", "/wheel/?when=mid-december", "/fish/", "/rhubarb/", "/now/"];
 
 const TYPES = { html: "text/html", css: "text/css", js: "text/javascript", json: "application/json", svg: "image/svg+xml",
   png: "image/png", ics: "text/calendar", woff2: "font/woff2", woff: "font/woff", ico: "image/x-icon", webmanifest: "application/manifest+json" };

@@ -70,8 +70,9 @@
      Atkinson: caps (12px, 700, capitals, +0.07em), small (14px), body
      (17px), lead (23px). Anton: label (20px, section labels), title (page
      titles and a food page's question), second (a fish's second verdict,
-     DEPENDS WHERE. on one line at 320px), display (the hero, and the
-     verdict before site.js fits it to its line). */
+     DEPENDS WHERE. on one line at 320px), group (the fish page's group
+     headings), ask (that page's question, one line from 1024px), display
+     (the hero, and the verdict before site.js fits it to its line). */
   --fs-caps: 0.75rem;
   --fs-small: 0.875rem;
   --fs-body: 1.0625rem;
@@ -79,8 +80,16 @@
   --fs-label: 1.25rem;
   --fs-title: clamp(2rem, 6vw, 3.25rem);
   --fs-second: clamp(2.875rem, 14.3vw, 3.5rem);
+  --fs-group: 2rem;
+  --fs-ask: clamp(3.25rem, 9.4vw, 6rem);
   --fs-display: clamp(2.6rem, 11vw, 6.5rem);
   --track-caps: 0.07em;
+  /* The fish page's water, from the surface down, and the ink on its
+     deepest band, which is dark in both themes. */
+  --sea-best: var(--custard);
+  --sea-ok: #e3d8b9;
+  --sea-avoid: var(--shed);
+  --sea-deep-ink: #f3ede4;
   /* The spacing scale. Every margin and gap is one of these: 8, 16, 24,
      40 and 64px. 40px parts the major blocks of every page, and a label
      sits 8px above what it labels. */
@@ -102,6 +111,7 @@
     --muted: #b9ae9f;
     --panel: color-mix(in oklab, var(--ink) 7%, var(--bg));
     --panel-hover: color-mix(in oklab, var(--ink) 11%, var(--bg));
+    --sea-best: #332c27; --sea-ok: #211b17; --sea-avoid: #000;
   }
 }
 :root[data-theme="dark"] {
@@ -111,6 +121,7 @@
   --muted: #b9ae9f;
   --panel: color-mix(in oklab, var(--ink) 7%, var(--bg));
   --panel-hover: color-mix(in oklab, var(--ink) 11%, var(--bg));
+  --sea-best: #332c27; --sea-ok: #211b17; --sea-avoid: #000;
 }
 :root[data-theme="light"] { color-scheme: light; }
 /* A browser without color-mix() drops every mixed declaration, which
@@ -259,6 +270,14 @@ h1 { font: 400 var(--fs-title)/1 var(--display); text-transform: uppercase; lett
 }
 .site-nav a::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: 44px; transform: translate(-50%, -50%); }
 .site-nav .search-link::before { left: -8px; transform: translateY(-50%); }
+/* Spread across a phone the gaps are what is left over. Under 360px
+   home's six items are 15px apart, so each tap area stops halfway to the
+   next: ??'s is then 31px wide, every other's at least 44px. */
+@media (max-width: 43.74rem) { .site-nav { gap: 0; } }
+@media (max-width: 22.49rem) {
+  .is-home .site-nav a::before { width: calc(100% + 15px); }
+  .is-home .site-nav .search-link::before { left: -7px; width: 44px; }
+}
 .site-nav a[aria-current] { color: var(--ink); }
 .site-nav a:is(:hover, :focus-visible, [aria-current]) { text-decoration: underline; text-decoration-color: var(--rhubarb); text-decoration-thickness: 2px; }
 .site-nav .search-link { color: var(--ink); }
@@ -678,6 +697,104 @@ article.never { --food: var(--never); }
 /* A count beside a section's label, as beside a group's, is caps, muted. */
 .band h2 .count { color: var(--muted); font: 700 var(--fs-caps)/1 var(--text); letter-spacing: var(--track-caps); font-variant-numeric: tabular-nums; margin-left: 0.3em; vertical-align: 0.1em; }
 
+/* --- Fish: the sea and the list ------------------------------------------ */
+.fish-head h1 { font-size: var(--fs-ask); line-height: 1.05; }
+.fish-head .date-line { margin-top: var(--sp-2); max-width: 40rem; }
+.fish-head .switch { margin: var(--sp-2) 0 0; }
+.nowrap { white-space: nowrap; }
+/* The switch, by CSS alone. This week is the default, so a browser
+   without :has() shows it and the switch is inert. Out-of-season fish
+   fade in the sea and leave the list; All fish brings them back, in the
+   list with their verdict. */
+.hang.is-out { opacity: 0.3; }
+main:has(#fish-all:checked) .hang.is-out { opacity: 1; }
+.fish-row.is-out { display: none; }
+main:has(#fish-all:checked) .fish-row.is-out { display: flex; }
+.fish-row:not(.is-out) .verdict-tag, .n-all { display: none; }
+main:has(#fish-all:checked) .n-season { display: none; }
+main:has(#fish-all:checked) .n-all { display: inline; }
+/* The wide sea's water fills the window; its drawing stops growing at
+   1280px and is centred. Its frame clips the water, drawn far wider, and
+   the body clips the frame's overhang under a classic scrollbar. Below
+   64rem each group has its own sea instead, as drawn up to 35rem. */
+body:has(#fish-page) { overflow-x: clip; }
+.sea-frame { display: none; }
+.sea { display: block; overflow: visible; }
+.sea-wide { width: min(100%, 80rem); margin: 0 auto; }
+.sea-own { max-width: 35rem; margin: var(--sp-2) 0 0; overflow: hidden; }
+.band-best { fill: var(--sea-best); }
+.band-ok { fill: var(--sea-ok); }
+.band-avoid { fill: var(--sea-avoid); }
+.sea-waves { fill: none; stroke: var(--ink); stroke-width: 2; }
+.sea-lines { fill: none; stroke: var(--ink); stroke-width: 1; }
+.sea-lines path { opacity: 0.5; }
+.sea-lines .is-deep { stroke: var(--sea-deep-ink); }
+/* A fish is in its food's text colour for the water it is in: dark
+   enough for the two pale bands, light enough for the deep one, and in
+   the dark theme light enough for all three. */
+.sea .hang { color: var(--food-custard, var(--food)); }
+.sea .hang .is-deep { color: var(--food-shed, var(--food)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sea .hang { color: var(--food-shed, var(--food)); } }
+:root[data-theme="dark"] .sea .hang { color: var(--food-shed, var(--food)); }
+/* The sea's words are in its viewBox's units, which the wide sea draws
+   at a pixel each from 1280px. */
+.sea text { fill: var(--ink); }
+.sea-name { font: 400 15px/1 var(--text); }
+.sea-name.is-aboard { font-weight: 700; }
+.sea-hull { fill: var(--ink); }
+.sea .sea-boat { fill: var(--bg); text-anchor: middle; font: 400 30px/1 var(--display); }
+.sea-group, .sea-band { font: 400 20px/1 var(--display); }
+.sea-boat, .sea-group, .sea-band { letter-spacing: var(--track-small); text-transform: uppercase; }
+.sea .is-deep { fill: var(--sea-deep-ink); }
+.sea-small .sea-name { font-size: 14px; }
+/* A small sea's band names cross its lines, so each wears a halo in its
+   band's colour. */
+.sea-small .sea-band { font: 700 12px/1 var(--text); letter-spacing: var(--track-caps); text-anchor: end; paint-order: stroke; stroke: var(--sea-avoid); stroke-width: 6px; stroke-linejoin: round; }
+.sea-small .on-best { stroke: var(--sea-best); }
+.sea-small .on-ok { stroke: var(--sea-ok); }
+.sea-key { margin: var(--sp-1) 0 0; }
+/* A group: its symbols beside its name, count and line; on a wide screen
+   the dots' three headings over their boxes. */
+.fish-group { margin-top: var(--sp-4); }
+.fish-group-head { display: flex; align-items: flex-end; gap: var(--sp-2); }
+.fish-marks { flex: none; align-self: center; display: flex; flex-direction: column; gap: 5px; }
+.fish-marks .fish-mark { width: 4.5rem; }
+.fish-group-words { flex: 1; }
+.fish-group h2 { font: 400 var(--fs-group)/1.1 var(--display); letter-spacing: var(--track-small); text-transform: uppercase; }
+.fish-group .count { color: var(--muted); font: 700 var(--fs-caps)/1 var(--text); letter-spacing: var(--track-caps); white-space: nowrap; }
+.fish-group-words p { color: var(--muted); line-height: 1.4; margin: 0.2em 0 0; }
+/* One row a fish: its name, what to ask for, and on a wide screen a dot
+   for each UK rating. */
+.fish-rows { list-style: none; margin: var(--sp-2) 0 0; padding: 0; }
+.fish-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); padding: var(--sp-1) 0; border-top: 1px solid color-mix(in oklab, var(--ink) 10%, var(--bg)); }
+.fish-name { flex: 1 1 100%; display: flex; align-items: baseline; gap: var(--sp-1); }
+.fish-name a { font-weight: 700; }
+.fish-name > span:last-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-1); }
+.fish-lines { flex: 1 1 100%; line-height: 1.35; }
+.fish-lines p { display: flex; align-items: flex-start; gap: 0.6em; margin: 0; max-width: none; }
+.fish-lines p + p { margin-top: 0.25em; }
+.fish-lines .fish-mark { width: 2.125rem; margin-top: 0.25em; }
+.fish-note { margin: var(--sp-4) 0 0; }
+.fish-dots, .fish-dots-head, .on-wide { display: none; }
+@media (min-width: 64rem) {
+  .sea-frame { display: block; width: 100vw; margin: 0 calc(50% - 50vw); overflow: hidden; }
+  .sea-own, .on-narrow { display: none; }
+  .on-wide { display: revert; }
+  .sea-key { margin-top: var(--sp-2); }
+  .fish-group { margin-top: var(--sp-5); }
+  .fish-marks .fish-mark { width: 6rem; }
+  .fish-marks .fish-mark:not(:only-child) { width: 4.5rem; }
+  .fish-name { flex: 0 0 10.5rem; }
+  .fish-lines { flex: 1 1 0; }
+  .fish-dots, .fish-dots-head { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; flex: 0 0 19.5rem; }
+  .fish-dots-head { align-items: end; color: var(--muted); font: 700 var(--fs-caps)/1.3 var(--text); letter-spacing: var(--track-caps); text-transform: uppercase; }
+  .fish-dots-head span { padding-left: 6px; }
+  .fish-dots span { display: flex; flex-wrap: wrap; align-content: center; gap: 3px; min-height: 2.25rem; padding: 6px; background: var(--band); }
+  .fish-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+}
+/* The boat's own fish need no symbol where the dots say the rating. */
+@media (min-width: 64rem) { .fish-group:first-of-type .fish-lines .fish-mark { display: none; } }
+
 /* --- Charts ---------------------------------------------------------------- */
 /* A row's colour is --c; in-season bars take it as is, "just about" bars
    fade between the off-season tint and it through a gradient whose stops
@@ -962,6 +1079,9 @@ body:has([data-tt]) .site-footer { padding-bottom: calc(var(--sp-5) + 44px + var
 .ks-state .food-list { columns: auto; }
 /* The chip at rest in the flow, where on the wheel it floats. */
 .ks-chip { position: static; display: inline-block; }
+/* Every fish shows, as the fish page's All fish has it. */
+.ks-fish .fish-row.is-out { display: flex; }
+.ks-fish + .ks-fish { margin-top: var(--sp-3); }
 .ks-none { margin-top: var(--sp-3); }
 .ks-nav { margin: 0 0 var(--sp-2); justify-content: flex-start; }
 .ks-footer { padding: var(--sp-2) 0 0; margin: var(--sp-2) 0 0; }

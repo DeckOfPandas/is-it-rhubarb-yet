@@ -1,0 +1,102 @@
+{%- comment -%}
+The fish page's sea: each fish hung on a line from its name above the
+water, a big symbol at the depth of its best UK rating and, where its
+worst is different, a small one at that depth. The yes-if fish hang from
+the one boat, their names standing in it. Out-of-season fish carry
+.is-out, which the switch's CSS fades; site.js moves it for the visitor's
+week. The fish page defines the three symbols it uses.
+Expects: groups, from baked.fish.groups; wide, true for the one sea of
+every group, else a small sea for one group; label, for a screen reader,
+to which the whole drawing is one image.
+{%- endcomment -%}
+{%- assign boat = false -%}{%- if include.groups[0].key == "yes-if" -%}{%- assign boat = true -%}{%- endif -%}
+{%- comment -%} Each band is its fish's depth and, on a small sea, a strip
+   under them for its name, which is too long for the margin.
+   {%- endcomment -%}
+{%- if include.wide -%}
+  {%- assign width = 1280 -%}{%- assign left = 140 -%}{%- assign right = 76 -%}{%- assign water = 196 -%}
+  {%- assign best = 176 -%}{%- assign ok = 170 -%}{%- assign avoid = 200 -%}{%- assign strip = 0 -%}
+  {%- assign big = 62 -%}{%- assign small = 46 -%}{%- assign turn = 62 -%}{%- assign gaps = 4.0 -%}
+{%- else -%}
+  {%- assign width = 358 -%}{%- assign left = 16 -%}{%- assign right = 52 -%}{%- assign water = 116 -%}
+  {%- if boat -%}{%- assign left = 24 -%}{%- assign right = 56 -%}{%- assign water = 150 -%}{%- endif -%}
+  {%- assign best = 118 -%}{%- assign ok = 92 -%}{%- assign avoid = 104 -%}{%- assign strip = 14 -%}
+  {%- assign big = 54 -%}{%- assign small = 40 -%}{%- assign turn = 68 -%}{%- assign gaps = 0.0 -%}
+{%- endif -%}
+{%- assign ok_top = water | plus: best | plus: strip -%}
+{%- assign avoid_top = ok_top | plus: ok | plus: strip -%}
+{%- assign bottom = avoid_top | plus: avoid -%}
+{%- assign has_avoid = true -%}
+{%- if boat and include.groups.size == 1 -%}{%- assign has_avoid = false -%}{%- assign bottom = avoid_top -%}{%- endif -%}
+{%- assign columns = gaps -%}
+{%- for g in include.groups -%}{%- assign columns = columns | plus: g.fish.size -%}{%- endfor -%}
+{%- assign step = width | minus: left | minus: right | divided_by: columns -%}
+{%- comment -%} Fish step down three lanes, a share of the band's depth.
+   At the surface the boat's own start a little lower, clear of its hull.
+   {%- endcomment -%}
+{%- assign lanes = "0.22,0.48,0.74" | split: "," -%}
+{%- assign big_h = big | times: 52.0 | divided_by: 117 -%}
+{%- assign small_h = small | times: 52.0 | divided_by: 117 -%}
+{%- assign lines = "" -%}{%- assign fish = "" -%}{%- assign names = "" -%}{%- assign hull = "" -%}
+{%- assign x0 = left -%}
+{%- for g in include.groups -%}
+  {%- assign afloat = false -%}{%- if g.key == "yes-if" -%}{%- assign afloat = true -%}{%- endif -%}
+  {%- assign span = step | times: g.fish.size -%}
+  {%- if afloat -%}
+    {%- capture hull -%}{%- assign hx = x0 | minus: 22 -%}{%- assign hw = span | plus: 56 | round: 1 -%}{%- assign hm = span | divided_by: 2 | plus: x0 | round: 1 -%}
+    <path class="sea-hull" transform="translate({{ hx }} {{ water | minus: 34 }})" d="M0 0 H{{ hw }} c-8 22 -20 42 -38 47 H28 C12 40 4 22 0 0Z" />
+    <text class="sea-boat" x="{{ hm }}" y="{{ water | plus: 1 }}">Yes if</text>{%- endcapture -%}
+  {%- elsif include.wide -%}
+    {%- capture names -%}{{ names }}<text class="sea-group" x="{{ x0 | round: 1 }}" y="56">{% include fish-group.html key=g.key %}</text>{%- endcapture -%}
+  {%- endif -%}
+  {%- for f in g.fish -%}
+    {%- assign x = step | times: forloop.index0 | plus: x0 -%}{%- assign half = step | divided_by: 2 -%}{%- assign x = x | plus: half -%}
+    {%- assign lane = forloop.index0 | modulo: 3 -%}{%- assign lane = lanes[lane] -%}
+    {%- assign y_best = lane | times: best | plus: water -%}{%- if afloat -%}{%- assign y_best = y_best | plus: 8 -%}{%- endif -%}
+    {%- assign y_ok = lane | times: ok | plus: ok_top -%}
+    {%- assign y_avoid = lane | times: avoid | plus: avoid_top -%}
+    {%- case f.best -%}{%- when "best" -%}{%- assign y1 = y_best -%}{%- when "ok" -%}{%- assign y1 = y_ok -%}{%- else -%}{%- assign y1 = y_avoid -%}{%- endcase -%}
+    {%- case f.worst -%}{%- when "best" -%}{%- assign y2 = y_best -%}{%- when "ok" -%}{%- assign y2 = y_ok -%}{%- else -%}{%- assign y2 = y_avoid -%}{%- endcase -%}
+    {%- capture hang -%}class="hang{% if f.out %} is-out{% endif %}" data-slug="{{ f.slug }}"{%- endcapture -%}
+    {%- capture lines -%}{{ lines }}<g {{ hang }}>
+      {%- if f.worst == "avoid" -%}<path d="M{{ x | round: 1 }} {{ water }}V{{ avoid_top }}" /><path class="is-deep" d="M{{ x | round: 1 }} {{ avoid_top }}V{{ y2 | round: 1 }}" />
+      {%- else -%}<path d="M{{ x | round: 1 }} {{ water }}V{{ y2 | round: 1 }}" />{%- endif -%}</g>{%- endcapture -%}
+    {%- capture fish -%}{{ fish }}<g {{ hang }} style="--food: {{ f.colour }}{% if f.text_on_shed %}; --food-shed: {{ f.text_on_shed }}{% endif %}{% if f.text_on_custard %}; --food-custard: {{ f.text_on_custard }}{% endif %}">
+      {%- assign hx = big | divided_by: 2.0 -%}{%- assign hy = big_h | divided_by: 2 -%}
+      <use href="#sea-{{ f.best }}"{% if f.best == "avoid" %} class="is-deep"{% endif %} x="{{ x | minus: hx | round: 1 }}" y="{{ y1 | minus: hy | round: 1 }}" width="{{ big }}" height="{{ big_h | round: 1 }}" />
+      {%- if f.worst != f.best -%}{%- assign hx = small | divided_by: 2.0 -%}{%- assign hy = small_h | divided_by: 2 -%}
+      <use href="#sea-{{ f.worst }}"{% if f.worst == "avoid" %} class="is-deep"{% endif %} x="{{ x | minus: hx | round: 1 }}" y="{{ y2 | minus: hy | round: 1 }}" width="{{ small }}" height="{{ small_h | round: 1 }}" />
+      {%- endif -%}</g>{%- endcapture -%}
+    {%- assign ny = water | minus: 12 -%}{%- if afloat -%}{%- assign ny = water | minus: 46 -%}{%- endif -%}
+    {%- capture names -%}{{ names }}<g {{ hang }}><text class="sea-name{% if afloat %} is-aboard{% endif %}" transform="translate({{ x | plus: 5 | round: 1 }} {{ ny }}) rotate(-{{ turn }})">{{ f.name }}</text></g>{%- endcapture -%}
+  {%- endfor -%}
+  {%- assign x0 = x0 | plus: span -%}
+  {%- if afloat -%}{%- assign gap = step | times: 2.6 -%}{%- else -%}{%- assign gap = step | times: 0.7 -%}{%- endif -%}
+  {%- assign x0 = x0 | plus: gap -%}
+{%- endfor -%}
+{%- comment -%} The water and its waves run far past both sides of the
+   viewBox, so the wide sea fills a window of any width.
+   {%- endcomment -%}
+<svg class="sea {% if include.wide %}sea-wide{% else %}sea-small{% endif %}" viewBox="0 0 {{ width }} {{ bottom }}" role="img" aria-label="{{ include.label }}" focusable="false">
+  <rect class="band-best" x="-2016" y="{{ water }}" width="5312" height="{{ best | plus: strip }}" />
+  <rect class="band-ok" x="-2016" y="{{ ok_top }}" width="5312" height="{{ ok | plus: strip }}" />
+  {%- if has_avoid %}
+  <rect class="band-avoid" x="-2016" y="{{ avoid_top }}" width="5312" height="{{ avoid }}" />
+  {%- endif %}
+  <g class="sea-lines">{{ lines }}</g>
+  <g>{{ fish }}</g>
+  <path class="sea-waves" d="M-2016 {{ water }}q8 -7 16 0{% for i in (1..331) %}t16 0{% endfor %}" />
+  {{ hull }}
+  <g>{{ names }}</g>
+  {%- if include.wide %}
+  <text class="sea-band"><tspan x="24" y="{{ water | plus: 40 }}">Best</tspan> <tspan x="24" dy="28">Choice</tspan></text>
+  <text class="sea-band"><tspan x="24" y="{{ ok_top | plus: 40 }}">OK - Needs</tspan> <tspan x="24" dy="28">Improvement</tspan></text>
+  <text class="sea-band is-deep" x="24" y="{{ avoid_top | plus: 40 }}">Avoid</text>
+  {%- else %}
+  <text class="sea-band on-best" x="352" y="{{ ok_top | minus: 9 }}">{% include fish-state.html state="best" full=true %}</text>
+  <text class="sea-band on-ok" x="352" y="{{ avoid_top | minus: 9 }}">{% include fish-state.html state="ok" full=true %}</text>
+  {%- if has_avoid %}
+  <text class="sea-band is-deep" x="352" y="{{ bottom | minus: 9 }}">Avoid</text>
+  {%- endif -%}
+  {%- endif %}
+</svg>

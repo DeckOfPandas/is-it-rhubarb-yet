@@ -1,0 +1,219 @@
+// The fish page as built: every rated fish in its group, at the depth of
+// its ratings, in the sea and in the list; the seas' names clear of each
+// other; the switch and the visitor's week in a real browser; and the
+// nav's items on one line at 320px. The browser tests serve _site over a
+// routed origin, as the charts test does, and are skipped without
+// Playwright on NODE_PATH.
+//
+// usage: node --test tests/build/fish.test.js   (after sh tools/build.sh)
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("fs");
+const path = require("path");
+const { loadYaml } = require("../../tools/yaml.js");
+const { shownFoods } = require("../../tools/shown.js");
+const V = require("../../assets/verdict.js");
+
+const ROOT = path.resolve(__dirname, "..", "..");
+const SITE = path.join(ROOT, "_site");
+const foods = Object.fromEntries(shownFoods(loadYaml(path.join(ROOT, "_data", "foods.yml"))).map((f) => [f.slug, f]));
+const ratings = loadYaml(path.join(ROOT, "_data", "sustainability.yml"));
+const baked = JSON.parse(fs.readFileSync(path.join(ROOT, "_data", "baked.json"), "utf8"));
+const html = fs.readFileSync(path.join(SITE, "fish", "index.html"), "utf8");
+const GROUPS = ["yes-if", "depends", "ok", "avoid"];
+const BANDS = ["best", "ok", "avoid"];
+
+const config = loadYaml(path.join(ROOT, "_config.yml"));
+const BASE = (config.baseurl || "").replace(/\/$/, "");
+const ORIGIN = "http://site.test";
+const TYPES = { html: "text/html", css: "text/css", js: "text/javascript", json: "application/json", svg: "image/svg+xml", woff2: "font/woff2" };
+let chromium = null;
+try { ({ chromium } = require("playwright")); } catch (e) { chromium = null; }
+const needsBrowser = { skip: !chromium && "playwright is not on NODE_PATH" };
+
+const inGroup = (key) => ratings.filter((s) => V.fishGroup(s) === key).map((s) => foods[s.slug])
+  .sort((a, b) => a.name.localeCompare(b.name, "en-GB")).map((f) => f.slug);
+const out = (slug, week) => !["YES", "JUST"].includes(V.foodVerdict(foods[slug], week).verdict);
+const text = (h) => h.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+const seas = [...html.matchAll(/<svg class="sea [\s\S]*?<\/svg>/g)].map((m) => m[0]);
+const sections = html.split('<section class="fish-group"').slice(1);
+
+test("four groups in order, each with its fish A to Z and both counts", () => {
+  assert.equal(sections.length, 4);
+  GROUPS.forEach((key, i) => {
+    const slugs = [...sections[i].matchAll(/<li class="fish-row[^"]*" data-slug="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(slugs, inGroup(key), key);
+    assert.match(sections[i], new RegExp(`n-season">${slugs.filter((s) => !out(s, baked.week)).length}<.*n-all">${slugs.length}<`), key);
+  });
+  for (const f of ratings.filter((s) => V.fishGroup(s) === "none")) assert.ok(html.includes(`The guide doesn’t rate ${V.foodSaid(foods[f.slug])}.`), f.slug);
+});
+
+test("a row has every line to ask for, or a yes-if fish its best one, and a dot for each UK rating", () => {
+  for (const s of ratings) {
+    const group = V.fishGroup(s);
+    if (group === "none") continue;
+    const row = html.match(new RegExp(`<li class="fish-row[^"]*" data-slug="${s.slug}"[\\s\\S]*?</li>`))[0];
+    const said = [...row.matchAll(/<p><svg[\s\S]*?<\/svg>\s*<span>([\s\S]*?)<\/span><\/p>/g)].map((m) => text(m[1]));
+    const want = group === "yes-if"
+      ? s.lines.filter((l) => l.state === "best").map((l) => (l.strong + (!l.text || l.text[0] === "," ? "" : " ") + l.text))
+      : s.lines.map((l) => l.text[0].toUpperCase() + l.text.slice(1));
+    assert.deepEqual(said, want, s.slug);
+    const uk = s.ratings.filter((r) => r.uk !== false).map(V.ratingState);
+    const dots = row.split('class="fish-dots"')[1].split("<span>").slice(1).map((b) => (b.match(/<i>/g) || []).length);
+    assert.deepEqual(dots, BANDS.map((b) => uk.filter((r) => r === b).length), s.slug);
+  }
+});
+
+test("the bands are named as the guide names them, the middle one in full", () => {
+  assert.equal(html.match(/<text class="sea-band[^>]*>[\s\S]*?<\/text>/g).map(text).filter((t) => t === "OK - Needs Improvement").length, 5);
+  assert.ok(!/aria-label="OK"|, \d+ OK,|>OK<\/(span|text)>/.test(html), "a band is called plain OK");
+  assert.equal(new Set(ratings.map((s) => s.as_of)).size, 1, "the page's credit names one edition, and the fish are from several");
+  const wayOut = ratings.filter((s) => V.fishGroup(s) === "avoid" && s.lines.some((l) => l.state !== "avoid"));
+  assert.equal(wayOut.length, 2, "the avoid group says two have a way out");
+});
+
+// The bands of a sea, as [name, top, bottom], and its symbols by fish.
+function read(svg) {
+  const bands = [...svg.matchAll(/class="band-(\w+)"[^>]* y="([\d.]+)"[^>]* height="([\d.]+)"/g)].map((m) => ({ name: m[1], top: +m[2], bottom: +m[2] + +m[3] }));
+  const fish = {};
+  for (const g of svg.matchAll(/<g class="hang([^"]*)" data-slug="([^"]+)" style[^>]*>([\s\S]*?)<\/g>/g)) {
+    fish[g[2]] = { out: g[1].includes("is-out"), uses: [...g[3].matchAll(/href="#sea-(\w+)"[^>]* y="([\d.]+)" width="(\d+)" height="([\d.]+)"/g)].map((m) => {
+      const top = +m[2], bottom = top + +m[4];
+      const band = bands.find((b) => top >= b.top && bottom <= b.bottom);
+      return { symbol: m[1], band: band && band.name, width: +m[3] };
+    }) };
+  }
+  return fish;
+}
+test("every rated fish hangs at its best UK rating, large, and at its worst, small, in both seas", () => {
+  assert.equal(seas.length, 5);
+  const wide = read(seas[0]), small = Object.assign({}, ...seas.slice(1).map(read));
+  const rated = ratings.filter((s) => V.fishGroup(s) !== "none");
+  assert.deepEqual(Object.keys(wide).sort(), rated.map((s) => s.slug).sort());
+  for (const s of rated) {
+    const states = BANDS.filter((b) => s.ratings.some((r) => r.uk !== false && V.ratingState(r) === b));
+    const best = states[0], worst = states[states.length - 1];
+    for (const sea of [wide, small]) {
+      const got = sea[s.slug];
+      assert.deepEqual(got.uses.map((u) => [u.symbol, u.band]), best === worst ? [[best, best]] : [[best, best], [worst, worst]], s.slug);
+      if (got.uses[1]) assert.ok(got.uses[0].width > got.uses[1].width, s.slug);
+      assert.equal(got.out, out(s.slug, baked.week), s.slug);
+    }
+  }
+});
+
+function fileFor(url) {
+  let p = decodeURIComponent(new URL(url).pathname);
+  if (BASE && p.startsWith(BASE)) p = p.slice(BASE.length);
+  if (p.endsWith("/")) p += "index.html";
+  const file = path.join(SITE, p);
+  return file.startsWith(SITE) && fs.existsSync(file) ? file : null;
+}
+async function open(browser, width, day, url = "/fish/", js = true) {
+  const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce", javaScriptEnabled: js });
+  if (js) await context.clock.install({ time: new Date(day + "T12:00:00") });
+  await context.route("**/*", (route) => {
+    const file = fileFor(route.request().url());
+    if (!file) return route.fulfill({ status: 404, body: "" });
+    return route.fulfill({ contentType: TYPES[path.extname(file).slice(1)] || "application/octet-stream", body: fs.readFileSync(file) });
+  });
+  const page = await context.newPage();
+  await page.goto(ORIGIN + BASE + url, { waitUntil: "networkidle" });
+  return page;
+}
+
+test("no two words in a sea touch, and none leaves its drawing, at any width", needsBrowser, async () => {
+  const browser = await chromium.launch();
+  try {
+    await Promise.all([320, 390, 820, 1023, 1024, 1280, 1920].map(async (width) => {
+      const page = await open(browser, width, "2027-01-02");
+      const found = await page.evaluate(() => {
+        // Each word's own box, turned with it, as four points.
+        const quad = (t) => {
+          const b = t.getBBox(), m = t.getScreenCTM();
+          return [[b.x, b.y], [b.x + b.width, b.y], [b.x + b.width, b.y + b.height], [b.x, b.y + b.height]].map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]);
+        };
+        // Apart when a line along any side of either parts them.
+        const apart = (p, q) => [p, q].some((s) => s.some((a, i) => {
+          const c = s[(i + 1) % 4], n = [c[1] - a[1], a[0] - c[0]];
+          const on = (r) => r.map((v) => v[0] * n[0] + v[1] * n[1]);
+          const P = on(p), Q = on(q);
+          return Math.max(...P) <= Math.min(...Q) || Math.max(...Q) <= Math.min(...P);
+        }));
+        const bad = []; let names = 0;
+        document.querySelectorAll(".sea").forEach((svg) => {
+          const box = svg.getBoundingClientRect();
+          if (!box.width) return;
+          const all = [...svg.querySelectorAll("text")].map((t) => ({ t: t.textContent, q: quad(t) }));
+          names += svg.querySelectorAll(".sea-name").length;
+          all.forEach((a, i) => {
+            if (a.q.some(([x, y]) => y < box.top || y > box.bottom || x < 0 || x > innerWidth)) bad.push(a.t + " leaves the drawing");
+            all.slice(i + 1).forEach((b) => { if (!apart(a.q, b.q)) bad.push(a.t + " touches " + b.t); });
+          });
+        });
+        return { bad, names };
+      });
+      assert.deepEqual(found.bad, [], "at " + width);
+      assert.equal(found.names, ratings.length - 1, "at " + width);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, "sideways scroll at " + width);
+    }));
+  } finally { await browser.close(); }
+});
+
+// What a visitor sees: the rows shown with their tags, the seas' faded
+// fish, and the counts.
+function seen(page) {
+  return page.evaluate(() => ({
+    rows: [...document.querySelectorAll(".fish-row")].filter((r) => r.offsetParent).map((r) => {
+      const tag = r.querySelector(".verdict-tag");
+      return [r.dataset.slug, tag.offsetParent ? tag.textContent : ""];
+    }),
+    faded: [...document.querySelectorAll(".hang")].filter((h) => getComputedStyle(h).opacity !== "1").map((h) => h.dataset.slug),
+    counts: [...document.querySelectorAll(".fish-group .count")].map((c) => parseInt(c.innerText, 10))
+  }));
+}
+test("the switch shows the week's fish or every fish, for the visitor's week", needsBrowser, async () => {
+  const browser = await chromium.launch();
+  const order = GROUPS.flatMap(inGroup);
+  try {
+    for (const day of ["2027-01-02", "2027-03-02", "2026-11-03"]) {
+      const [y, m, d] = day.split("-").map(Number);
+      const week = V.weekOf(new Date(y, m - 1, d, 12));
+      const page = await open(browser, 1280, day);
+      let now = await seen(page);
+      assert.deepEqual(now.rows, order.filter((s) => !out(s, week)).map((s) => [s, ""]), day);
+      assert.deepEqual([...new Set(now.faded)].sort(), order.filter((s) => out(s, week)).sort(), day);
+      assert.deepEqual(now.counts, GROUPS.map((g) => inGroup(g).filter((s) => !out(s, week)).length), day);
+      // By keyboard: the switch is a radio group.
+      await page.focus("#fish-season");
+      await page.keyboard.press("ArrowRight");
+      now = await seen(page);
+      assert.deepEqual(now.rows, order.map((s) => [s, out(s, week) ? V.foodVerdict(foods[s], week).verdict : ""]), day);
+      assert.deepEqual(now.faded, [], day);
+      assert.deepEqual(now.counts, GROUPS.map((g) => inGroup(g).length), day);
+    }
+    const still = await open(browser, 390, null, "/fish/", false);
+    assert.deepEqual((await seen(still)).rows.map((r) => r[0]), order.filter((s) => !out(s, baked.week)), "without JavaScript");
+    await still.click('label[for="fish-all"]');
+    assert.equal((await seen(still)).rows.length, order.length, "All fish without JavaScript");
+  } finally { await browser.close(); }
+});
+
+test("the nav is on one line at 320px, on home with its magnifier too, and no two tap areas meet", needsBrowser, async () => {
+  const browser = await chromium.launch();
+  try {
+    for (const [url, items] of [["/", 6], ["/fish/", 5]]) {
+      const page = await open(browser, 320, "2027-01-02", url);
+      const got = await page.evaluate(() => [...document.querySelectorAll(".site-header .site-nav a")].map((a) => {
+        const r = a.getBoundingClientRect(), b = getComputedStyle(a, "::before");
+        const width = parseFloat(b.width), left = a.matches(".search-link") ? r.left + parseFloat(b.left) : r.left + r.width / 2 - width / 2;
+        return { top: Math.round(r.top + r.height / 2), left: r.left, right: r.right, tapLeft: left, tapRight: left + width };
+      }));
+      assert.equal(got.length, items, url);
+      assert.equal(new Set(got.map((g) => g.top)).size, 1, url + " wraps");
+      assert.ok(got[0].left >= 15.5 && got[items - 1].right <= 304.5, url + " leaves the page's gutters");
+      got.slice(1).forEach((g, i) => assert.ok(g.tapLeft >= got[i].tapRight - 0.5, `${url}: item ${i + 1}'s tap area runs ${(got[i].tapRight - g.tapLeft).toFixed(1)}px into the next`));
+    }
+  } finally { await browser.close(); }
+});

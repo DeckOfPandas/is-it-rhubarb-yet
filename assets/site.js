@@ -1290,6 +1290,28 @@
     render();
   }
 
+  // --- Fish: which are in season -------------------------------------------
+  // The page is baked for the build's week; in another, each fish's rows
+  // and its parts of the seas are marked again, and each group counted.
+  function initFish() {
+    var page = document.getElementById("fish-page");
+    if (!page || SAME_WEEK) return;
+    loadFoods().then(function (foods) {
+      var verdicts = {};
+      foods.forEach(function (f) { verdicts[f.slug] = V.foodVerdict(f, WEEK).verdict; });
+      page.querySelectorAll("[data-slug]").forEach(function (n) {
+        var verdict = verdicts[n.dataset.slug];
+        if (!verdict) return;
+        n.classList.toggle("is-out", !V.inSeason(verdict));
+        var tag = n.querySelector(".verdict-tag");
+        if (tag) tag.textContent = verdict;
+      });
+      page.querySelectorAll(".fish-group").forEach(function (g) {
+        g.querySelector(".n-season").textContent = g.querySelectorAll(".fish-row:not(.is-out)").length;
+      });
+    });
+  }
+
   // --- Not found ---------------------------------------------------------------
   // The address says what was asked for; the nearest foods are offered.
   function initNotFound() {
@@ -1326,6 +1348,7 @@
     initHome();
     initHeadSearch();
     initNow();
+    initFish();
     initNotFound();
     syncChartHeads();
     scrollToToday();

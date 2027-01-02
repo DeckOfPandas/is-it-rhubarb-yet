@@ -1,0 +1,89 @@
+---
+title: What fish shall it be?
+description: Every fish by how sustainable it is, from the Good Fish Guide.
+permalink: /fish/
+---
+{%- comment -%}
+Every fish by the Good Fish Guide's ratings, for a cook who will take
+whatever is good: four groups, each with its heading, its fish A to Z
+and, drawn as a sea, how each fish's UK ratings run. Wide screens have
+one sea over the whole list; below 64rem each group has its own. The
+ratings and words are sustainability.yml's, grouped by tools/bake.js
+(baked.fish). In season means YES or JUST: baked for the build day, and
+site.js moves .is-out on the rows and in the seas for the visitor's
+week. The switch works by CSS alone and opens on this week every visit.
+{%- endcomment -%}
+{%- assign sea = site.data.baked.fish -%}
+{%- assign guide = site.data.sources | where: "key", "mcs" | first -%}
+{%- assign edition = site.data.sustainability | map: "as_of" | sort | first -%}
+<svg class="visually-hidden" aria-hidden="true" focusable="false">
+  {%- comment -%} The three symbols once, from their icons, for the seas to
+     draw by <use>. {%- endcomment -%}
+  {%- assign states = "best,ok,avoid" | split: "," -%}
+  {%- for s in states -%}
+    {%- capture icon -%}{%- include icons/fish-{{ s }}.svg -%}{%- endcapture -%}
+    {%- assign shapes = icon | split: 'focusable="false">' | last | split: "</svg>" | first %}
+  <symbol id="sea-{{ s }}" viewBox="0 0 117 52">{{ shapes }}</symbol>
+  {%- endfor %}
+</svg>
+<article id="fish-page">
+<header class="page-head fish-head">
+  <h1>What fish shall it be?</h1>
+  <p class="date-line">Ratings are the Marine Conservation Society’s, from the <a href="{{ guide.url }}">Good Fish Guide</a>, {{ edition | append: "-01" | date: "%B %Y" }}.</p>
+  <fieldset class="switch">
+    <legend>Show</legend>
+    <input type="radio" name="fish" id="fish-season" value="season" checked><label for="fish-season">In season this week</label>
+    <input type="radio" name="fish" id="fish-all" value="all"><label for="fish-all">All fish</label>
+  </fieldset>
+</header>
+
+<div class="sea-frame">
+  {% include fish-sea.html groups=sea.groups wide=true label="Each fish hung at the depth of its best and worst UK rating" %}
+</div>
+<p class="note sea-key on-wide">Big fish: the best UK rating. Small fish: the worst.</p>
+
+{%- for g in sea.groups -%}
+{%- assign own = sea.groups | where: "key", g.key -%}
+{%- capture name -%}{%- include fish-group.html key=g.key -%}{%- endcapture -%}
+<section class="fish-group" aria-labelledby="fish-{{ g.key }}">
+  <div class="fish-group-head">
+    <div class="fish-marks">
+      {%- case g.key -%}
+      {%- when "yes-if" -%}{%- include icons/fish-best.svg -%}
+      {%- when "depends" -%}{%- include icons/fish-best.svg -%}{%- include icons/fish-avoid.svg -%}
+      {%- when "ok" -%}{%- include icons/fish-ok.svg -%}
+      {%- when "avoid" -%}{%- include icons/fish-avoid.svg -%}
+      {%- endcase -%}
+    </div>
+    <div class="fish-group-words">
+      <h2 id="fish-{{ g.key }}">{{ name }} <span class="count"><span class="n-season">{{ g.season }}</span><span class="n-all">{{ g.fish.size }}</span> fish</span></h2>
+      {%- comment -%} A hyphen never starts the band's second line. {%- endcomment -%}
+      {%- capture ok_band -%}{%- include fish-state.html state="ok" full=true -%}{%- endcapture -%}
+      <p>
+      {%- case g.key -%}
+      {%- when "yes-if" -%}Best Choice as described here, {{ ok_band | replace: "OK -", "OK&nbsp;-" }} otherwise. No UK source is an Avoid.
+      {%- when "depends" -%}On where it’s from, mostly. Best Choice from one place, Avoid from another.
+      {%- when "ok" -%}No UK source is a Best Choice.
+      {%- when "avoid" -%}Every UK source. Two have a way out.
+      {%- endcase -%}
+      </p>
+    </div>
+    <div class="fish-dots-head" aria-hidden="true"><span>Best Choice</span><span>{% include fish-state.html state="ok" full=true %}</span><span>Avoid</span></div>
+  </div>
+  <div class="sea-own">
+    {%- capture label -%}{{ name }}: each fish hung at the depth of its best and worst UK rating{%- endcapture -%}
+    {% include fish-sea.html groups=own wide=false label=label %}
+  </div>
+  {%- if forloop.first %}
+  <p class="note sea-key on-narrow">Big fish: the best UK rating. Small fish: the worst.</p>
+  {%- endif %}
+  <ul class="fish-rows">
+  {%- for f in g.fish -%}
+    {%- include fish-row.html f=f -%}
+  {%- endfor -%}
+  </ul>
+</section>
+{%- endfor -%}
+
+<p class="note fish-note"><span class="on-wide">Each dot is one rating in the guide. Dots count ratings, not how much of the fish is landed or sold. </span>The guide doesn’t rate {{ sea.unrated | array_to_sentence_string: "or" }}.</p>
+</article>

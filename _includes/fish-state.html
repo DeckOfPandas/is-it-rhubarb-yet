@@ -1,6 +1,7 @@
 {%- comment -%}
-The Good Fish Guide's band for a state in sustainability.yml, its "OK -
-Needs Improvement" shortened to OK; nothing for "none", a fish it does not
-rate. Expects: state.
+The Good Fish Guide's band for a state in sustainability.yml; nothing for
+"none", a fish it does not rate. Beside a symbol on a fish's own page its
+"OK - Needs Improvement" is OK; the fish page gives it in full.
+Expects: state; full, true for the full name.
 {%- endcomment -%}
-{%- case include.state -%}{%- when "best" -%}Best Choice{%- when "ok" -%}OK{%- when "avoid" -%}Avoid{%- endcase -%}
+{%- case include.state -%}{%- when "best" -%}Best Choice{%- when "ok" -%}OK{% if include.full %} - Needs Improvement{% endif %}{%- when "avoid" -%}Avoid{%- endcase -%}

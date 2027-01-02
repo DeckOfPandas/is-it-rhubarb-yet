@@ -739,6 +739,15 @@ test("a fish's group comes from its UK ratings", () => {
   assert.equal(group({ label: "Best Choice" }, { label: "OK" }), "yes-if", "a label counts as a number does");
 });
 
+test("a fish hangs between its best and worst UK rating, and is in season on YES or JUST alone", () => {
+  const uk = (...ratings) => ({ ratings: ratings.map((r) => ({ rating: r })) });
+  assert.deepEqual(V.fishDepths(uk(2, 1, 4, 5)), { best: "best", worst: "avoid", dots: { best: 2, ok: 1, avoid: 1 } });
+  assert.deepEqual(V.fishDepths(uk(3, 4)), { best: "ok", worst: "ok", dots: { best: 0, ok: 2, avoid: 0 } });
+  assert.deepEqual(V.fishDepths({ ratings: [{ rating: 5 }, { rating: 2, uk: false }] }), { best: "avoid", worst: "avoid", dots: { best: 0, ok: 0, avoid: 1 } });
+  assert.deepEqual(V.fishDepths({ ratings: [] }), { best: null, worst: null, dots: { best: 0, ok: 0, avoid: 0 } });
+  assert.deepEqual(["YES", "JUST", "YES-ISH", "NEARLY", "NO"].filter(V.inSeason), ["YES", "JUST"]);
+});
+
 test("the second question follows the first one's answer", () => {
   const cod = { slug: "cod", name: "Cod" };
   for (const verdict of ["YES", "JUST", "YES-ISH", "NEARLY"]) assert.equal(V.fishQuestion(cod, verdict), "Should it be cod?", verdict);

@@ -7,6 +7,21 @@ now is in `docs/design.md` and `docs/data.md`; how to work on it is in
 
 ## 2027-01-02
 
+- **The fish page has a fuller row, the one approved exception to "a food
+  is a row, a chip or a page".** Choosing between forty fish needs what to
+  ask for beside each name, which a row does not say and a page says one
+  fish at a time. Helen saw it drawn and approved it. It is for `/fish/`
+  only.
+- **On the fish page in season means YES or JUST** (Helen). A YES-ISH fish
+  is for sale but past its best, so it fades in the sea with the others and
+  is tagged YES-ISH under All fish.
+- **A band is named as the guide names it there,** the middle one "OK -
+  Needs Improvement" in full, as on Source data (Helen). It is too long for
+  a small sea's margin, so each small band is 14 units deeper than drawn
+  and its name runs along the bottom.
+- **The sea's depths come from the ratings, never from the drawing.** Some
+  ratings changed after the design was drawn, though no fish's best or
+  worst moved.
 - **A food on sale but not at its best is YES-ISH** (Helen), as one from
   storage or a glasshouse is. NEARLY said mussels were on the way in for
   half the year, when the fishmonger had them all along. Every fish's

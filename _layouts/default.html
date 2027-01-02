@@ -128,6 +128,7 @@ it has one, is the link preview's title; its <title> stays page.title.
         <a href="{{ '/now/' | relative_url }}"{% if page.url == '/now/' %} aria-current="page"{% endif %}>Now</a>
         <a href="{{ '/calendar/' | relative_url }}"{% if page.url == '/calendar/' %} aria-current="page"{% endif %}>Calendar</a>
         <a href="{{ '/wheel/' | relative_url }}"{% if page.url == '/wheel/' %} aria-current="page"{% endif %}>Wheel</a>
+        <a href="{{ '/fish/' | relative_url }}"{% if page.url == '/fish/' %} aria-current="page"{% endif %}>Fish</a>
         <a class="about-link" href="{{ '/about/' | relative_url }}" aria-label="About"{% if page.url == '/about/' %} aria-current="page"{% endif %}>??</a>
         {%- if page.url == '/' %}
         <a class="search-link" href="{{ '/' | relative_url }}#search" aria-label="Search foods">{% include icons/search.svg %}</a>

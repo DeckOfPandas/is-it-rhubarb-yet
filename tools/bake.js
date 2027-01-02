@@ -40,6 +40,28 @@ function titleWord(verdict) {
   return verdict.charAt(0) + verdict.slice(1).toLowerCase();
 }
 
+// The fish page: its four groups in order, each with its fish A to Z and
+// how many are in season (`season`), and the names of the fish the guide
+// does not rate (`unrated`), as said mid-sentence. A fish has its food's
+// name and colours, where it hangs (V.fishDepths), its lines, its verdict
+// and `out`, true when it is not in season.
+function fishPage(ratings, bySlug, verdicts) {
+  const fish = ratings.map((s) => {
+    const f = bySlug[s.slug], verdict = verdicts[s.slug].verdict;
+    return Object.assign({
+      slug: f.slug, name: f.name, colour: f.colour, text_on_shed: f.text_on_shed, text_on_custard: f.text_on_custard,
+      group: V.fishGroup(s), lines: s.lines, verdict: verdict, out: !V.inSeason(verdict)
+    }, V.fishDepths(s));
+  }).sort((a, b) => a.name.localeCompare(b.name, "en-GB"));
+  return {
+    groups: ["yes-if", "depends", "ok", "avoid"].map((key) => {
+      const own = fish.filter((f) => f.group === key);
+      return { key: key, season: own.filter((f) => !f.out).length, fish: own };
+    }),
+    unrated: fish.filter((f) => f.group === "none").map((f) => V.foodSaid(bySlug[f.slug]))
+  };
+}
+
 function main() {
   const foods = shownFoods(loadYaml(path.join(DATA, "foods.yml")));
   fs.writeFileSync(path.join(DATA, "shown.json"), JSON.stringify(foods) + "\n");
@@ -90,10 +112,12 @@ function main() {
   // none) and its question (`ask`), which turns on the day's verdict. Its
   // word and lines are read from sustainability.yml itself.
   const bySlug = Object.fromEntries(foods.map((f) => [f.slug, f]));
-  loadYaml(path.join(DATA, "sustainability.yml")).forEach((s) => {
+  const ratings = loadYaml(path.join(DATA, "sustainability.yml"));
+  ratings.forEach((s) => {
     const b = baked.foods[s.slug];
     b.sustainability = { group: V.fishGroup(s), ask: V.fishQuestion(bySlug[s.slug], b.verdict) };
   });
+  baked.fish = fishPage(ratings, bySlug, baked.foods);
   // Each variety's name as a list shows it in brackets, by index, for the
   // calendar and the calendar feed; "" for an unnamed variety.
   foods.forEach((f) => { baked.labels[f.slug] = f.varieties.map(V.varietyLabel); });

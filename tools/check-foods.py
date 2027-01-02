@@ -94,7 +94,7 @@ FIRST_YEAR = 1900
 # Paths that are not foods. A food with one of these slugs would take the
 # page's URL, because food pages live at /<slug>/. grey-squirrel and
 # button-mushrooms are pages that forward to a renamed food.
-RESERVED_SLUGS = {"now", "calendar", "wheel", "about", "sources", "foods",
+RESERVED_SLUGS = {"now", "calendar", "wheel", "fish", "about", "sources", "foods",
                   "remind", "assets", "api", "season-starts", "404", "is-it", "year",
                   "icons", "cards", "grey-squirrel", "button-mushrooms", "cobnuts", "kitchen-sink",
                   "sustainability-and-carbon"}

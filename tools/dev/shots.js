@@ -2,7 +2,7 @@
 // home in each search state, a food page for every verdict and kind, Now
 // for this week and next, the calendar and the wheel (at today, at
 // mid-December and with SUMMER pressed; the wheel on All, as it opens,
-// and Veg at mid-December), About and the 404, at
+// and Veg at mid-December), the fish page both ways, About and the 404, at
 // 390, 820 and 1280 wide, light and dark, with the clock frozen on one day.
 //
 // USAGE:
@@ -154,6 +154,8 @@ async function pickFoods(base, day) {
         await page.click('label[for="kind-veg"]');
         await page.waitForLoadState('networkidle');
       } });
+      await shot('fish', 'fish/', { both: true });
+      await shot('fish-all', 'fish/', { both: true, act: () => page.click('label[for="fish-all"]') });
       await shot('about', 'about/');
       await shot('404', 'not-a-food-at-all/');
       await context.close();

@@ -20,7 +20,7 @@ says so: "this project overrides the kit's <rule>: …".
     tests/site/search.test.js tests/site/magnifier.test.js`;
   - after a build: `node --test tests/cards/cards.test.js
     tests/build/endpoints.test.js tests/build/charts.test.js
-    tests/build/shots.test.js`.
+    tests/build/fish.test.js tests/build/shots.test.js`.
 
   The Pages workflow runs the check, both node groups and the build, and any
   red step stops the deploy, the daily rebake included.

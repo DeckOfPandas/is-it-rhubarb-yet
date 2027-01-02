@@ -1,0 +1,5 @@
+{%- comment -%}
+A sustainability group's name, as the fish page heads it.
+Expects: key, from fishGroup in verdict.js.
+{%- endcomment -%}
+{%- case include.key -%}{%- when "yes-if" -%}Yes if{%- when "depends" -%}Depends{%- when "ok" -%}OK at best{%- when "avoid" -%}Avoid{%- endcase -%}
